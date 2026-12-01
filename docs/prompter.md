@@ -4,7 +4,7 @@ Färdiga meddelanden för varje steg. Byt ut det inom `<…>`.
 
 ## 1. Molnmiljö (gör detta först)
 
-> Hjälp mig att sätta upp en molnmiljö för det här repot innan vi börjar skriva: titta igenom repot, skriv ett installationsskript och föreslå nätverksåtkomst och variabler. Sajten handlar om <nisch>. Föreslå alla värdar som artiklar och guider kan behöva enligt docs/01-ny-sajt.md – myndigheter, branschorganisationer, tillverkare, forskning, konsumentinformation, butiker och affiliatenätverk – och lägg till <sajter jag vet om>. Fråga innan du sparar.
+> Sajten handlar om <nisch>. Innan någon research: ta med webbsökning fram vilka källor artiklarna och guiderna behöver enligt docs/01-ny-sajt.md – myndigheter, branschorganisationer, tillverkare, forskning, konsumentinformation, butiker och affiliatenätverk – plus <sajter jag vet om>. Föreslå sedan en molnmiljö med de värdarna, installationsskript och variabler. Fråga innan du sparar, och kontrollera efteråt att källorna går att läsa.
 
 ## 2. Konfiguration och design
 

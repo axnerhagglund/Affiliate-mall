@@ -9,7 +9,12 @@ Repot är fristående: ändringar i mallen följer inte med automatiskt. Förbä
 
 ## Molnmiljö för Claude – gör det först
 
-Sätt upp miljön **innan** någon research eller text skrivs. Standardmiljön blockerar nästan alla webbplatser. Då kan Claude bara läsa sökmotorns utdrag, inte själva källsidorna, och faktagranskningen blir svagare.
+Research kräver miljön och länkarna. Standardmiljön blockerar nästan alla webbplatser, och då kan Claude bara läsa sökmotorns utdrag, inte själva källsidorna. Ordningen är därför:
+
+1. Claude tar fram nischens källor med webbsökning.
+2. Claude föreslår en miljö med de värdarna, och du godkänner.
+3. Claude kontrollerar att källorna går att läsa.
+4. Först därefter research och skrivande.
 
 Starta en Claude Code-session med det nya repot och be Claude sätta upp en molnmiljö (se [prompter.md](prompter.md)). Miljön behöver:
 
