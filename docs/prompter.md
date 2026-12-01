@@ -2,9 +2,13 @@
 
 Färdiga meddelanden för varje steg. Byt ut det inom `<…>`.
 
-## 1. Molnmiljö
+## 0. Startfrågor
 
-> Hjälp mig att sätta upp en molnmiljö för det här repot: titta igenom repot, skriv ett installationsskript och föreslå nätverksåtkomst och variabler. Jag kommer att behöva läsa källor från <sajter>. Fråga innan du sparar.
+> Vi ska bygga en ny sajt från mallen. Ställ startfrågorna i docs/00-startfragor.md och spara mina svar i docs/sajtbrief.md innan du gör något annat.
+
+## 1. Molnmiljö (före all research)
+
+> Sajten handlar om <nisch>. Innan någon research: ta med webbsökning fram vilka källor artiklarna och guiderna behöver enligt docs/01-ny-sajt.md – myndigheter, branschorganisationer, tillverkare, forskning, konsumentinformation, butiker och affiliatenätverk – plus <sajter jag vet om>. Föreslå sedan en molnmiljö med de värdarna, installationsskript och variabler. Fråga innan du sparar, och kontrollera efteråt att källorna går att läsa.
 
 ## 2. Konfiguration och design
 

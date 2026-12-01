@@ -7,9 +7,11 @@ Varje ny sajt är ett eget, fristående repo som skapas från mallen. Mallen inn
 ## Ny sajt, i korthet
 
 1. **Use this template → Create a new repository** på GitHub.
-2. Kopiera `src/config/sites/exempel.ts` till `src/config/sites/<din-sajt>.ts`, fyll i den och sätt `DEFAULT_SITE` i `src/config/sites/index.ts`.
-3. Skapa `src/content/<din-sajt>/` och `src/data/<din-sajt>/` och skriv innehållet.
-4. Deploya på Vercel och koppla domänen.
+2. **Svara på Claudes startfrågor** om nisch, läsare, affiliateprogram och vem som står bakom. Se [docs/00-startfragor.md](docs/00-startfragor.md).
+3. **Sätt upp en molnmiljö för Claude**, med nätverksåtkomst till alla källor nischen behöver (myndigheter, tillverkare, forskning, butiker). Annars kan Claude inte läsa källorna. Se [docs/01-ny-sajt.md](docs/01-ny-sajt.md).
+4. Kopiera `src/config/sites/exempel.ts` till `src/config/sites/<din-sajt>.ts`, fyll i den och sätt `DEFAULT_SITE` i `src/config/sites/index.ts`.
+5. Skapa `src/content/<din-sajt>/` och `src/data/<din-sajt>/` och skriv innehållet.
+6. Deploya på Vercel och koppla domänen.
 
 Hela vägen, steg för steg: **[docs/00-oversikt.md](docs/00-oversikt.md)**.
 

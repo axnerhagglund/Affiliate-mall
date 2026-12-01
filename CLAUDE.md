@@ -4,6 +4,21 @@
 
 Det här är en sajt byggd från Affiliate-mallen. Läs `README.md` och `docs/00-oversikt.md` först.
 
+## Allra först: startfrågor
+
+Ska en ny sajt byggas och det finns ingen `docs/sajtbrief.md`: ställ frågorna i `docs/00-startfragor.md` i en omgång och vänta på svar innan du gör något annat. Spara svaren i `docs/sajtbrief.md` och läs den i början av varje session. Gissa inte nisch, namn, domän, affiliateprogram eller vem som står bakom. (Arbete på själva mallen behöver ingen brief.)
+
+## Sedan: molnmiljö med källor – ingen research utan den
+
+Research kräver att du kan läsa källsidorna. Standardmiljön blockerar nästan alla webbplatser, och då finns bara sökmotorns utdrag. Gör därför alltid så här, i ordning, innan du researchar eller skriver:
+
+1. **Hitta källorna.** Använd webbsökning (den fungerar utan miljön) för att ta fram vilka webbplatser nischens artiklar och guider bygger på: myndigheter, branschorganisationer, tillverkare (manualer och supportsidor), forskning, konsumentinformation, butikerna och affiliatenätverken. Se tabellen i `docs/01-ny-sajt.md`.
+2. **Skapa miljön med länkarna.** Föreslå en molnmiljö för repot med exakta värdnamn (`www.exempel.se` och `exempel.se` är olika, inga jokertecken), installationsskriptet `npm ci` och `NEXT_TELEMETRY_DISABLED=1`. Användaren godkänner innan något sparas.
+3. **Kontrollera** att en sida från varje källa går att läsa.
+4. **Först nu research och skrivande.**
+
+Godkänns inte miljön, eller blockeras en källa senare: säg vilken värd som saknas och vänta. Skriv inga fakta från källor du inte har kunnat läsa.
+
 ## Fakta
 
 - Hitta aldrig på fakta, siffror, priser, produkter eller citat. Varje faktauppgift ska ha en källa i artikelns `sources`.
