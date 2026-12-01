@@ -2,9 +2,9 @@
 
 Färdiga meddelanden för varje steg. Byt ut det inom `<…>`.
 
-## 1. Molnmiljö
+## 1. Molnmiljö (gör detta först)
 
-> Hjälp mig att sätta upp en molnmiljö för det här repot: titta igenom repot, skriv ett installationsskript och föreslå nätverksåtkomst och variabler. Jag kommer att behöva läsa källor från <sajter>. Fråga innan du sparar.
+> Hjälp mig att sätta upp en molnmiljö för det här repot innan vi börjar skriva: titta igenom repot, skriv ett installationsskript och föreslå nätverksåtkomst och variabler. Sajten handlar om <nisch>. Föreslå alla värdar som artiklar och guider kan behöva enligt docs/01-ny-sajt.md – myndigheter, branschorganisationer, tillverkare, forskning, konsumentinformation, butiker och affiliatenätverk – och lägg till <sajter jag vet om>. Fråga innan du sparar.
 
 ## 2. Konfiguration och design
 

@@ -4,6 +4,15 @@
 
 Det här är en sajt byggd från Affiliate-mallen. Läs `README.md` och `docs/00-oversikt.md` först.
 
+## Först: molnmiljö med källor
+
+Innan du researchar eller skriver något: kontrollera att sessionen har en egen molnmiljö vars nätverk släpper fram källorna för nischen. Utan den blockeras nästan alla sajter, och då går det bara att läsa sökresultatens utdrag i stället för själva sidorna.
+
+- Saknas miljön eller värdarna: föreslå en miljö (eller lägg till värdar) **innan** innehållsarbetet börjar, enligt `docs/01-ny-sajt.md`. Fråga användaren innan du sparar.
+- Lista exakta värdnamn (`www.exempel.se` och `exempel.se` är olika), inga jokertecken.
+- Ta med allt som nischens artiklar och guider kan behöva: myndigheter, branschorganisationer, tillverkare (manualer och supportsidor), forskning, konsumentinformation, butikerna och affiliatenätverken.
+- Blockeras en källa under arbetet: säg vilken värd som saknas och föreslå att den läggs till, i stället för att gissa innehållet.
+
 ## Fakta
 
 - Hitta aldrig på fakta, siffror, priser, produkter eller citat. Varje faktauppgift ska ha en källa i artikelns `sources`.
