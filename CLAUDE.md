@@ -4,7 +4,11 @@
 
 Det här är en sajt byggd från Affiliate-mallen. Läs `README.md` och `docs/00-oversikt.md` först.
 
-## Först: molnmiljö med källor – ingen research utan den
+## Allra först: startfrågor
+
+Ska en ny sajt byggas och det finns ingen `docs/sajtbrief.md`: ställ frågorna i `docs/00-startfragor.md` i en omgång och vänta på svar innan du gör något annat. Spara svaren i `docs/sajtbrief.md` och läs den i början av varje session. Gissa inte nisch, namn, domän, affiliateprogram eller vem som står bakom. (Arbete på själva mallen behöver ingen brief.)
+
+## Sedan: molnmiljö med källor – ingen research utan den
 
 Research kräver att du kan läsa källsidorna. Standardmiljön blockerar nästan alla webbplatser, och då finns bara sökmotorns utdrag. Gör därför alltid så här, i ordning, innan du researchar eller skriver:
 

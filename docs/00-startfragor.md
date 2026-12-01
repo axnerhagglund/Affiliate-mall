@@ -1,0 +1,44 @@
+# 0. Startfrågor – innan något byggs
+
+Claude ställer de här frågorna i början av en ny sajt, i **en** omgång, och väntar på svar innan miljö, research eller kod. Svaren sparas i `docs/sajtbrief.md` i sajtens repo, så att senare sessioner vet vad som gäller. Det användaren inte vet än skrivs som `Ej bestämt` och tas upp igen när det behövs.
+
+## Frågorna
+
+**Sajten**
+1. Vilken nisch, och vem är läsaren? (Till exempel "villaägare som funderar på sin första robotgräsklippare".)
+2. Vad ska sajten göra för läsaren: hjälpa till att välja och köpa, sköta och använda, eller båda?
+3. Namn och domän? Är domänen köpt?
+
+**Affiliate och intäkter**
+4. Vilka butiker eller affiliateprogram vill du använda, och är du redan godkänd hos något? Via vilket nätverk (Adtraction, Awin, CJ, Tradedoubler, Addrevenue)?
+5. Vilka produkter ska köpguiderna handla om, och ungefär vilken prisnivå?
+6. Finns det butiker eller märken som inte ska vara med?
+
+**Innehåll**
+7. Vilka frågor tror du att läsarna söker på? Finns säsonger som spelar roll?
+8. Källor du litar på eller vill att vi använder: myndigheter, föreningar, tillverkare, tester?
+9. Sajter du gillar eller konkurrerar med, som inspiration för ton och upplägg?
+
+**Ansvar och utseende**
+10. Vem står bakom sajten (namn eller företag) och vilken e-post? Behövs för Om oss, Integritetspolicy och affiliateansökningarna.
+11. Önskemål om färger, typsnitt eller känsla? Annars tar Claude fram 2–3 förslag med skärmbilder.
+12. Bilder: Runway som på tidigare sajter, egna foton, eller båda?
+
+## Mall för docs/sajtbrief.md
+
+```markdown
+# Sajtbrief
+
+- **Nisch och läsare:**
+- **Sajtens uppgift:**
+- **Namn / domän (köpt?):**
+- **Affiliateprogram (nätverk, status):**
+- **Produkter och prisnivå:**
+- **Uteslutna butiker/märken:**
+- **Viktiga sökfrågor och säsonger:**
+- **Källor:**
+- **Inspiration:**
+- **Ansvarig och e-post:**
+- **Utseende:**
+- **Bilder:**
+```
