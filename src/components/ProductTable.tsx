@@ -12,7 +12,7 @@ export function ProductTable({ ids, articleSlug, articleHref }: { ids: string[];
   const products = ids.map(getProduct);
   return (
     <div className="not-prose my-8">
-      <table className="hidden w-full overflow-hidden rounded-xl border border-line bg-white text-left text-sm shadow-sm md:table">
+      <table className="hidden w-full overflow-hidden rounded-xl border border-line bg-surface text-left text-sm shadow-sm md:table">
         <caption className="sr-only">Jämförelse av produkterna i guiden</caption>
         <thead className="bg-brand-soft text-xs uppercase tracking-wide text-muted">
           <tr>
@@ -70,7 +70,7 @@ export function ProductTable({ ids, articleSlug, articleHref }: { ids: string[];
         {products.map((product, index) => {
           const best = sortedOffers(product)[0];
           return (
-            <li key={product.id} className="flex items-center gap-3 rounded-xl border border-line bg-white p-3 shadow-sm">
+            <li key={product.id} className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3 shadow-sm">
               <span className="w-16 shrink-0">
                 <ProductImage product={product} sizes="64px" />
               </span>

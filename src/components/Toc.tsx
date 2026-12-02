@@ -2,7 +2,7 @@ import type { Heading } from "@/lib/content";
 
 export function Toc({ headings }: { headings: Heading[] }) {
   return (
-    <nav aria-labelledby="toc" className="my-8 rounded-xl border border-line bg-white p-5">
+    <nav aria-labelledby="toc" className="my-8 rounded-xl border border-line bg-surface p-5">
       <p id="toc" className="font-semibold text-ink">
         Innehåll
       </p>

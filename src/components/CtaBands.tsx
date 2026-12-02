@@ -1,12 +1,53 @@
 import Link from "next/link";
 import { site } from "@/config/sites";
 import { BREEDER_MAP_PATH, breederMap } from "@/lib/nav";
+import { style } from "@/lib/style";
 import { Chevron } from "./Chevron";
 import { Kicker } from "./Kicker";
 
-/** Dark full-width call to action (mainCta in the site config). */
+/** Full-width call to action (mainCta in the site config), in the site's design style. */
 export function MainCtaBand() {
   const cta = site.mainCta;
+  if (style === "modern") {
+    return (
+      <section className="relative isolate overflow-hidden border-y border-ink bg-brand text-white">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[repeating-linear-gradient(135deg,rgb(255_255_255/0.07)_0_2px,transparent_2px_18px)]"
+        />
+        <div className="mx-auto grid max-w-6xl items-end gap-8 px-4 py-16 md:grid-cols-[1fr_auto]">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-wider text-white/80">{cta.kicker}</p>
+            <h2 className="mt-3 max-w-2xl font-display text-3xl font-extrabold leading-tight md:text-5xl">{cta.title}</h2>
+            <p className="mt-4 max-w-xl text-white/85">{cta.text}</p>
+          </div>
+          <Link
+            href={cta.href}
+            className="group inline-flex items-center gap-3 justify-self-start rounded-md bg-ink px-6 py-3.5 font-semibold text-white hover:bg-white hover:text-ink"
+          >
+            {cta.label}
+            <span aria-hidden="true" className="font-mono transition group-hover:translate-x-1">
+              →
+            </span>
+          </Link>
+        </div>
+      </section>
+    );
+  }
+  if (style === "magasin") {
+    return (
+      <section className="px-4 py-14">
+        <div className="mx-auto max-w-3xl border-y-[3px] border-double border-ink py-12 text-center">
+          <p className="style-label text-brand-dark">{cta.kicker}</p>
+          <h2 className="mt-3 font-display text-4xl italic leading-tight text-ink md:text-5xl">{cta.title}</h2>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-muted">{cta.text}</p>
+          <Link href={cta.href} className="mt-8 inline-block bg-ink px-7 py-3.5 font-semibold tracking-wide text-page hover:bg-brand-dark">
+            {cta.label}
+          </Link>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="bg-ink text-white">
       <div className="mx-auto max-w-3xl px-4 py-16 text-center">

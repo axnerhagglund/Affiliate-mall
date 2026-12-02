@@ -17,7 +17,7 @@ export function FeedingTable({
 }) {
   return (
     <figure className="not-prose my-6">
-      <table className="w-full overflow-hidden rounded-xl border border-line bg-white text-left text-sm shadow-sm">
+      <table className="w-full overflow-hidden rounded-xl border border-line bg-surface text-left text-sm shadow-sm">
         <caption className="bg-brand-soft px-4 py-3 text-left font-semibold text-ink">{caption}</caption>
         <thead className="text-xs uppercase tracking-wide text-muted">
           <tr className="border-b border-line">

@@ -41,7 +41,7 @@ export async function renderMdx(source: string, context: MdxContext) {
       props.type === "checkbox" ? (
         <span
           aria-hidden="true"
-          className="mr-2 inline-block size-4 translate-y-0.5 rounded border-2 border-[var(--brand)] bg-white"
+          className="mr-2 inline-block size-4 translate-y-0.5 rounded border-2 border-[var(--brand)] bg-surface"
         />
       ) : (
         <input {...props} />

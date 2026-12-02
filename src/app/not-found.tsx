@@ -9,7 +9,7 @@ export default function NotFound() {
       <ul className="mt-8 grid gap-3 sm:grid-cols-2">
         {getVisibleCategories().map((category) => (
           <li key={category.slug}>
-            <Link href={`/${category.slug}`} className="block rounded-xl border border-line bg-white p-4 hover:border-brand">
+            <Link href={`/${category.slug}`} className="block rounded-xl border border-line bg-surface p-4 hover:border-brand">
               <span className="font-semibold text-ink">{category.title}</span>
             </Link>
           </li>

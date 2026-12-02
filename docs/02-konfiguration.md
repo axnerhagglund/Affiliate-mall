@@ -12,6 +12,7 @@ Allt som skiljer sajter åt ligger i `src/config/sites/<sajt>.ts`. Fälten är d
 | `siteName` | Sajtens namn, i titlar och logotyp | "Goldenretrievers" |
 | `foundedYear` | År i copyrightraden | 2026 |
 | `description` | Startsidans metabeskrivning | |
+| `style` | Designstil: `naturlig`, `modern` eller `magasin`, se nedan | `naturlig` |
 | `themeColors` | Färger, se nedan | |
 | `hero` | Startsidans rubrik, markerat ord, ingress och bild | |
 | `pillar` | Den stora guidens adress, menynamn och namn i löptext | `golden-retriever`, "Om rasen", "rasguiden" |
@@ -24,6 +25,27 @@ Allt som skiljer sajter åt ligger i `src/config/sites/<sajt>.ts`. Fälten är d
 | `sourcesStatement` | En rad om källor i llms.txt | |
 | `organization` | Namn, författare, e-post, sociala profiler | |
 | `modules` | Tillval, se [07-moduler.md](07-moduler.md) | |
+
+## Designstil
+
+Så att sajterna inte ser likadana ut väljer varje sajt en av tre färdiga stilar med `style`. Stilen styr typsnitt, former och hur startsidans toppbild, sidhuvud, kort, produktkort, CTA-band, sidfot och artikeltopp ser ut. Färgerna kommer fortfarande från `themeColors`, så samma stil ser olika ut med olika färger.
+
+| Stil | Känsla | Typsnitt | Kännetecken |
+|---|---|---|---|
+| `naturlig` (standard) | Mjuk och varm | Lora + Inter | Rundade hörn, toppbild i helbild med text ovanpå, mörkt CTA-band |
+| `modern` | Tekniskt produktblad | Archivo (bred) + Instrument Sans + JetBrains Mono | Skarpa hörn och tunna linjer, delad toppbild med ram, numrerade kategorier, produktkort som datablad, mörk sidfot |
+| `magasin` | Söndagsbilaga | Fraunces + Source Serif 4 | Papperston, centrerad tidningshuvud, kursiv markering, linjer i stället för boxar, anfang i artiklar |
+
+Passar för: `naturlig` för natur, djur och familj. `modern` för teknik och prylar med specifikationer. `magasin` för livsstil, mat och trädgård med mycket läsning.
+
+**Förhandsgranska** alla stilar utan att ändra konfigurationen:
+
+```bash
+SITE_STYLE=modern npm run dev
+SITE_STYLE=magasin npm run dev
+```
+
+Be gärna Claude bygga sajten i alla tre stilarna och skicka skärmbilder innan du väljer.
 
 ## Färger
 
@@ -40,15 +62,7 @@ goldenretrievers.se använder skogsgrönt `#2f5d46` med guld `#c9912e` som accen
 
 ## Typsnitt
 
-Typsnitten sätts i `src/app/layout.tsx` med `next/font/google`:
-
-```ts
-import { Inter, Lora } from "next/font/google";
-const body = Inter({ variable: "--font-body", subsets: ["latin"] });
-const heading = Lora({ variable: "--font-heading", subsets: ["latin"] });
-```
-
-Byt namnen mot andra Google-typsnitt. Rubriktypsnittet behöver en fet vikt (600).
+Typsnitten följer stilen och definieras i `src/app/fonts/<stil>.ts`. Bara den valda stilens typsnitt kommer med i bygget. Vill du byta typsnitt i en stil ändrar du där, till andra Google-typsnitt via `next/font/google`. Rubriktypsnittet behöver en fet vikt (600).
 
 ## Kontroll
 

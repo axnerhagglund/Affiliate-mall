@@ -119,7 +119,7 @@ export function BreederMap({ breeders, counties }: { breeders: Breeder[]; counti
             id={selectId}
             value={county}
             onChange={(event) => setCounty(event.target.value)}
-            className="mt-1 rounded-lg border border-line bg-white px-3 py-2 text-sm"
+            className="mt-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm"
           >
             <option value="">
               Alla län ({onlyLitter ? withLitter : breeders.length})
@@ -173,7 +173,7 @@ export function BreederMap({ breeders, counties }: { breeders: Breeder[]; counti
                   type="button"
                   onClick={() => select(breeder, true)}
                   aria-expanded={isSelected}
-                  className={`flex w-full items-center gap-4 rounded-xl border bg-white p-4 text-left shadow-sm transition hover:border-brand ${
+                  className={`flex w-full items-center gap-4 rounded-xl border bg-surface p-4 text-left shadow-sm transition hover:border-brand ${
                     isSelected ? "border-2 border-[var(--accent)]" : "border-line"
                   }`}
                 >
@@ -201,7 +201,7 @@ export function BreederMap({ breeders, counties }: { breeders: Breeder[]; counti
         <button
           type="button"
           onClick={() => setShowAll(true)}
-          className="mt-4 rounded-lg border border-line bg-white px-5 py-3 text-sm font-semibold text-brand-dark hover:border-brand"
+          className="mt-4 rounded-lg border border-line bg-surface px-5 py-3 text-sm font-semibold text-brand-dark hover:border-brand"
         >
           Visa alla {visible.length} kennlar
         </button>

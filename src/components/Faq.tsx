@@ -33,7 +33,7 @@ export function Faq({
       {intro && <p className="mt-3 text-muted">{intro}</p>}
       <div className={`${heading ? "mt-6" : ""} space-y-3 text-left`}>
         {items.map((item) => (
-          <details key={item.question} className="group rounded-xl border border-line bg-white p-5 shadow-sm">
+          <details key={item.question} className="group rounded-xl border border-line bg-surface p-5 shadow-sm">
             <summary className="cursor-pointer list-none font-semibold text-ink marker:hidden">
               <span className="flex items-center justify-between gap-4">
                 {item.question}

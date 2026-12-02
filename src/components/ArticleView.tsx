@@ -6,6 +6,7 @@ import { renderMdx } from "@/lib/mdx";
 import { hasAffiliateOffers, productIdsIn } from "@/lib/products";
 import { articleJsonLd } from "@/lib/seo";
 import { formatDate } from "@/lib/site";
+import { style } from "@/lib/style";
 import { ArticleCard } from "./ArticleCard";
 import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
 import { Callout } from "./Callout";
@@ -33,21 +34,7 @@ export async function ArticleView({ doc }: { doc: Doc }) {
   return (
     <article className="mx-auto max-w-3xl px-4 pt-8">
       <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 font-display text-4xl font-semibold leading-tight text-ink md:text-5xl">{frontmatter.title}</h1>
-      <p className="mt-4 text-lg text-muted">{frontmatter.lead}</p>
-      <Picture src={frontmatter.image} alt={frontmatter.imageAlt ?? ""} priority className="mt-8" />
-      <p className="mt-4 text-sm text-muted">
-        Publicerad <time dateTime={frontmatter.published}>{formatDate(frontmatter.published)}</time>
-        {frontmatter.updated && frontmatter.updated !== frontmatter.published && (
-          <>
-            {" · "}Uppdaterad <time dateTime={frontmatter.updated}>{formatDate(frontmatter.updated)}</time>
-          </>
-        )}
-        {" · "}Av{" "}
-        <Link href="/om-oss" rel="author" className="underline underline-offset-2 hover:text-brand-dark">
-          {site.organization.author}
-        </Link>
-      </p>
+      <ArticleHeader doc={doc} label={category?.title ?? site.pillar.navLabel} />
 
       {doc.hasProducts && hasAffiliateOffers(productIdsIn(doc.body)) && (
         <p className="mt-6 rounded-lg bg-brand-soft px-4 py-3 text-sm text-ink">
@@ -117,5 +104,69 @@ export async function ArticleView({ doc }: { doc: Doc }) {
         })}
       />
     </article>
+  );
+}
+
+/** "Publicerad … · Uppdaterad … · Av …" under the article title. */
+function ArticleMeta({ doc, className }: { doc: Doc; className: string }) {
+  const { frontmatter } = doc;
+  return (
+    <p className={className}>
+      Publicerad <time dateTime={frontmatter.published}>{formatDate(frontmatter.published)}</time>
+      {frontmatter.updated && frontmatter.updated !== frontmatter.published && (
+        <>
+          {" · "}Uppdaterad <time dateTime={frontmatter.updated}>{formatDate(frontmatter.updated)}</time>
+        </>
+      )}
+      {" · "}Av{" "}
+      <Link href="/om-oss" rel="author" className="underline underline-offset-2 hover:text-brand-dark">
+        {site.organization.author}
+      </Link>
+    </p>
+  );
+}
+
+/** Title, lead, image and byline in the site's design style. */
+function ArticleHeader({ doc, label }: { doc: Doc; label: string }) {
+  const { frontmatter } = doc;
+  const image = <Picture src={frontmatter.image} alt={frontmatter.imageAlt ?? ""} priority className="rounded-none" />;
+
+  if (style === "modern") {
+    const minutes = Math.max(1, Math.round(doc.wordCount / 200));
+    return (
+      <>
+        <p className="mt-6 flex flex-wrap gap-x-4 font-mono text-xs uppercase tracking-wider text-muted">
+          <span className="text-brand-dark">{label}</span>
+          <span>{minutes} min läsning</span>
+        </p>
+        <h1 className="mt-3 hyphens-auto break-words font-display text-[2rem] font-extrabold sm:text-4xl leading-[1.03] text-ink md:text-6xl">{frontmatter.title}</h1>
+        <p className="mt-5 border-l-2 border-brand pl-4 text-lg text-muted">{frontmatter.lead}</p>
+        <div className="mt-8 border border-ink">{image}</div>
+        <ArticleMeta doc={doc} className="mt-3 font-mono text-xs uppercase tracking-wider text-muted" />
+      </>
+    );
+  }
+
+  if (style === "magasin") {
+    return (
+      <>
+        <header className="mt-8 text-center">
+          <p className="style-label text-brand-dark">{label}</p>
+          <h1 className="mt-2 hyphens-auto break-words font-display text-4xl leading-[1.05] tracking-tight text-ink md:text-6xl">{frontmatter.title}</h1>
+          <p className="mx-auto mt-5 max-w-2xl text-xl italic leading-relaxed text-muted">{frontmatter.lead}</p>
+          <ArticleMeta doc={doc} className="mt-5 text-sm text-muted" />
+        </header>
+        <div className="mt-8 border-y-[3px] border-double border-ink py-2">{image}</div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <h1 className="mt-6 font-display text-4xl font-semibold leading-tight text-ink md:text-5xl">{frontmatter.title}</h1>
+      <p className="mt-4 text-lg text-muted">{frontmatter.lead}</p>
+      <Picture src={frontmatter.image} alt={frontmatter.imageAlt ?? ""} priority className="mt-8" />
+      <ArticleMeta doc={doc} className="mt-4 text-sm text-muted" />
+    </>
   );
 }

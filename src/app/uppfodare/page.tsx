@@ -29,7 +29,7 @@ export default function Page() {
       <h1 className="mt-6 font-display text-4xl font-semibold text-ink md:text-5xl">{title}</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted">{description}</p>
       {sourceNames && (
-        <p className="mt-4 max-w-2xl rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink">
+        <p className="mt-4 max-w-2xl rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink">
           <strong className="font-semibold">Kartan är information, inte en rekommendation.</strong> Uppgifterna kommer
           från {sourceNames}. Rasklubben är ansluten till Svenska Kennelklubben (SKK), och kartan visar uppfödare i Sverige
           som finns i klubbens listor. Kontrollera alltid föräldrarnas hälsa och meriter själv innan du köper valp.

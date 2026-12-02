@@ -64,7 +64,7 @@ export default function Page() {
           <RegistrationsChart data={registrations} label={`Registrerade ${site.topic} hos SKK per år`} />
           {stats.registrationsNote && <p className="text-sm text-muted">{stats.registrationsNote}</p>}
 
-          <details className="mt-4 rounded-xl border border-line bg-white p-4">
+          <details className="mt-4 rounded-xl border border-line bg-surface p-4">
             <summary className="cursor-pointer font-semibold text-ink">Visa som tabell</summary>
             <table className="mt-3 w-full text-left text-sm">
               <caption className="sr-only">Registrerade {site.topic} hos SKK per år</caption>
@@ -102,7 +102,7 @@ export default function Page() {
           <h2 id="facts" className="font-display text-2xl font-semibold text-ink">
             Rasen i korthet
           </h2>
-          <dl className="mt-4 divide-y divide-line rounded-xl border border-line bg-white">
+          <dl className="mt-4 divide-y divide-line rounded-xl border border-line bg-surface">
             {stats.facts.map((fact) => (
               <div key={fact.label} className="grid gap-1 p-4 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-6">
                 <dt className="text-ink">{fact.label}</dt>
@@ -133,7 +133,7 @@ export default function Page() {
       {stats.tables.map((table) => (
         <section key={table.title} className="mt-12">
           <h2 className="font-display text-2xl font-semibold text-ink">{table.title}</h2>
-          <div className="mt-4 overflow-x-auto rounded-xl border border-line bg-white">
+          <div className="mt-4 overflow-x-auto rounded-xl border border-line bg-surface">
             <table className="w-full text-left text-sm">
               <thead className="bg-brand-soft text-xs uppercase tracking-wide text-muted">
                 <tr>

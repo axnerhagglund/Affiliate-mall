@@ -37,7 +37,7 @@ export function CategoryView({ category }: { category: Category }) {
       </div>
 
       {others.length > 0 && (
-        <nav aria-labelledby="other-categories" className="border-t border-line bg-white/60">
+        <nav aria-labelledby="other-categories" className="border-t border-line bg-surface/60">
           <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
             <Kicker>Fortsätt utforska</Kicker>
             <h2 id="other-categories" className="mt-2 font-display text-3xl font-semibold text-ink">
@@ -48,7 +48,7 @@ export function CategoryView({ category }: { category: Category }) {
                 <li key={other.slug}>
                   <Link
                     href={`/${other.slug}`}
-                    className="group flex h-full items-center justify-between gap-3 rounded-xl border border-line bg-white px-5 py-4 shadow-sm transition hover:border-brand hover:shadow-md"
+                    className="group flex h-full items-center justify-between gap-3 rounded-xl border border-line bg-surface px-5 py-4 shadow-sm transition hover:border-brand hover:shadow-md"
                   >
                     <span className="font-display font-semibold text-ink">{other.title}</span>
                     <Chevron className="size-4 shrink-0 text-brand transition group-hover:translate-x-0.5" />
