@@ -4,7 +4,7 @@ Så här byggdes goldenretrievers.se, i ordning. Följ stegen för varje ny sajt
 
 | Steg | Vad | Dokument |
 |---|---|---|
-| 0 | Svara på Claudes startfrågor: nisch, läsare, affiliateprogram, ansvarig. Sparas i `docs/sajtbrief.md` | [00-startfragor.md](00-startfragor.md) |
+| 0 | Svara på Claudes startfrågor: nisch, läsare, affiliateprogram, ansvarig och **designstil** ([stilar.md](stilar.md)). Sparas i `docs/sajtbrief.md` | [00-startfragor.md](00-startfragor.md) |
 | 1 | Skapa repo från mallen och sätt upp molnmiljön med alla källor nischen behöver – före all research | [01-ny-sajt.md](01-ny-sajt.md) |
 | 2 | Fyll i site-konfigurationen: namn, domän, färger, typsnitt | [02-konfiguration.md](02-konfiguration.md) |
 | 3 | Planera kategorier och artiklar | [03-innehallsplan.md](03-innehallsplan.md) |

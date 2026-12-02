@@ -42,7 +42,7 @@ Blockeras en källa senare säger Claude vilken värd som saknas, och då lägge
 
 ## Byt namn på exemplet
 
-1. Kopiera `src/config/sites/exempel.ts` till `src/config/sites/<sajt>.ts` (till exempel `kaffe.ts`) och ändra `slug` till samma namn.
+1. Kopiera `src/config/sites/exempel.ts` till `src/config/sites/<sajt>.ts` (till exempel `kaffe.ts`), ändra `slug` till samma namn och sätt `style` till stilen användaren valde i startfrågorna (se [stilar.md](stilar.md)).
 2. Registrera filen i `src/config/sites/index.ts` och sätt `DEFAULT_SITE` till den.
 3. Skapa `src/content/<sajt>/` och `src/data/<sajt>/`.
 

@@ -1,6 +1,6 @@
 # 0. Startfrågor – innan något byggs
 
-Claude ställer de här frågorna i början av en ny sajt, i **en** omgång, och väntar på svar innan miljö, research eller kod. Svaren sparas i `docs/sajtbrief.md` i sajtens repo, så att senare sessioner vet vad som gäller. Det användaren inte vet än skrivs som `Ej bestämt` och tas upp igen när det behövs.
+Claude ställer de här frågorna i början av en ny sajt, i **en** omgång, och väntar på svar innan miljö, research eller kod. Svaren sparas i `docs/sajtbrief.md` i sajtens repo, så att senare sessioner vet vad som gäller. Det användaren inte vet än skrivs som `Ej bestämt` och tas upp igen när det behövs. **Undantag: designstilen (fråga 11) väljer användaren alltid själv innan sajten byggs.** Claude väljer den aldrig.
 
 ## Frågorna
 
@@ -21,7 +21,12 @@ Claude ställer de här frågorna i början av en ny sajt, i **en** omgång, och
 
 **Ansvar och utseende**
 10. Vem står bakom sajten (namn eller företag) och vilken e-post? Behövs för Om oss, Integritetspolicy och affiliateansökningarna.
-11. Vilken designstil: Naturlig (mjuk och varm), Modern (tekniskt produktblad) eller Magasin (söndagsbilaga)? Och önskemål om färger? Annars bygger Claude sajten i alla tre stilarna och skickar skärmbilder.
+11. **Vilken designstil vill du ha?** Visa bilderna i [stilar.md](stilar.md) och låt användaren välja en:
+    - **Naturlig** – mjuk och varm, rundade hörn, toppbild i helbild
+    - **Modern** – tekniskt produktblad, skarpa hörn, numrerade listor
+    - **Magasin** – söndagsbilaga, papperston, serifer och linjer
+
+    Och önskemål om färger? Vill användaren se stilarna med sitt eget innehåll först kan Claude bygga alla tre och skicka skärmbilder, men valet görs ändå av användaren.
 12. Bilder: Runway som på tidigare sajter, egna foton, eller båda?
 
 ## Mall för docs/sajtbrief.md

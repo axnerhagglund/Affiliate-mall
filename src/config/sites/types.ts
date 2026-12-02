@@ -37,7 +37,7 @@ export type StatisticsModule = {
 /**
  * The site's design style: typefaces, shapes and the layout of the hero, header,
  * cards, product cards, call-to-action bands, footer and article top.
- * - "naturlig": soft and rounded, serif headings (the default).
+ * - "naturlig": soft and rounded, serif headings.
  * - "modern": technical data-sheet look, sharp corners, numbered lists, mono figures.
  * - "magasin": editorial look on paper, serif throughout, rules and a drop cap.
  * Colours still come from themeColors. See docs/02-konfiguration.md.
@@ -58,8 +58,8 @@ export type SiteConfig = {
   foundedYear: number;
   /** Default meta description for the home page. */
   description: string;
-  /** Design style, see SiteStyle. Defaults to "naturlig". */
-  style?: SiteStyle;
+  /** Design style, chosen by the site owner in the start questions (docs/stilar.md). See SiteStyle. */
+  style: SiteStyle;
   themeColors: {
     /** Buttons, links and small labels. Needs 4.5:1 contrast against white. */
     primary: string;
