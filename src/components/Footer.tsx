@@ -2,6 +2,7 @@ import Link from "next/link";
 import { STATISTICS_PATH, statistics } from "@/lib/nav";
 import { site } from "@/config/sites";
 import { getArticlesInCategory, getVisibleCategories } from "@/lib/content";
+import { siteHasAffiliateLinks } from "@/lib/products";
 
 export function Footer() {
   return (
@@ -63,12 +64,14 @@ export function Footer() {
           <p>
             © {site.foundedYear} {site.siteName}. Alla rättigheter förbehållna.
           </p>
-          <p>
-            {site.affiliateDisclosure}{" "}
-            <Link href="/affiliate" className="underline hover:text-brand-dark">
-              Så tjänar sajten pengar
-            </Link>
-          </p>
+          {siteHasAffiliateLinks() && (
+            <p>
+              {site.affiliateDisclosure}{" "}
+              <Link href="/affiliate" className="underline hover:text-brand-dark">
+                Så tjänar sajten pengar
+              </Link>
+            </p>
+          )}
         </div>
       </div>
     </footer>

@@ -21,8 +21,8 @@ Färdiga meddelanden att ge Claude för varje steg: [prompter.md](prompter.md).
 
 1. Grund: konfiguration, design och tomma kategorier. Sajten bygger och testerna går igenom.
 2. Pillarsidan och 5–10 informationsartiklar med källor. De drar trafik och behöver inga produkter.
-3. Om oss, Affiliate och Integritetspolicy.
-4. Bilder.
-5. Lansering, så att affiliateprogrammen kan granska sajten.
-6. Köpguider med produkter när programmen är godkända. Fram till dess ligger de som utkast.
-7. Säsongsartiklar och löpande uppdateringar.
+3. Köpguider med vanliga länkar till butiker som finns i affiliatenätverken, med kontrollerade priser.
+4. Om oss, Affiliate och Integritetspolicy.
+5. Bilder.
+6. Lansering. Säsongsartiklar och löpande uppdateringar.
+7. När sajten har trafik: ansök till affiliateprogrammen och koppla om länkarna när de godkänns.

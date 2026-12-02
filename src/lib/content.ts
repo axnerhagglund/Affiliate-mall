@@ -54,7 +54,7 @@ export type Doc = {
   /** The ## headings, with the ids rehype-slug gives them. */
   headings: Heading[];
   wordCount: number;
-  /** True when the article shows products, so it needs the affiliate notice. */
+  /** True when the article shows products. The ad notice shows when any of them has an affiliate link. */
   hasProducts: boolean;
 };
 

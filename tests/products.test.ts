@@ -4,7 +4,7 @@ import path from "node:path";
 import { test } from "node:test";
 import matter from "gray-matter";
 import { networkHosts, retailers } from "@/config/retailers";
-import { affiliateUrl, formatPrice, parseProducts } from "@/lib/products";
+import { affiliateUrl, formatPrice, linkProps, parseProducts, productIdsIn } from "@/lib/products";
 
 const contentRoot = path.join(process.cwd(), "src", "content");
 const dataRoot = path.join(process.cwd(), "src", "data");
@@ -32,11 +32,7 @@ test("every product an article names exists", () => {
     const ids = new Set(productsOf(site).map((product) => product.id));
     for (const file of mdxFiles(path.join(contentRoot, site))) {
       const text = fs.readFileSync(file, "utf8");
-      const named = [
-        ...[...text.matchAll(/<ProductCard\s+id="([^"]+)"/g)].map((m) => m[1]),
-        ...[...text.matchAll(/<ProductTable\s+ids=\{\[([^\]]*)\]\}/g)].flatMap((m) => [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1])),
-      ];
-      for (const id of named) if (!ids.has(id)) missing.push(`${path.relative(process.cwd(), file)}: ${id}`);
+      for (const id of productIdsIn(text)) if (!ids.has(id)) missing.push(`${path.relative(process.cwd(), file)}: ${id}`);
     }
   }
   assert.deepEqual(missing, []);
@@ -56,9 +52,13 @@ test("MDX never links to a store or network directly", () => {
   assert.deepEqual(hits, []);
 });
 
-test("affiliate links carry the article slug as sub-id", () => {
-  const offer = { retailer: "butik-b", url: "https://example.com/x?a=1", price: 1, priceCheckedAt: "2026-01-01" };
-  assert.equal(affiliateUrl(offer, "basta-selen"), "https://example.com/x?a=1&clickref=basta-selen");
+test("affiliate links carry the article slug as sub-id, plain links stay as they are", () => {
+  const approved = { retailer: "butik-a", url: "https://example.com/x?a=1", price: 1, priceCheckedAt: "2026-01-01" };
+  assert.equal(affiliateUrl(approved, "basta-selen"), "https://example.com/x?a=1&epi=basta-selen");
+  assert.equal(linkProps(approved).rel, "sponsored nofollow noopener");
+  const plain = { retailer: "butik-b", url: "https://example.com/x?a=1", price: 1, priceCheckedAt: "2026-01-01" };
+  assert.equal(affiliateUrl(plain, "basta-selen"), "https://example.com/x?a=1");
+  assert.equal(linkProps(plain).rel, "nofollow noopener");
 });
 
 test("prices read as Swedish kronor", () => {

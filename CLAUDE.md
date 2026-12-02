@@ -33,6 +33,7 @@ Godkänns inte miljön, eller blockeras en källa senare: säg vilken värd som 
 - MDX börjar på `##`. En H1 per sida, den kommer från `title`.
 - Länka internt med relativa sökvägar (`/kategori/slug`). Testet kontrollerar att målet finns.
 - Länka aldrig direkt till butiker i MDX. Produkter läggs i `src/data/<sajt>/products.json` och visas med `<ProductCard id="…" />` eller `<ProductTable ids={[…]} />`.
+- Affiliateprogrammen kopplas på när sajten har trafik. Börja med vanliga länkar till produktsidor hos butiker som finns i Adtraction, Addrevenue, Awin och liknande nätverk (`affiliate: false` i `src/config/retailers.ts`), och publicera köpguiderna med dem. Koppla om till djuplänkar och `affiliate: true` när ett program är godkänt. Se `docs/06-affiliate.md`.
 - Delad kod (`src/app`, `src/components`, `src/lib`) får aldrig nämna nischen. Allt nischspecifikt ligger i `src/config/sites/<sajt>.ts` och i innehållet.
 
 ## Bilder

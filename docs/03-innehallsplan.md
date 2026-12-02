@@ -22,6 +22,6 @@ En kategori utan publicerade artiklar döljs automatiskt i meny, sidfot och site
 
 1. Lista frågorna som målgruppen söker på. Börja med pillarsidan och 5–10 informationsartiklar.
 2. Hitta källorna för varje artikel innan du skriver: myndigheter, branschorganisationer, forskning, försäkringsbolagens faktasidor.
-3. Köpguiderna skrivs som utkast och publiceras när affiliateprogrammen är godkända och produkterna har kontrollerade priser.
+3. Köpguiderna publiceras med vanliga länkar till butiker som finns i affiliatenätverken, med kontrollerade priser. Länkarna kopplas om till affiliatelänkar när programmen är godkända, se [06-affiliate.md](06-affiliate.md).
 4. Säsongsartiklar ett par veckor innan säsongen, till exempel vinter, jul och nyår.
 5. Varje ny artikel länkar till 2–3 befintliga, och minst en befintlig länkar tillbaka.
