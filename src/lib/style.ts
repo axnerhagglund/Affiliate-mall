@@ -15,7 +15,7 @@ function resolveStyle(): SiteStyle {
     }
     return override as SiteStyle;
   }
-  return site.style ?? "naturlig";
+  return site.style;
 }
 
 export const style = resolveStyle();

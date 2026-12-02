@@ -139,7 +139,7 @@ function ArticleHeader({ doc, label }: { doc: Doc; label: string }) {
           <span className="text-brand-dark">{label}</span>
           <span>{minutes} min läsning</span>
         </p>
-        <h1 className="mt-3 hyphens-auto break-words font-display text-[2rem] font-extrabold sm:text-4xl leading-[1.03] text-ink md:text-6xl">{frontmatter.title}</h1>
+        <h1 className="mt-3 hyphens-auto break-words md:hyphens-manual font-display text-[2rem] font-extrabold sm:text-4xl leading-[1.03] text-ink md:text-6xl">{frontmatter.title}</h1>
         <p className="mt-5 border-l-2 border-brand pl-4 text-lg text-muted">{frontmatter.lead}</p>
         <div className="mt-8 border border-ink">{image}</div>
         <ArticleMeta doc={doc} className="mt-3 font-mono text-xs uppercase tracking-wider text-muted" />
@@ -152,7 +152,7 @@ function ArticleHeader({ doc, label }: { doc: Doc; label: string }) {
       <>
         <header className="mt-8 text-center">
           <p className="style-label text-brand-dark">{label}</p>
-          <h1 className="mt-2 hyphens-auto break-words font-display text-4xl leading-[1.05] tracking-tight text-ink md:text-6xl">{frontmatter.title}</h1>
+          <h1 className="mt-2 hyphens-auto break-words md:hyphens-manual font-display text-4xl leading-[1.05] tracking-tight text-ink md:text-6xl">{frontmatter.title}</h1>
           <p className="mx-auto mt-5 max-w-2xl text-xl italic leading-relaxed text-muted">{frontmatter.lead}</p>
           <ArticleMeta doc={doc} className="mt-5 text-sm text-muted" />
         </header>

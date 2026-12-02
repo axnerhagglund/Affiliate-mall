@@ -6,7 +6,7 @@ Det här är en sajt byggd från Affiliate-mallen. Läs `README.md` och `docs/00
 
 ## Allra först: startfrågor
 
-Ska en ny sajt byggas och det finns ingen `docs/sajtbrief.md`: ställ frågorna i `docs/00-startfragor.md` i en omgång och vänta på svar innan du gör något annat. Spara svaren i `docs/sajtbrief.md` och läs den i början av varje session. Gissa inte nisch, namn, domän, affiliateprogram eller vem som står bakom. (Arbete på själva mallen behöver ingen brief.)
+Ska en ny sajt byggas och det finns ingen `docs/sajtbrief.md`: ställ frågorna i `docs/00-startfragor.md` i en omgång och vänta på svar innan du gör något annat. Spara svaren i `docs/sajtbrief.md` och läs den i början av varje session. Gissa inte nisch, namn, domän, affiliateprogram eller vem som står bakom. **Designstilen väljer användaren själv** (fråga 11, med bilderna i `docs/stilar.md`); välj den aldrig åt användaren. (Arbete på själva mallen behöver ingen brief.)
 
 ## Sedan: molnmiljö med källor – ingen research utan den
 

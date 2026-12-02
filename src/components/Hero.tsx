@@ -107,7 +107,7 @@ function ModernHero() {
             />
             {site.siteName} / {site.pillar.guideName}
           </p>
-          <h1 className="mt-6 hyphens-auto break-words font-display text-4xl font-extrabold leading-[0.98] text-ink sm:text-5xl md:text-7xl">
+          <h1 className="mt-6 hyphens-auto break-words md:hyphens-manual font-display text-4xl font-extrabold leading-[0.98] text-ink sm:text-5xl md:text-7xl">
             <HeroTitle highlightClass="bg-[linear-gradient(transparent_62%,var(--accent)_62%,var(--accent)_92%,transparent_92%)] px-1" />
           </h1>
           <p className="mt-7 max-w-xl border-l-2 border-brand pl-4 text-lg text-muted">
@@ -158,7 +158,7 @@ function ModernHero() {
               ) : (
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-[repeating-linear-gradient(135deg,var(--brand-soft)_0_14px,transparent_14px_28px)]"
+                  className="absolute inset-0 bg-[repeating-linear-gradient(135deg,color-mix(in_srgb,var(--brand)_14%,transparent)_0_2px,transparent_2px_16px)]"
                 />
               )}
             </div>
@@ -213,7 +213,7 @@ function MagasinHero() {
           <span aria-hidden="true">— </span>Guider om {site.topic}
           <span aria-hidden="true"> —</span>
         </p>
-        <h1 className="mt-5 hyphens-auto break-words font-display text-[2.5rem] leading-[1.03] tracking-tight text-ink md:text-7xl">
+        <h1 className="mt-5 hyphens-auto break-words md:hyphens-manual font-display text-[2.5rem] leading-[1.03] tracking-tight text-ink md:text-7xl">
           <HeroTitle highlightClass="italic text-brand-dark" />
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-xl italic leading-relaxed text-muted">

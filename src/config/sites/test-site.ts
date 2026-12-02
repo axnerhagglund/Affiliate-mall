@@ -10,6 +10,7 @@ const testSite: SiteConfig = {
   topicShort: "testämne",
   domain: "https://test.example",
   foundedYear: 2026,
+  style: "naturlig",
   siteName: "Testsajten",
   description: "Testsajt utan innehåll.",
   themeColors: { primary: "#2b6cb0", accent: "#63b3ed", primaryDark: "#1a4971", soft: "#ebf4ff" },

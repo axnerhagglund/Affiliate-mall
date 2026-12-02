@@ -12,7 +12,7 @@ Allt som skiljer sajter åt ligger i `src/config/sites/<sajt>.ts`. Fälten är d
 | `siteName` | Sajtens namn, i titlar och logotyp | "Goldenretrievers" |
 | `foundedYear` | År i copyrightraden | 2026 |
 | `description` | Startsidans metabeskrivning | |
-| `style` | Designstil: `naturlig`, `modern` eller `magasin`, se nedan | `naturlig` |
+| `style` | Designstil: `naturlig`, `modern` eller `magasin`. Obligatoriskt, väljs av användaren i startfrågorna | `naturlig` |
 | `themeColors` | Färger, se nedan | |
 | `hero` | Startsidans rubrik, markerat ord, ingress och bild | |
 | `pillar` | Den stora guidens adress, menynamn och namn i löptext | `golden-retriever`, "Om rasen", "rasguiden" |
@@ -28,11 +28,11 @@ Allt som skiljer sajter åt ligger i `src/config/sites/<sajt>.ts`. Fälten är d
 
 ## Designstil
 
-Så att sajterna inte ser likadana ut väljer varje sajt en av tre färdiga stilar med `style`. Stilen styr typsnitt, former och hur startsidans toppbild, sidhuvud, kort, produktkort, CTA-band, sidfot och artikeltopp ser ut. Färgerna kommer fortfarande från `themeColors`, så samma stil ser olika ut med olika färger.
+Så att sajterna inte ser likadana ut väljer varje sajt en av tre färdiga stilar med `style`. Användaren väljer själv i startfrågorna; bilder på stilarna finns i [stilar.md](stilar.md). Stilen styr typsnitt, former och hur startsidans toppbild, sidhuvud, kort, produktkort, CTA-band, sidfot och artikeltopp ser ut. Färgerna kommer fortfarande från `themeColors`, så samma stil ser olika ut med olika färger.
 
 | Stil | Känsla | Typsnitt | Kännetecken |
 |---|---|---|---|
-| `naturlig` (standard) | Mjuk och varm | Lora + Inter | Rundade hörn, toppbild i helbild med text ovanpå, mörkt CTA-band |
+| `naturlig` | Mjuk och varm | Lora + Inter | Rundade hörn, toppbild i helbild med text ovanpå, mörkt CTA-band |
 | `modern` | Tekniskt produktblad | Archivo (bred) + Instrument Sans + JetBrains Mono | Skarpa hörn och tunna linjer, delad toppbild med ram, numrerade kategorier, produktkort som datablad, mörk sidfot |
 | `magasin` | Söndagsbilaga | Fraunces + Source Serif 4 | Papperston, centrerad tidningshuvud, kursiv markering, linjer i stället för boxar, anfang i artiklar |
 
