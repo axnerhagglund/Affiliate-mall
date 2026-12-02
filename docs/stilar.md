@@ -2,7 +2,7 @@
 
 Varje ny sajt får en av tre stilar. **Du väljer själv** i startfrågorna, och Claude bygger sajten i den stilen. Färgerna väljs separat (`themeColors`), så samma stil kan se olika ut på olika sajter.
 
-Bilderna visar exempelsajten med samma innehåll i alla tre stilarna.
+Bilderna visar exempelsajten med samma innehåll i alla tre stilarna. Den har inga foton, så bildytorna visar mallens platshållare; med riktiga bilder blir skillnaden ännu tydligare.
 
 ## Naturlig – mjuk och varm
 

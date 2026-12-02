@@ -30,15 +30,13 @@ Tänk igenom vilka källor nischens artiklar bygger på och lägg in dem från b
 |---|---|
 | Myndigheter | `www.konsumentverket.se`, `www.jordbruksverket.se`, `www.sva.se`, `www.naturvardsverket.se`, `www.elsakerhetsverket.se`, `www.imy.se` |
 | Branschorganisationer och föreningar | `www.skk.se`, rasklubbar, `www.naturskyddsforeningen.se` |
-| Tillverkare: manualer och supportsidor | `www.husqvarna.com`, `www.gardena.com` |
+| Tillverkare: manualer och supportsidor | tillverkarnas egna webbplatser, till exempel supportsidorna för produkterna i köpguiderna |
 | Forskning | `pubmed.ncbi.nlm.nih.gov`, `pmc.ncbi.nlm.nih.gov`, `www.mdpi.com`, universitetens webbplatser |
 | Konsumentinformation och tester | konsumenttidningar och testsajter, försäkringsbolagens faktasidor (`www.folksam.se`, `www.if.se`, `www.lansforsakringar.se`) |
 | Butiker och affiliatenätverk | butikerna du ska länka till, `adtraction.com`, `www.awin.com`, `www.cj.com`, `www.tradedoubler.com` |
 | Övrigt | `polisen.se`, nyhetssajter som citeras, sajtens egen domän efter lansering |
 
 Blockeras en källa senare säger Claude vilken värd som saknas, och då lägger du till den.
-
-**Exempel, robotgräsklippare:** tillverkarna (`www.husqvarna.com`, `www.gardena.com`, `se.navimow.com`), butikernas guider (`www.clasohlson.com`, `www.hornbach.se`, `www.bygghemma.se`), forskningen om igelkottar (`pubmed.ncbi.nlm.nih.gov`, `www.mdpi.com`, `www.ox.ac.uk`), försäkringsbolagen och `polisen.se`.
 
 ## Byt namn på exemplet
 

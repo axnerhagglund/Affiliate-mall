@@ -5,7 +5,7 @@ Claude ställer de här frågorna i början av en ny sajt, i **en** omgång, och
 ## Frågorna
 
 **Sajten**
-1. Vilken nisch, och vem är läsaren? (Till exempel "villaägare som funderar på sin första robotgräsklippare".)
+1. Vilken nisch, och vem är läsaren? (Till exempel "hundägare som ska köpa sin första valp".)
 2. Vad ska sajten göra för läsaren: hjälpa till att välja och köpa, sköta och använda, eller båda?
 3. Namn och domän? Är domänen köpt?
 
