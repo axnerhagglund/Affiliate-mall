@@ -25,6 +25,9 @@ export function BreederMap({ breeders, counties }: { breeders: Breeder[]; counti
   const mapRef = useRef<import("leaflet").Map | null>(null);
   const layerRef = useRef<import("leaflet").LayerGroup | null>(null);
   const [county, setCounty] = useState("");
+  const searchId = useId();
+  const [query, setQuery] = useState("");
+  const searching = query.trim() !== "";
   const [ready, setReady] = useState(false);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
@@ -37,18 +40,20 @@ export function BreederMap({ breeders, counties }: { breeders: Breeder[]; counti
     const map = new Map<string, number>();
     for (const breeder of breeders) {
       if (onlyLitter && !breeder.litter) continue;
+      if (!matchesQuery(breeder, query)) continue;
       map.set(breeder.county, (map.get(breeder.county) ?? 0) + 1);
     }
     return map;
-  }, [breeders, onlyLitter]);
+  }, [breeders, onlyLitter, query]);
 
   const visible = useMemo(
     () =>
       breeders
         .filter((breeder) => !county || breeder.county === county)
         .filter((breeder) => !onlyLitter || breeder.litter)
+        .filter((breeder) => matchesQuery(breeder, query))
         .sort((a, b) => a.kennel.localeCompare(b.kennel, "sv")),
-    [breeders, county, onlyLitter],
+    [breeders, county, onlyLitter, query],
   );
 
   const selected = visible.find((breeder) => keyOf(breeder) === selectedKey) ?? null;
@@ -111,6 +116,20 @@ export function BreederMap({ breeders, counties }: { breeders: Breeder[]; counti
   return (
     <div className="not-prose">
       <div className="flex flex-wrap items-end gap-4">
+        <div className="w-full sm:w-72">
+          <label htmlFor={searchId} className="block text-sm font-semibold text-ink">
+            Sök
+          </label>
+          <input
+            id={searchId}
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Namn, ort eller uppfödare"
+            autoComplete="off"
+            className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm"
+          />
+        </div>
         <div>
           <label htmlFor={selectId} className="block text-sm font-semibold text-ink">
             Län
@@ -122,7 +141,7 @@ export function BreederMap({ breeders, counties }: { breeders: Breeder[]; counti
             className="mt-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm"
           >
             <option value="">
-              Alla län ({onlyLitter ? withLitter : breeders.length})
+              Alla län ({[...counts.values()].reduce((sum, n) => sum + n, 0)})
             </option>
             {counties.map((name) => (
               <option key={name} value={name} disabled={!counts.get(name) && name !== county}>
@@ -147,6 +166,7 @@ export function BreederMap({ breeders, counties }: { breeders: Breeder[]; counti
           {visible.length === 1 ? "1 kennel" : `${visible.length} kennlar`}
           {onlyLitter && " med aktuell kull"}
           {county && ` i ${county}`}
+          {searching && ` som matchar ”${query.trim()}”`}
         </p>
       </div>
 
@@ -163,9 +183,15 @@ export function BreederMap({ breeders, counties }: { breeders: Breeder[]; counti
         </div>
       )}
 
+      {visible.length === 0 && breeders.length > 0 && (
+        <p className="mt-6 text-sm text-muted">
+          Inga träffar. Prova ett annat namn eller en annan ort, eller välj {county ? "Alla län" : "ett annat län"}.
+        </p>
+      )}
+
       {visible.length > 0 && (
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {(county || onlyLitter || showAll ? visible : visible.slice(0, LIST_PREVIEW)).map((breeder) => {
+          {(searching || county || onlyLitter || showAll ? visible : visible.slice(0, LIST_PREVIEW)).map((breeder) => {
             const isSelected = keyOf(breeder) === selectedKey;
             return (
               <li key={keyOf(breeder)} className="min-w-0">
@@ -197,7 +223,7 @@ export function BreederMap({ breeders, counties }: { breeders: Breeder[]; counti
           })}
         </ul>
       )}
-      {!county && !onlyLitter && !showAll && visible.length > LIST_PREVIEW && (
+      {!searching && !county && !onlyLitter && !showAll && visible.length > LIST_PREVIEW && (
         <button
           type="button"
           onClick={() => setShowAll(true)}
@@ -208,6 +234,21 @@ export function BreederMap({ breeders, counties }: { breeders: Breeder[]; counti
       )}
     </div>
   );
+}
+
+/** Lower case without accents, so "malmo" finds Malmö and "angen" finds Ängen. */
+const fold = (text: string) =>
+  text
+    .toLocaleLowerCase("sv")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+/** Every word of the query must appear in the name, town, county or owners. */
+function matchesQuery(breeder: Breeder, query: string) {
+  const words = fold(query).split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  const haystack = fold([breeder.kennel, breeder.town, breeder.county, breeder.owners ?? ""].join(" "));
+  return words.every((word) => haystack.includes(word));
 }
 
 const keyOf = (breeder: Breeder) => `${breeder.kennel}|${breeder.town}`;
