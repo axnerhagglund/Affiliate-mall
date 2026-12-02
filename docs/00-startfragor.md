@@ -10,7 +10,7 @@ Claude ställer de här frågorna i början av en ny sajt, i **en** omgång, och
 3. Namn och domän? Är domänen köpt?
 
 **Affiliate och intäkter**
-4. Vilka butiker eller affiliateprogram vill du använda, och är du redan godkänd hos något? Via vilket nätverk (Adtraction, Awin, CJ, Tradedoubler, Addrevenue)?
+4. Vilka butiker vill du länka till? Vi börjar med vanliga länkar till butiker som finns i Adtraction, Addrevenue, Awin och liknande nätverk och kopplar om till affiliatelänkar när sajten har trafik. Är du redan godkänd hos något program?
 5. Vilka produkter ska köpguiderna handla om, och ungefär vilken prisnivå?
 6. Finns det butiker eller märken som inte ska vara med?
 

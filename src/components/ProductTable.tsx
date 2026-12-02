@@ -1,5 +1,5 @@
 import { absoluteUrl } from "@/lib/site";
-import { affiliateLinkProps, affiliateUrl, formatPrice, getProduct, retailerName, sortedOffers } from "@/lib/products";
+import { affiliateUrl, isAffiliate, linkProps, formatPrice, getProduct, retailerName, sortedOffers } from "@/lib/products";
 import { JsonLd } from "./JsonLd";
 import { ProductImage } from "./ProductImage";
 
@@ -54,7 +54,7 @@ export function ProductTable({ ids, articleSlug, articleHref }: { ids: string[];
                 <td className="px-4 py-3 text-right">
                   <a
                     href={affiliateUrl(best, articleSlug)}
-                    {...affiliateLinkProps}
+                    {...linkProps(best)}
                     className="inline-block whitespace-nowrap rounded-lg bg-brand px-4 py-2 font-semibold text-white hover:bg-brand-dark"
                   >
                     Köp på {retailerName(best)}
@@ -79,7 +79,7 @@ export function ProductTable({ ids, articleSlug, articleHref }: { ids: string[];
                   {index + 1}. {product.name}
                 </a>
                 {product.bestFor && <p className="text-xs text-muted">{product.bestFor}</p>}
-                <a href={affiliateUrl(best, articleSlug)} {...affiliateLinkProps} className="mt-1 inline-block text-sm font-semibold text-brand-dark underline">
+                <a href={affiliateUrl(best, articleSlug)} {...linkProps(best)} className="mt-1 inline-block text-sm font-semibold text-brand-dark underline">
                   {formatPrice(best.price)} hos {retailerName(best)}
                 </a>
               </div>
@@ -87,7 +87,10 @@ export function ProductTable({ ids, articleSlug, articleHref }: { ids: string[];
           );
         })}
       </ol>
-      <p className="mt-2 text-xs text-muted">Annonslänkar. Priserna kan ha ändrats sedan vi kontrollerade dem.</p>
+      <p className="mt-2 text-xs text-muted">
+        {products.some((product) => product.offers.some(isAffiliate)) && "Annonslänkar. "}Priserna kan ha ändrats sedan vi
+        kontrollerade dem.
+      </p>
 
       <JsonLd
         data={{

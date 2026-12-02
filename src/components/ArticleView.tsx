@@ -3,6 +3,7 @@ import { BREEDER_MAP_PATH, breederMap } from "@/lib/nav";
 import { site, getCategory } from "@/config/sites";
 import { type Doc, getRelated, lastModified } from "@/lib/content";
 import { renderMdx } from "@/lib/mdx";
+import { hasAffiliateOffers, productIdsIn } from "@/lib/products";
 import { articleJsonLd } from "@/lib/seo";
 import { formatDate } from "@/lib/site";
 import { ArticleCard } from "./ArticleCard";
@@ -48,7 +49,7 @@ export async function ArticleView({ doc }: { doc: Doc }) {
         </Link>
       </p>
 
-      {doc.hasProducts && (
+      {doc.hasProducts && hasAffiliateOffers(productIdsIn(doc.body)) && (
         <p className="mt-6 rounded-lg bg-brand-soft px-4 py-3 text-sm text-ink">
           {site.affiliateDisclosure}{" "}
           <Link href="/affiliate" className="underline">
