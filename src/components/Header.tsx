@@ -4,6 +4,7 @@ import { site } from "@/config/sites";
 import { getVisibleCategories } from "@/lib/content";
 import { headerCta, mainNavItems, statistics, STATISTICS_PATH } from "@/lib/nav";
 import { pick, style } from "@/lib/style";
+import { MenuDisclosure } from "./MenuDisclosure";
 import { type NavItem, NavLinks, NavLinksFallback } from "./NavLinks";
 
 /** Header in the site's design style. Every style shows all categories, in a disclosure on small screens. */
@@ -105,8 +106,10 @@ function MobileMenu() {
   const categories = getVisibleCategories();
   const cta = headerCta();
   return (
-    <details className="relative lg:hidden">
-      <summary className="cursor-pointer list-none rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium">Meny</summary>
+    <MenuDisclosure
+      className="relative lg:hidden"
+      summaryClassName="rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium group-open:border-ink group-open:bg-brand-soft"
+    >
       <nav aria-label="Huvudmeny" className="absolute right-0 top-full z-20 mt-2 w-80 rounded-xl border border-line bg-surface p-3 shadow-lg">
         <ul className="space-y-1 text-sm">
           <li>
@@ -139,6 +142,6 @@ function MobileMenu() {
           </li>
         </ul>
       </nav>
-    </details>
+    </MenuDisclosure>
   );
 }
