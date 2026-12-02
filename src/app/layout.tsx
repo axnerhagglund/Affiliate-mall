@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Inter, Lora } from "next/font/google";
 import type { CSSProperties } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { site } from "@/config/sites";
 import { rootMetadata } from "@/lib/seo";
+import { style } from "@/lib/style";
+// Resolved to src/app/fonts/<style>.ts by next.config.ts, so only the chosen style's fonts are built.
+import { fontClass } from "@style-fonts";
 import "./globals.css";
-
-const body = Inter({ variable: "--font-body", subsets: ["latin"] });
-const heading = Lora({ variable: "--font-heading", subsets: ["latin"] });
 
 // Every page is generated at build time; nothing may render per request.
 export const ensureStatic = "navigation";
@@ -24,11 +23,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     "--accent": site.themeColors.accent,
   } as CSSProperties;
   return (
-    <html lang="sv" style={colors} className={`${body.variable} ${heading.variable} antialiased`}>
+    <html lang="sv" style={colors} data-style={style} className={`${fontClass} antialiased`}>
       <body className="flex min-h-screen flex-col font-sans">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2"
         >
           Hoppa till innehållet
         </a>

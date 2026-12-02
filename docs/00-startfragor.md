@@ -21,7 +21,7 @@ Claude ställer de här frågorna i början av en ny sajt, i **en** omgång, och
 
 **Ansvar och utseende**
 10. Vem står bakom sajten (namn eller företag) och vilken e-post? Behövs för Om oss, Integritetspolicy och affiliateansökningarna.
-11. Önskemål om färger, typsnitt eller känsla? Annars tar Claude fram 2–3 förslag med skärmbilder.
+11. Vilken designstil: Naturlig (mjuk och varm), Modern (tekniskt produktblad) eller Magasin (söndagsbilaga)? Och önskemål om färger? Annars bygger Claude sajten i alla tre stilarna och skickar skärmbilder.
 12. Bilder: Runway som på tidigare sajter, egna foton, eller båda?
 
 ## Mall för docs/sajtbrief.md
@@ -39,6 +39,6 @@ Claude ställer de här frågorna i början av en ny sajt, i **en** omgång, och
 - **Källor:**
 - **Inspiration:**
 - **Ansvarig och e-post:**
-- **Utseende:**
+- **Designstil och färger:**
 - **Bilder:**
 ```

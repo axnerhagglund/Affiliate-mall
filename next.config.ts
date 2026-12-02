@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { site } from "./src/config/sites";
 import { retailers } from "./src/config/retailers";
+import { style } from "./src/lib/style";
 
 const host = new URL(site.domain).host;
 
@@ -54,6 +55,8 @@ const nextConfig: NextConfig = {
     return { beforeFiles: [{ source: "/favicon.ico", destination: "/icon" }], afterFiles: [], fallback: [] };
   },
   turbopack: {
+    // Only the chosen design style's fonts end up in the build (see src/app/fonts/).
+    resolveAlias: { "@style-fonts": `./src/app/fonts/${style}.ts` },
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

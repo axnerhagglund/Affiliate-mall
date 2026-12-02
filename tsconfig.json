@@ -19,7 +19,8 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@style-fonts": ["./src/app/fonts/naturlig.ts"]
     }
   },
   "include": [

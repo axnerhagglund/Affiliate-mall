@@ -2,7 +2,7 @@ import exempelSite from "./exempel";
 import testSite from "./test-site";
 import type { SiteConfig } from "./types";
 
-export type { SiteConfig, Category, FaqItem, BreederMapModule, StatisticsModule } from "./types";
+export type { SiteConfig, SiteStyle, Category, FaqItem, BreederMapModule, StatisticsModule } from "./types";
 
 /**
  * Every site config in this repo. A new site adds its own file here and becomes

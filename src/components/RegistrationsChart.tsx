@@ -73,7 +73,7 @@ export function RegistrationsChart({ data, label }: { data: Point[]; label: stri
   }
 
   return (
-    <figure className="not-prose relative my-6 rounded-xl border border-line bg-white p-4 shadow-sm">
+    <figure className="not-prose relative my-6 rounded-xl border border-line bg-surface p-4 shadow-sm">
       <svg
         ref={svgRef}
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -161,7 +161,7 @@ export function RegistrationsChart({ data, label }: { data: Point[]; label: stri
       {current && (
         <div
           role="status"
-          className="pointer-events-none absolute rounded-lg border border-line bg-white px-3 py-2 text-sm shadow-md"
+          className="pointer-events-none absolute rounded-lg border border-line bg-surface px-3 py-2 text-sm shadow-md"
           style={{
             left: `calc(${(x(current.year) / WIDTH) * 100}% + 1rem)`,
             top: "1rem",
