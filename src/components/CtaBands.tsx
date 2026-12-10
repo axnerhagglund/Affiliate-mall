@@ -34,6 +34,43 @@ export function MainCtaBand() {
       </section>
     );
   }
+  if (style === "nordisk") {
+    return (
+      <section className="bg-brand-soft/70">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:items-end md:py-28">
+          <div>
+            <p className="style-label text-muted">{cta.kicker}</p>
+            <h2 className="mt-4 font-display text-4xl leading-tight text-ink md:text-6xl">{cta.title}</h2>
+          </div>
+          <div>
+            <p className="text-lg text-muted">{cta.text}</p>
+            <Link href={cta.href} className="mt-7 inline-block rounded-full bg-ink px-7 py-3.5 font-medium text-white hover:bg-brand-dark">
+              {cta.label}
+            </Link>
+          </div>
+        </div>
+      </section>
+    );
+  }
+  if (style === "utomhus") {
+    return (
+      <section className="topo border-y-4 border-[var(--accent)] bg-ink text-page">
+        <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
+          <p className="font-mono text-sm font-bold uppercase tracking-[0.18em] text-[var(--accent)]">▲ {cta.kicker}</p>
+          <h2 className="mt-3 max-w-3xl font-display text-4xl font-extrabold uppercase leading-[0.95] md:text-7xl">{cta.title}</h2>
+          <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <p className="max-w-xl text-lg text-page/80">{cta.text}</p>
+            <Link
+              href={cta.href}
+              className="shrink-0 self-start border-2 border-[var(--accent)] bg-[var(--accent)] px-7 py-3.5 font-bold uppercase tracking-wide text-ink transition hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_var(--page)]"
+            >
+              {cta.label}
+            </Link>
+          </div>
+        </div>
+      </section>
+    );
+  }
   if (style === "magasin") {
     return (
       <section className="px-4 py-14">

@@ -16,6 +16,8 @@ export function ProductCard({ id, articleSlug }: { id: string; articleSlug: stri
   const props = { product, best, others, articleSlug, ad: product.offers.some(isAffiliate) };
   if (style === "modern") return <ModernCard {...props} />;
   if (style === "magasin") return <MagasinCard {...props} />;
+  if (style === "nordisk") return <NordiskCard {...props} />;
+  if (style === "utomhus") return <UtomhusCard {...props} />;
   return <NaturligCard {...props} />;
 }
 
@@ -163,6 +165,100 @@ function MagasinCard({ product, best, others, articleSlug, ad }: Props) {
           <OtherOffers others={others} articleSlug={articleSlug} className="" />
         </div>
       </div>
+    </aside>
+  );
+}
+
+/** Nordisk: a quiet white surface, the image large, a light price and a round button. */
+function NordiskCard({ product, best, others, articleSlug, ad }: Props) {
+  return (
+    <aside id={`produkt-${product.id}`} className="not-prose my-10 scroll-mt-28 rounded-md bg-surface p-6 md:p-8">
+      <div className="grid gap-8 sm:grid-cols-[12rem_1fr]">
+        <ProductImage product={product} sizes="192px" />
+        <div className="flex flex-col">
+          {product.badge && <p className="text-sm text-brand-dark">{product.badge}</p>}
+          <p className="mt-1 font-display text-2xl font-light leading-snug text-ink">{product.name}</p>
+          <p className="mt-2 text-muted">{product.shortDescription}</p>
+          {ad && <p className="mt-3 text-xs text-muted">{AD_NOTE}</p>}
+          <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-6">
+            <div>
+              <p className="font-display text-3xl font-light text-ink">
+                {formatPrice(best.price)}
+                <OldPrice offer={best} />
+              </p>
+              <p className="text-sm text-muted">
+                {retailerName(best)}, {formatDate(best.priceCheckedAt)} – kan ha ändrats
+              </p>
+            </div>
+            <a
+              href={affiliateUrl(best, articleSlug)}
+              {...linkProps(best)}
+              className="rounded-full bg-ink px-6 py-3 font-medium text-white transition hover:bg-brand-dark"
+            >
+              Köp på {retailerName(best)}
+            </a>
+          </div>
+          <OtherOffers others={others} articleSlug={articleSlug} className="" />
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+/** Utomhus: a gear tag with a punched hole, spec rows and a full-width accent button. */
+function UtomhusCard({ product, best, others, articleSlug, ad }: Props) {
+  return (
+    <aside
+      id={`produkt-${product.id}`}
+      className="not-prose my-10 scroll-mt-24 border-2 border-ink bg-surface shadow-[6px_6px_0_0_var(--ink)]"
+    >
+      <div className="flex items-center gap-3 bg-ink px-4 py-2 font-mono text-sm font-bold uppercase tracking-[0.14em] text-page">
+        <span aria-hidden="true" className="size-3 shrink-0 rounded-full border-2 border-page/60" />
+        <span className={product.badge ? "text-[var(--accent)]" : "text-page/70"}>{product.badge ?? "Utrustning"}</span>
+        {product.bestFor && <span className="ml-auto truncate text-page/60 normal-case tracking-normal">{product.bestFor}</span>}
+      </div>
+      <div className="grid sm:grid-cols-[11rem_1fr]">
+        <div className="border-b-2 border-ink p-4 sm:border-b-0 sm:border-r-2">
+          <div className="mx-auto w-40 sm:w-auto">
+            <ProductImage product={product} sizes="176px" />
+          </div>
+        </div>
+        <div className="flex flex-col p-5">
+          <p className="font-display text-3xl font-extrabold uppercase leading-none text-ink">{product.name}</p>
+          <p className="mt-2 text-sm text-muted">{product.shortDescription}</p>
+          <dl className="mt-4 grid grid-cols-3 border-2 border-ink text-center">
+            <div className="border-r-2 border-ink p-2">
+              <dt className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted">Pris</dt>
+              <dd className="font-display text-2xl font-extrabold text-ink">{formatPrice(best.price)}</dd>
+            </div>
+            <div className="border-r-2 border-ink p-2">
+              <dt className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted">Butik</dt>
+              <dd className="pt-1 font-semibold text-ink">{retailerName(best)}</dd>
+            </div>
+            <div className="p-2">
+              <dt className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted">Kontrollerat</dt>
+              <dd className="pt-1 text-sm font-semibold text-ink">{formatDate(best.priceCheckedAt)}</dd>
+            </div>
+          </dl>
+          {best.oldPrice && best.oldPrice > best.price && (
+            <p className="mt-2 text-sm text-muted">
+              Tidigare <s>{formatPrice(best.oldPrice)}</s>
+            </p>
+          )}
+          {ad && <p className="mt-2 text-xs text-muted">{AD_NOTE}</p>}
+          <OtherOffers others={others} articleSlug={articleSlug} className="font-mono text-sm font-semibold" />
+        </div>
+      </div>
+      <a
+        href={affiliateUrl(best, articleSlug)}
+        {...linkProps(best)}
+        className="group flex items-center justify-between border-t-2 border-ink bg-[var(--accent)] px-5 py-3.5 font-bold uppercase tracking-wide text-ink hover:bg-ink hover:text-page"
+      >
+        Köp på {retailerName(best)}
+        <span aria-hidden="true" className="transition group-hover:translate-x-1">
+          ▶
+        </span>
+      </a>
     </aside>
   );
 }

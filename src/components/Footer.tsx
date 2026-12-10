@@ -34,6 +34,24 @@ const look = pick({
     count: "text-muted/70",
     rule: "border-t border-line",
   },
+  nordisk: {
+    footer: "mt-auto bg-surface",
+    name: "font-display text-3xl text-ink",
+    text: "text-muted",
+    heading: "text-sm font-medium text-ink",
+    link: "text-muted hover:text-ink",
+    count: "text-muted/60",
+    rule: "border-t border-line",
+  },
+  utomhus: {
+    footer: "topo mt-auto border-t-4 border-[var(--accent)] bg-ink text-page",
+    name: "font-display text-3xl font-extrabold uppercase text-page",
+    text: "text-page/70",
+    heading: "style-label text-[var(--accent)]",
+    link: "text-page/80 hover:text-[var(--accent)]",
+    count: "font-mono text-page/45",
+    rule: "border-t border-page/15",
+  },
 });
 
 export function Footer() {

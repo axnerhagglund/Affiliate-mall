@@ -9,6 +9,9 @@ export function Cta({ title, text, href, label }: { title: string; text: string;
         naturlig: "mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl bg-brand-soft p-8 md:flex-row md:items-center",
         modern: "mt-12 flex flex-col items-start justify-between gap-4 border border-ink border-l-[6px] border-l-brand bg-surface p-7 md:flex-row md:items-center",
         magasin: "mt-12 flex flex-col items-start justify-between gap-4 border-y-2 border-ink py-7 md:flex-row md:items-center",
+        nordisk: "mt-16 flex flex-col items-start justify-between gap-6 bg-surface p-10 md:flex-row md:items-center",
+        utomhus:
+          "topo mt-12 flex flex-col items-start justify-between gap-4 border-2 border-ink bg-ink p-8 text-page md:flex-row md:items-center [&_h2]:text-page [&_p]:text-page/75",
       })}
     >
       <div>
@@ -21,6 +24,9 @@ export function Cta({ title, text, href, label }: { title: string; text: string;
           naturlig: "shrink-0 rounded-lg bg-brand px-5 py-3 font-semibold text-white hover:bg-brand-dark",
           modern: "shrink-0 rounded-md bg-ink px-5 py-3 font-semibold text-white hover:bg-brand",
           magasin: "shrink-0 bg-ink px-5 py-3 font-semibold text-page hover:bg-brand-dark",
+          nordisk: "shrink-0 rounded-full bg-ink px-6 py-3 font-medium text-white hover:bg-brand-dark",
+          utomhus:
+            "shrink-0 border-2 border-ink bg-[var(--accent)] px-5 py-3 font-bold uppercase tracking-wide text-ink shadow-[3px_3px_0_0_var(--page)] hover:-translate-y-0.5",
         })}
       >
         {label}

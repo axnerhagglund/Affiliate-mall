@@ -11,6 +11,8 @@ export function FeaturedGuides({ docs }: { docs: Doc[] }) {
   const others = rest.slice(0, 2);
   if (style === "modern") return <ModernFeatured main={main} others={others} />;
   if (style === "magasin") return <MagasinFeatured main={main} others={others} />;
+  if (style === "nordisk") return <NordiskFeatured main={main} others={others} />;
+  if (style === "utomhus") return <UtomhusFeatured main={main} others={others} />;
   return <NaturligFeatured main={main} others={others} />;
 }
 
@@ -137,6 +139,84 @@ function MagasinFeatured({ main, others }: Props) {
               </Link>
             </h3>
             <p className="mt-2 line-clamp-3 italic text-muted">{doc.frontmatter.lead}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Nordisk: one wide image with the title beside it, then the others as quiet text rows. */
+function NordiskFeatured({ main, others }: Props) {
+  return (
+    <div className="mt-10">
+      <article className="group relative grid gap-8 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:items-end">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-brand-soft">
+          <div className="absolute inset-0 transition duration-500 group-hover:scale-[1.03]">
+            <CoverImage doc={main} sizes="(min-width: 768px) 60vw, 100vw" />
+          </div>
+        </div>
+        <div className="md:pb-4">
+          <p className="style-label text-muted">Utvald guide</p>
+          <h3 className="mt-3 font-display text-3xl font-light leading-tight text-ink md:text-4xl">
+            <Link href={main.href} className="after:absolute after:inset-0">
+              {main.frontmatter.title}
+            </Link>
+          </h3>
+          <p className="mt-4 text-muted">{main.frontmatter.lead}</p>
+          <p aria-hidden="true" className="mt-6 font-medium text-ink">
+            Läs guiden <span className="inline-block transition group-hover:translate-x-1">→</span>
+          </p>
+        </div>
+      </article>
+      {others.length > 0 && (
+        <div className="mt-12 grid border-t border-line md:grid-cols-2">
+          {others.map((doc) => (
+            <article key={doc.href} className="group relative border-b border-line py-7 md:odd:pr-10 md:even:border-l md:even:pl-10">
+              <h3 className="font-display text-xl text-ink">
+                <Link href={doc.href} className="after:absolute after:inset-0">
+                  {doc.frontmatter.title}
+                </Link>
+              </h3>
+              <p className="mt-2 line-clamp-2 text-muted">{doc.frontmatter.lead}</p>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Utomhus: a dark photo plate with a stamped title, and two bordered trail cards. */
+function UtomhusFeatured({ main, others }: Props) {
+  return (
+    <div className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <article className="group relative isolate flex min-h-96 flex-col justify-end overflow-hidden border-2 border-ink bg-ink p-7 text-page shadow-[6px_6px_0_0_var(--ink)]">
+        <div className="absolute inset-0 -z-10">
+          <CoverImage doc={main} sizes="(min-width: 1024px) 60vw, 100vw" />
+        </div>
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
+        <p className="self-start bg-[var(--accent)] px-2 py-0.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-ink">Utvald guide</p>
+        <h3 className="mt-3 font-display text-3xl font-extrabold uppercase leading-[0.95] md:text-5xl">
+          <Link href={main.href} className="after:absolute after:inset-0">
+            {main.frontmatter.title}
+          </Link>
+        </h3>
+        <p className="mt-3 line-clamp-2 text-page/80">{main.frontmatter.lead}</p>
+      </article>
+      <div className="grid content-start gap-6">
+        {others.map((doc, index) => (
+          <article
+            key={doc.href}
+            className="group relative flex flex-col border-2 border-ink bg-surface p-6 shadow-[4px_4px_0_0_var(--ink)] transition hover:-translate-y-0.5"
+          >
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand-dark">Etapp {String(index + 2).padStart(2, "0")}</p>
+            <h3 className="mt-2 font-display text-2xl font-extrabold uppercase leading-none text-ink">
+              <Link href={doc.href} className="after:absolute after:inset-0">
+                {doc.frontmatter.title}
+              </Link>
+            </h3>
+            <p className="mt-3 line-clamp-2 text-sm text-muted">{doc.frontmatter.lead}</p>
           </article>
         ))}
       </div>

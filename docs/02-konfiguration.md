@@ -12,7 +12,7 @@ Allt som skiljer sajter åt ligger i `src/config/sites/<sajt>.ts`. Fälten är d
 | `siteName` | Sajtens namn, i titlar och logotyp | "Goldenretrievers" |
 | `foundedYear` | År i copyrightraden | 2026 |
 | `description` | Startsidans metabeskrivning | |
-| `style` | Designstil: `naturlig`, `modern` eller `magasin`. Obligatoriskt, väljs av användaren i startfrågorna | `naturlig` |
+| `style` | Designstil: `naturlig`, `modern`, `magasin`, `nordisk` eller `utomhus`. Obligatoriskt, väljs av användaren i startfrågorna | `naturlig` |
 | `themeColors` | Färger, se nedan | |
 | `hero` | Startsidans rubrik, markerat ord, ingress och bild | |
 | `pillar` | Den stora guidens adress, menynamn och namn i löptext | `golden-retriever`, "Om rasen", "rasguiden" |
@@ -28,15 +28,17 @@ Allt som skiljer sajter åt ligger i `src/config/sites/<sajt>.ts`. Fälten är d
 
 ## Designstil
 
-Så att sajterna inte ser likadana ut väljer varje sajt en av tre färdiga stilar med `style`. Användaren väljer själv i startfrågorna; bilder på stilarna finns i [stilar.md](stilar.md). Stilen styr typsnitt, former och hur startsidans toppbild, sidhuvud, kort, produktkort, CTA-band, sidfot och artikeltopp ser ut. Färgerna kommer fortfarande från `themeColors`, så samma stil ser olika ut med olika färger.
+Så att sajterna inte ser likadana ut väljer varje sajt en av fem färdiga stilar med `style`. Användaren väljer själv i startfrågorna; bilder på stilarna finns i [stilar.md](stilar.md). Stilen styr typsnitt, former och hur startsidans toppbild, sidhuvud, kort, produktkort, CTA-band, sidfot och artikeltopp ser ut. Färgerna kommer fortfarande från `themeColors`, så samma stil ser olika ut med olika färger.
 
 | Stil | Känsla | Typsnitt | Kännetecken |
 |---|---|---|---|
 | `naturlig` | Mjuk och varm | Lora + Inter | Rundade hörn, toppbild i helbild med text ovanpå, mörkt CTA-band |
 | `modern` | Tekniskt produktblad | Archivo (bred) + Instrument Sans + JetBrains Mono | Skarpa hörn och tunna linjer, delad toppbild med ram, numrerade kategorier, produktkort som datablad, mörk sidfot |
 | `magasin` | Söndagsbilaga | Fraunces + Source Serif 4 | Papperston, centrerad tidningshuvud, kursiv markering, linjer i stället för boxar, anfang i artiklar |
+| `nordisk` | Ljus och stram | Albert Sans + Figtree | Mycket luft, tunna stora rubriker, nästan inga ramar, stående bilder, runda mörka knappar |
+| `utomhus` | Robust och kraftig | Big Shoulders + Barlow + Barlow Condensed | Sandfärgad botten med mörka ytor och höjdkurvor, versala kondenserade rubriker, etiketter som utrustningsmärkning, tjocka konturer |
 
-Passar för: `naturlig` för natur, djur och familj. `modern` för teknik och prylar med specifikationer. `magasin` för livsstil, mat och trädgård med mycket läsning.
+Passar för: `naturlig` för natur, djur och familj. `modern` för teknik och prylar med specifikationer. `magasin` för livsstil, mat och trädgård med mycket läsning. `nordisk` för inredning, design och hem. `utomhus` för friluftsliv, verktyg och motor (välj en ljus `accent`, den används till knapparna).
 
 **Förhandsgranska** alla stilar utan att ändra konfigurationen:
 
@@ -45,7 +47,7 @@ SITE_STYLE=modern npm run dev
 SITE_STYLE=magasin npm run dev
 ```
 
-Be gärna Claude bygga sajten i alla tre stilarna och skicka skärmbilder innan du väljer.
+Be gärna Claude bygga sajten i de stilar du funderar på och skicka skärmbilder innan du väljer.
 
 ## Färger
 
