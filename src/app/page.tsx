@@ -24,17 +24,25 @@ export default function Home() {
     naturlig: "mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3",
     modern: "mt-8 grid pl-px pt-px sm:grid-cols-2 lg:grid-cols-3",
     magasin: "mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3",
+    nordisk: "mt-10 border-t border-line",
+    utomhus: "mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3",
   });
   const categoryLink = pick({
     naturlig:
       "group flex h-full flex-col rounded-xl border border-line bg-surface p-6 shadow-sm transition hover:border-brand hover:shadow-md",
     modern: "group -ml-px -mt-px flex h-full flex-col gap-2 border border-ink bg-surface p-6 transition hover:bg-brand-soft",
     magasin: "group flex h-full flex-col border-t-2 border-ink py-6",
+    nordisk:
+      "group grid items-baseline gap-x-10 gap-y-2 border-b border-line py-7 transition hover:pl-2 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto]",
+    utomhus:
+      "group flex h-full flex-col border-2 border-ink bg-surface p-6 shadow-[4px_4px_0_0_var(--ink)] transition hover:-translate-y-0.5 hover:bg-brand-soft",
   });
   const categorySection = pick({
     naturlig: "border-y border-line bg-brand-soft/60",
     modern: "border-b border-ink",
     magasin: "border-b border-line",
+    nordisk: "",
+    utomhus: "border-y-2 border-ink",
   });
 
   return (
@@ -73,11 +81,30 @@ export default function Home() {
                     {style === "modern" && (
                       <span className="font-mono text-xs text-muted">{String(index + 1).padStart(2, "0")}</span>
                     )}
-                    <span className="block font-display text-xl font-semibold text-ink">{category.title}</span>
-                    <span className="mt-2 block text-sm text-muted">{category.description}</span>
-                    <span className="mt-auto flex items-center justify-between pt-5 text-sm text-muted">
+                    {style === "utomhus" && (
+                      <span className="font-display text-4xl font-extrabold leading-none text-brand">{String(index + 1).padStart(2, "0")}</span>
+                    )}
+                    <span
+                      className={`block font-display font-semibold text-ink ${style === "nordisk" ? "text-2xl md:text-3xl" : "text-xl"} ${style === "utomhus" ? "mt-3" : ""}`}
+                    >
+                      {category.title}
+                    </span>
+                    <span className={`block text-muted ${style === "nordisk" ? "" : "mt-2 text-sm"}`}>{category.description}</span>
+                    <span
+                      className={
+                        style === "nordisk"
+                          ? "flex items-center gap-3 whitespace-nowrap text-sm text-muted"
+                          : "mt-auto flex items-center justify-between pt-5 text-sm text-muted"
+                      }
+                    >
                       {count === 1 ? "1 artikel" : `${count} artiklar`}
-                      <Chevron className="size-4 text-brand transition group-hover:translate-x-0.5" />
+                      {style === "nordisk" ? (
+                        <span aria-hidden="true" className="text-ink transition group-hover:translate-x-1">
+                          →
+                        </span>
+                      ) : (
+                        <Chevron className="size-4 text-brand transition group-hover:translate-x-0.5" />
+                      )}
                     </span>
                   </Link>
                 </li>

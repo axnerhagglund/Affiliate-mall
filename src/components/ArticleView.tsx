@@ -147,6 +147,37 @@ function ArticleHeader({ doc, label }: { doc: Doc; label: string }) {
     );
   }
 
+  if (style === "nordisk") {
+    return (
+      <>
+        <p className="mt-10 text-sm text-muted">{label}</p>
+        <h1 className="mt-3 hyphens-auto break-words font-display text-4xl leading-[1.08] text-ink md:text-6xl md:hyphens-manual">{frontmatter.title}</h1>
+        <p className="mt-6 text-xl leading-relaxed text-muted">{frontmatter.lead}</p>
+        <ArticleMeta doc={doc} className="mt-6 text-sm text-muted" />
+        <div className="mt-10 overflow-hidden rounded-md">{image}</div>
+      </>
+    );
+  }
+
+  if (style === "utomhus") {
+    return (
+      <>
+        <p className="mt-6 inline-flex items-center gap-2 bg-ink px-2.5 py-1 font-mono text-sm font-bold uppercase tracking-[0.16em] text-page">
+          <span aria-hidden="true" className="text-[var(--accent)]">
+            ▲
+          </span>
+          {label}
+        </p>
+        <h1 className="mt-4 hyphens-auto break-words font-display text-5xl font-extrabold uppercase leading-[0.92] text-ink md:text-7xl md:hyphens-manual">
+          {frontmatter.title}
+        </h1>
+        <p className="mt-5 border-l-4 border-[var(--accent)] pl-4 text-lg text-muted">{frontmatter.lead}</p>
+        <div className="mt-8 border-2 border-ink shadow-[6px_6px_0_0_var(--ink)]">{image}</div>
+        <ArticleMeta doc={doc} className="mt-4 font-mono text-sm font-semibold uppercase tracking-[0.1em] text-muted" />
+      </>
+    );
+  }
+
   if (style === "magasin") {
     return (
       <>

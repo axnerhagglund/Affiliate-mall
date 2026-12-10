@@ -25,8 +25,10 @@ Claude ställer de här frågorna i början av en ny sajt, i **en** omgång, och
     - **Naturlig** – mjuk och varm, rundade hörn, toppbild i helbild
     - **Modern** – tekniskt produktblad, skarpa hörn, numrerade listor
     - **Magasin** – söndagsbilaga, papperston, serifer och linjer
+    - **Nordisk** – ljus och stram, mycket luft, nästan inga ramar
+    - **Utomhus** – robust, mörka jordtoner, kraftiga versala rubriker
 
-    Och önskemål om färger? Vill användaren se stilarna med sitt eget innehåll först kan Claude bygga alla tre och skicka skärmbilder, men valet görs ändå av användaren.
+    Och önskemål om färger? Vill användaren se stilarna med sitt eget innehåll först kan Claude bygga de stilar användaren funderar på och skicka skärmbilder, men valet görs ändå av användaren.
 12. Bilder: Runway som på tidigare sajter, egna foton, eller båda?
 
 ## Mall för docs/sajtbrief.md

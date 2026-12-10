@@ -63,9 +63,67 @@
   --shadow-lg: 0 18px 40px -24px rgb(27 25 21 / 0.45);
 }
 
+/* Nordisk: cool white, quiet greys, hardly any frames, gentle 4px corners. */
+[data-style="nordisk"] {
+  --ink: #1e2120;
+  --muted: #5d6361;
+  --line: #e3e5e3;
+  --page: #f7f7f5;
+  --surface: #ffffff;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 6px;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 20px 48px -28px rgb(30 33 32 / 0.35);
+}
+
+/* Utomhus: sand-coloured canvas, near-black earth, hard edges, stamped shadows. */
+[data-style="utomhus"] {
+  --ink: #1d1b16;
+  --muted: #4f493d;
+  --line: #c8bea9;
+  --page: #e9e3d6;
+  --surface: #f4f0e6;
+  --radius-sm: 0;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --shadow-sm: none;
+  --shadow-md: 4px 4px 0 0 var(--ink);
+  --shadow-lg: 6px 6px 0 0 var(--ink);
+}
+
 body {
   background: var(--color-page);
   color: var(--color-ink);
+}
+
+/* Nordisk: large, light headings with tight tracking. */
+[data-style="nordisk"] :is(h1, h2, .font-display) {
+  font-weight: 300;
+  letter-spacing: -0.025em;
+}
+[data-style="nordisk"] h3 {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Utomhus: condensed upper-case display type. */
+[data-style="utomhus"] :is(h1, h2, h3, .font-display) {
+  font-optical-sizing: auto;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* Utomhus: topographic contour lines on dark surfaces (use with a dark background). */
+.topo {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1.2'%3E%3Cpath d='M210 60c70 0 140 40 150 110s-40 160-130 170-170-30-180-110 90-170 160-170z'/%3E%3Cpath d='M212 92c55 0 108 32 115 86s-32 124-102 132-132-24-139-86 71-132 126-132z'/%3E%3Cpath d='M214 124c40 0 78 24 83 62s-24 90-74 96-94-18-99-62 50-96 90-96z'/%3E%3Cpath d='M216 156c24 0 46 14 49 38s-14 54-44 58-56-10-59-38 30-58 54-58z'/%3E%3Cpath d='M218 186c10 0 18 6 19 16s-6 22-18 24-22-4-23-16 12-24 22-24z'/%3E%3Cpath d='M-40 20c60 30 120-10 190 10s110 70 170 40 90-60 140-40'/%3E%3Cpath d='M-40 395c70-30 130 20 200 0s100-60 170-40 90 40 130 30'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 420px 420px;
 }
 
 /* Modern: a faint grid behind the page, like squared paper. */
@@ -104,6 +162,18 @@ body {
   font-weight: 500;
   letter-spacing: 0.08em;
 }
+[data-style="nordisk"] .style-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+[data-style="utomhus"] .style-label {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
 [data-style="magasin"] .style-label {
   font-variant-caps: all-small-caps;
   text-transform: none;
@@ -135,6 +205,30 @@ body {
   padding-top: 0.9em;
   color: var(--ink);
   font-weight: 500;
+}
+[data-style="nordisk"] .prose {
+  font-size: 1.09rem;
+  line-height: 1.75;
+}
+[data-style="nordisk"] .prose h2:not(:where(.not-prose, .not-prose *)) {
+  margin-top: 2.4em;
+  color: var(--ink);
+  font-size: 1.9rem;
+  font-weight: 300;
+}
+[data-style="utomhus"] .prose h2:not(:where(.not-prose, .not-prose *)) {
+  color: var(--ink);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+[data-style="utomhus"] .prose h2:not(:where(.not-prose, .not-prose *))::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 4px;
+  margin-bottom: 0.6rem;
+  background: var(--brand);
 }
 [data-style="modern"] .prose h2:not(:where(.not-prose, .not-prose *)) {
   color: var(--ink);

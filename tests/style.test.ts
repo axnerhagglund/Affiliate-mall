@@ -4,7 +4,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { allSites, type SiteStyle } from "@/config/sites";
 
-const STYLES: SiteStyle[] = ["naturlig", "modern", "magasin"];
+const STYLES: SiteStyle[] = ["naturlig", "modern", "magasin", "nordisk", "utomhus"];
 
 test("every design style has its fonts, its colours and preview images", () => {
   const css = fs.readFileSync(path.join(process.cwd(), "src", "app", "globals.css"), "utf8");

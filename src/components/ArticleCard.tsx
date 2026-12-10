@@ -36,6 +36,63 @@ export function ArticleCard({ doc, headingLevel = "h3" }: { doc: Doc; headingLev
     );
   }
 
+  if (style === "nordisk") {
+    return (
+      <article className="group relative flex flex-col">
+        <div className="overflow-hidden rounded-md">
+          <Picture
+            src={doc.frontmatter.image}
+            alt=""
+            aspect="aspect-[4/5]"
+            className="rounded-none transition duration-500 group-hover:scale-[1.03]"
+            sizes={sizes}
+          />
+        </div>
+        {category && (
+          <p className="mt-5">
+            <CategoryTag title={category.title} />
+          </p>
+        )}
+        <Heading className="mt-1 font-display text-xl leading-snug text-ink">
+          <Link href={doc.href} className="after:absolute after:inset-0">
+            {doc.frontmatter.title}
+          </Link>
+        </Heading>
+        <p className="mt-2 line-clamp-2 text-muted">{doc.frontmatter.lead}</p>
+      </article>
+    );
+  }
+
+  if (style === "utomhus") {
+    return (
+      <article className="group relative flex flex-col border-2 border-ink bg-surface shadow-[4px_4px_0_0_var(--ink)] transition hover:-translate-y-1 hover:shadow-[6px_6px_0_0_var(--ink)]">
+        <div className="flex items-center justify-between gap-3 bg-ink px-3 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-page">
+          <span className="truncate">{category?.navLabel ?? "Guide"}</span>
+          <time dateTime={modified} className="text-[var(--accent)]">
+            {modified}
+          </time>
+        </div>
+        <Picture
+          src={doc.frontmatter.image}
+          alt=""
+          className="rounded-none border-b-2 border-ink saturate-[0.85] transition group-hover:saturate-100"
+          sizes={sizes}
+        />
+        <div className="flex flex-1 flex-col p-5">
+          <Heading className="font-display text-2xl font-extrabold uppercase leading-[1.02] text-ink">
+            <Link href={doc.href} className="after:absolute after:inset-0">
+              {doc.frontmatter.title}
+            </Link>
+          </Heading>
+          <p className="mt-3 line-clamp-3 text-sm text-muted">{doc.frontmatter.lead}</p>
+          <p aria-hidden="true" className="mt-auto pt-4 font-mono text-sm font-bold uppercase tracking-[0.14em] text-brand-dark">
+            Läs guiden <span className="inline-block transition group-hover:translate-x-1">▶</span>
+          </p>
+        </div>
+      </article>
+    );
+  }
+
   if (style === "magasin") {
     return (
       <article className="group relative flex flex-col border-t-2 border-ink pt-4">

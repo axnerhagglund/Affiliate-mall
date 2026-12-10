@@ -34,6 +34,8 @@ function heroLinks() {
 export function Hero() {
   if (style === "modern") return <ModernHero />;
   if (style === "magasin") return <MagasinHero />;
+  if (style === "nordisk") return <NordiskHero />;
+  if (style === "utomhus") return <UtomhusHero />;
   return <NaturligHero />;
 }
 
@@ -260,6 +262,117 @@ function MagasinHero() {
           </div>
         </div>
       </div>
+    </section>
+  );
+}
+
+/** Nordisk: a calm, light headline with lots of air, then the photograph large and quiet. */
+function NordiskHero() {
+  const { primary, secondary } = heroLinks();
+  return (
+    <section className="bg-page">
+      <div className="mx-auto max-w-6xl px-4 pt-16 md:pt-28">
+        <p className="style-label text-muted">{site.siteName}</p>
+        <h1 className="mt-6 max-w-4xl hyphens-auto break-words font-display text-[2.6rem] leading-[1.04] text-ink md:text-7xl md:hyphens-manual">
+          <HeroTitle highlightClass="text-brand-dark" />
+        </h1>
+        <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-end">
+          <p className="max-w-xl text-lg leading-relaxed text-muted">{site.hero.lead}</p>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4 md:justify-end">
+            <Link href={primary.href} className="rounded-full bg-ink px-7 py-3.5 font-medium text-white transition hover:bg-brand-dark">
+              {primary.label}
+            </Link>
+            {secondary && (
+              <Link href={secondary.href} className="group inline-flex items-center gap-2 font-medium text-ink">
+                {secondary.label}
+                <span aria-hidden="true" className="transition group-hover:translate-x-1">
+                  →
+                </span>
+              </Link>
+            )}
+          </div>
+        </div>
+      </div>
+      <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 md:pb-24 md:pt-16">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-brand-soft md:aspect-[16/7]">
+          {site.hero.image ? (
+            <Image
+              src={site.hero.image}
+              alt={site.hero.imageAlt}
+              fill
+              priority
+              sizes="(min-width: 1152px) 1120px, 100vw"
+              className="object-cover"
+              style={{ objectPosition: `${site.hero.imageFocusX ?? 50}% 50%` }}
+            />
+          ) : (
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-brand-soft via-page to-brand-soft" />
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Utomhus: a dark full-bleed photograph with contour lines, a gear tag and a stencilled headline. */
+function UtomhusHero() {
+  const { primary, secondary } = heroLinks();
+  const categories = getVisibleCategories().slice(0, 4);
+  return (
+    <section className="relative isolate overflow-hidden bg-ink text-page">
+      {site.hero.image ? (
+        <Image
+          src={site.hero.image}
+          alt={site.hero.imageAlt}
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover"
+          style={{ objectPosition: `${site.hero.imageFocusX ?? 50}% 50%` }}
+        />
+      ) : (
+        <div aria-hidden="true" className="topo absolute inset-0 -z-20 bg-gradient-to-br from-brand-dark to-ink" />
+      )}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/20" />
+      <div className="mx-auto max-w-6xl px-4 pb-14 pt-24 md:pb-20 md:pt-40">
+        <p className="inline-flex items-center gap-3 border-2 border-[var(--accent)] py-1.5 pl-2 pr-4 font-mono text-sm font-bold uppercase tracking-[0.18em] text-[var(--accent)]">
+          <span aria-hidden="true" className="size-3 rounded-full border-2 border-[var(--accent)]" />
+          {site.siteName} / {site.pillar.guideName}
+        </p>
+        <h1 className="mt-6 max-w-4xl hyphens-auto break-words font-display text-5xl font-extrabold uppercase leading-[0.92] md:text-8xl md:hyphens-manual">
+          <HeroTitle highlightClass="text-[var(--accent)]" />
+        </h1>
+        <p className="mt-6 max-w-xl text-lg text-page/80">{site.hero.lead}</p>
+        <div className="mt-9 flex flex-wrap gap-4">
+          <Link
+            href={primary.href}
+            className="border-2 border-[var(--accent)] bg-[var(--accent)] px-7 py-3.5 font-bold uppercase tracking-wide text-ink transition hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_var(--page)]"
+          >
+            {primary.label}
+          </Link>
+          {secondary && (
+            <Link href={secondary.href} className="border-2 border-page px-7 py-3.5 font-bold uppercase tracking-wide text-page hover:bg-page hover:text-ink">
+              {secondary.label}
+            </Link>
+          )}
+        </div>
+      </div>
+      {categories.length > 0 && (
+        <nav aria-label="Kategorier" className="border-t-2 border-page/20 bg-ink/80 backdrop-blur">
+          <ul className="mx-auto flex max-w-6xl flex-wrap gap-x-8 gap-y-2 px-4 py-4 font-mono text-sm font-semibold uppercase tracking-[0.14em]">
+            {categories.map((category) => (
+              <li key={category.slug}>
+                <Link href={`/${category.slug}`} className="group inline-flex items-center gap-2 text-page/75 hover:text-[var(--accent)]">
+                  <span aria-hidden="true" className="text-[var(--accent)]">
+                    ▲
+                  </span>
+                  {category.navLabel}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </section>
   );
 }
