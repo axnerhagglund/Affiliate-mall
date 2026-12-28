@@ -28,9 +28,9 @@ Färdiga meddelanden för varje steg. Byt ut det inom `<…>`.
 
 ## 5. Bilder
 
-> Skriv Runway-promptar enligt docs/05-bilder.md för startsidan och de publicerade artiklarna. Bilderna ska se ut som riktiga foton från Sverige.
+> Ta fram bilder med Runway enligt docs/05-bilder.md till startsidan och de publicerade artiklarna. Visa motiven och kostnaden först.
 
-> Här är bilderna. Kontrollera att de stämmer med texten, konvertera dem och lägg in dem där de passar.
+> Bilden till <artikel> stämmer inte: <vad som är fel>. Gör om den.
 
 ## 6. Affiliate
 

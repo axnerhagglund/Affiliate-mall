@@ -29,7 +29,7 @@ Claude ställer de här frågorna i början av en ny sajt, i **en** omgång, och
     - **Utomhus** – robust, mörka jordtoner, kraftiga versala rubriker
 
     Och önskemål om färger? Vill användaren se stilarna med sitt eget innehåll först kan Claude bygga de stilar användaren funderar på och skicka skärmbilder, men valet görs ändå av användaren.
-12. Bilder: Runway som på tidigare sajter, egna foton, eller båda?
+12. Bilderna skapar Claude med Runway. Finns det något de ska eller inte ska visa: miljö, årstid, människor, djur?
 
 ## Mall för docs/sajtbrief.md
 
@@ -47,5 +47,5 @@ Claude ställer de här frågorna i början av en ny sajt, i **en** omgång, och
 - **Inspiration:**
 - **Ansvarig och e-post:**
 - **Designstil och färger:**
-- **Bilder:**
+- **Önskemål om bilder:**
 ```
