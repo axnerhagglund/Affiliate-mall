@@ -19,6 +19,7 @@ export function ProductCard({ id, articleSlug }: { id: string; articleSlug: stri
   if (style === "nordisk") return <NordiskCard {...props} />;
   if (style === "utomhus") return <UtomhusCard {...props} />;
   if (style === "skog") return <SkogCard {...props} />;
+  if (style === "studio") return <StudioCard {...props} />;
   return <NaturligCard {...props} />;
 }
 
@@ -298,6 +299,47 @@ function SkogCard({ product, best, others, articleSlug, ad }: Props) {
               <span aria-hidden="true" className="transition group-hover:translate-x-0.5">
                 ›
               </span>
+            </a>
+          </div>
+          <OtherOffers others={others} articleSlug={articleSlug} className="" />
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+/** Studio: a black rule, the image on a grey field, large medium-weight name and price, and a pill button. */
+function StudioCard({ product, best, others, articleSlug, ad }: Props) {
+  return (
+    <aside id={`produkt-${product.id}`} className="not-prose my-12 scroll-mt-24 border-t border-ink pt-6">
+      <div className="grid gap-6 sm:grid-cols-[11rem_1fr]">
+        <div className="bg-surface p-4">
+          <ProductImage product={product} sizes="176px" />
+        </div>
+        <div className="flex flex-col">
+          <div className="flex flex-wrap items-center gap-2">
+            {product.badge && <span className="rounded-full border border-ink px-2.5 py-0.5 text-xs text-ink">{product.badge}</span>}
+            {product.bestFor && <span className="text-xs text-muted">{product.bestFor}</span>}
+          </div>
+          <p className="mt-3 text-2xl font-medium leading-tight tracking-[-0.02em] text-ink">{product.name}</p>
+          <p className="mt-2 text-muted">{product.shortDescription}</p>
+          {ad && <p className="mt-2 text-xs text-muted">{AD_NOTE}</p>}
+          <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-5">
+            <div>
+              <p className="text-3xl font-medium tracking-[-0.03em] text-ink">
+                {formatPrice(best.price)}
+                <OldPrice offer={best} />
+              </p>
+              <p className="text-xs text-muted">
+                {retailerName(best)}, {formatDate(best.priceCheckedAt)} – kan ha ändrats
+              </p>
+            </div>
+            <a
+              href={affiliateUrl(best, articleSlug)}
+              {...linkProps(best)}
+              className="rounded-full bg-brand-dark px-6 py-3 text-white transition hover:opacity-85"
+            >
+              Köp på {retailerName(best)}
             </a>
           </div>
           <OtherOffers others={others} articleSlug={articleSlug} className="" />

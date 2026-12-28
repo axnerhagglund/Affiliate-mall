@@ -37,6 +37,7 @@ export function Hero() {
   if (style === "nordisk") return <NordiskHero />;
   if (style === "utomhus") return <UtomhusHero />;
   if (style === "skog") return <SkogHero />;
+  if (style === "studio") return <StudioHero />;
   return <NaturligHero />;
 }
 
@@ -417,6 +418,48 @@ function SkogHero() {
               </span>
             </Link>
           )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Studio: a huge headline, the photograph full width with a pill on it, then the lead as a large statement. */
+function StudioHero() {
+  const { primary, secondary } = heroLinks();
+  return (
+    <section className="bg-page">
+      <div className="mx-auto max-w-6xl px-4 pt-6 md:pt-10">
+        <h1 className="max-w-5xl hyphens-auto break-words font-display text-[2.9rem] leading-[1] text-ink md:text-[6.25rem] md:hyphens-manual">
+          <HeroTitle highlightClass="" />
+        </h1>
+        <div className="relative mt-10 aspect-[4/3] overflow-hidden bg-surface md:mt-14 md:aspect-[16/9]">
+          {site.hero.image ? (
+            <Image
+              src={site.hero.image}
+              alt={site.hero.imageAlt}
+              fill
+              priority
+              sizes="(min-width: 1152px) 1120px, 100vw"
+              className="object-cover"
+              style={{ objectPosition: `${site.hero.imageFocusX ?? 50}% 50%` }}
+            />
+          ) : (
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-surface to-line" />
+          )}
+          <Link href={primary.href} className="absolute bottom-5 left-5 rounded-full bg-brand-dark px-6 py-3 text-white transition hover:opacity-85">
+            {primary.label}
+          </Link>
+        </div>
+        <div className="grid py-16 md:grid-cols-3 md:py-24">
+          <div className="md:col-span-2 md:col-start-2">
+            <p className="font-display text-3xl font-medium leading-[1.12] tracking-[-0.03em] text-ink md:text-6xl">{site.hero.lead}</p>
+            {secondary && (
+              <Link href={secondary.href} className="mt-8 inline-block rounded-full border border-ink px-5 py-2 text-ink transition hover:bg-ink hover:text-page">
+                {secondary.label}
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </section>

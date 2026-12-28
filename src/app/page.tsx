@@ -7,6 +7,7 @@ import { FeaturedGuides } from "@/components/FeaturedGuides";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { Kicker } from "@/components/Kicker";
+import { StudioHome } from "@/components/StudioHome";
 import { site } from "@/config/sites";
 import { getArticles, getArticlesInCategory, getVisibleCategories } from "@/lib/content";
 import { BREEDER_MAP_PATH, breederMap, mainNavItems } from "@/lib/nav";
@@ -26,6 +27,7 @@ export default function Home() {
     magasin: "mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3",
     nordisk: "mt-10 border-t border-line",
     utomhus: "mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3",
+    studio: "",
     skog: "mt-10 grid grid-cols-2 justify-center gap-4 sm:grid-cols-[repeat(auto-fit,minmax(9rem,11.5rem))]",
   });
   const categoryLink = pick({
@@ -37,6 +39,7 @@ export default function Home() {
       "group grid items-baseline gap-x-10 gap-y-2 border-b border-line py-7 transition hover:pl-2 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto]",
     utomhus:
       "group flex h-full flex-col border-2 border-ink bg-surface p-6 shadow-[4px_4px_0_0_var(--ink)] transition hover:-translate-y-0.5 hover:bg-brand-soft",
+    studio: "",
     skog: "group flex h-full flex-col items-center gap-3 rounded-lg border border-line px-3 py-6 text-center transition hover:border-brand-dark hover:bg-surface",
   });
   const categorySection = pick({
@@ -46,6 +49,7 @@ export default function Home() {
     nordisk: "",
     utomhus: "border-y-2 border-ink",
     skog: "",
+    studio: "",
   });
 
   const categories = (
@@ -112,45 +116,51 @@ export default function Home() {
 
   return (
     <>
-      <Hero />
-      {style === "skog" && categories}
+      {style === "studio" ? (
+        <StudioHome featured={featured} latest={latest} />
+      ) : (
+        <>
+        <Hero />
+        {style === "skog" && categories}
 
-      {featured.length > 0 && (
-        <section aria-labelledby="featured" className={style === "skog" ? "bg-brand-dark text-page" : ""}>
-          <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                {style !== "skog" && <Kicker>Börja här</Kicker>}
-                <h2 id="featured" className={`font-display text-3xl font-semibold md:text-4xl ${style === "skog" ? "text-page" : "mt-2 text-ink"}`}>
-                  Våra bästa guider
-                </h2>
+        {featured.length > 0 && (
+          <section aria-labelledby="featured" className={style === "skog" ? "bg-brand-dark text-page" : ""}>
+            <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
+              <div className="flex items-end justify-between gap-4">
+                <div>
+                  {style !== "skog" && <Kicker>Börja här</Kicker>}
+                  <h2 id="featured" className={`font-display text-3xl font-semibold md:text-4xl ${style === "skog" ? "text-page" : "mt-2 text-ink"}`}>
+                    Våra bästa guider
+                  </h2>
+                </div>
+                <Link
+                  href="#latest"
+                  className={`inline-flex shrink-0 items-center gap-1 text-sm font-semibold ${style === "skog" ? "text-[var(--accent)] hover:text-page" : "text-brand hover:text-brand-dark"}`}
+                >
+                  Se alla guider <Chevron />
+                </Link>
               </div>
-              <Link
-                href="#latest"
-                className={`inline-flex shrink-0 items-center gap-1 text-sm font-semibold ${style === "skog" ? "text-[var(--accent)] hover:text-page" : "text-brand hover:text-brand-dark"}`}
-              >
-                Se alla guider <Chevron />
-              </Link>
+              <FeaturedGuides docs={featured} />
             </div>
-            <FeaturedGuides docs={featured} />
-          </div>
-        </section>
-      )}
+          </section>
+        )}
 
-      {style !== "skog" && categories}
+        {style !== "skog" && categories}
 
-      {latest.length > 0 && (
-        <section aria-labelledby="latest" className="mx-auto max-w-6xl px-4 py-16 md:py-20">
-          <Kicker>Nytt på sajten</Kicker>
-          <h2 id="latest" className="mt-2 scroll-mt-24 font-display text-3xl font-semibold text-ink md:text-4xl">
-            Senaste artiklarna
-          </h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {latest.map((doc) => (
-              <ArticleCard key={doc.href} doc={doc} />
-            ))}
-          </div>
-        </section>
+        {latest.length > 0 && (
+          <section aria-labelledby="latest" className="mx-auto max-w-6xl px-4 py-16 md:py-20">
+            <Kicker>Nytt på sajten</Kicker>
+            <h2 id="latest" className="mt-2 scroll-mt-24 font-display text-3xl font-semibold text-ink md:text-4xl">
+              Senaste artiklarna
+            </h2>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {latest.map((doc) => (
+                <ArticleCard key={doc.href} doc={doc} />
+              ))}
+            </div>
+          </section>
+        )}
+        </>
       )}
 
       {site.faq.length > 0 && (

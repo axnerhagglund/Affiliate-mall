@@ -1,7 +1,7 @@
 // Relative import: next.config.ts reads this file too.
 import { site, type SiteStyle } from "../config/sites";
 
-export const STYLES: SiteStyle[] = ["naturlig", "modern", "magasin", "nordisk", "utomhus", "skog"];
+export const STYLES: SiteStyle[] = ["naturlig", "modern", "magasin", "nordisk", "utomhus", "skog", "studio"];
 
 /**
  * The design style this build renders. The SITE_STYLE env variable overrides the

@@ -43,6 +43,15 @@ const look = pick({
     count: "text-muted/60",
     rule: "border-t border-line",
   },
+  studio: {
+    footer: "mt-auto border-t border-ink bg-page",
+    name: "text-xl font-medium tracking-tight text-ink",
+    text: "text-muted",
+    heading: "text-sm text-muted",
+    link: "text-ink hover:text-muted",
+    count: "text-muted",
+    rule: "border-t border-line",
+  },
   skog: {
     footer: "mt-auto rounded-tr-[6rem] border-r border-t border-line bg-page",
     name: "text-xl font-bold text-brand-dark",
@@ -64,6 +73,7 @@ const look = pick({
 });
 
 export function Footer() {
+  if (style === "studio") return <StudioFooter />;
   return (
     <footer className={look.footer}>
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[2fr_1fr_1fr]">
@@ -141,6 +151,80 @@ export function Footer() {
           {site.siteName}
         </p>
       )}
+    </footer>
+  );
+}
+
+/** Studio: the name on the left, the categories as large lines, the site links in a plain column. */
+function StudioFooter() {
+  return (
+    <footer className={look.footer}>
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1fr_1.2fr_0.8fr]">
+        <div>
+          <Link href="/" className={look.name}>
+            {site.siteName}
+          </Link>
+          <p className="mt-3 max-w-xs text-sm text-muted">{site.description}</p>
+        </div>
+        <nav aria-labelledby="footer-categories">
+          <h2 id="footer-categories" className="sr-only">
+            Kategorier
+          </h2>
+          <ul className="space-y-1">
+            {getVisibleCategories().map((category) => (
+              <li key={category.slug}>
+                <Link href={`/${category.slug}`} className="text-3xl font-medium leading-tight tracking-tight text-ink hover:text-muted md:text-4xl">
+                  {category.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-about">
+          <h2 id="footer-about" className="sr-only">
+            Om sajten
+          </h2>
+          <ul className="space-y-1 text-[0.95rem]">
+            <li>
+              <Link href="/om-oss" className={look.link}>
+                Om oss
+              </Link>
+            </li>
+            {statistics && (
+              <li>
+                <Link href={STATISTICS_PATH} className={look.link}>
+                  {statistics.navLabel}
+                </Link>
+              </li>
+            )}
+            <li>
+              <Link href="/integritetspolicy" className={look.link}>
+                Integritetspolicy
+              </Link>
+            </li>
+            <li>
+              <Link href="/affiliate" className={look.link}>
+                Affiliate-information
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div className={look.rule}>
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-muted md:flex-row md:justify-between">
+          <p>
+            © {site.foundedYear} {site.siteName}
+          </p>
+          {siteHasAffiliateLinks() && (
+            <p>
+              {site.affiliateDisclosure}{" "}
+              <Link href="/affiliate" className="underline hover:text-ink">
+                Så tjänar sajten pengar
+              </Link>
+            </p>
+          )}
+        </div>
+      </div>
     </footer>
   );
 }

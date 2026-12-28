@@ -109,6 +109,24 @@
   --shadow-md: 0 14px 32px -20px rgb(17 17 17 / 0.35);
 }
 
+/* Studio: pure white and black, square edges, no shadows; pills stay round. */
+[data-style="studio"] {
+  --font-heading: var(--font-body);
+  --ink: #000000;
+  --muted: #6c6c6c;
+  --line: #e4e4e4;
+  --page: #ffffff;
+  --surface: #f4f4f2;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 20px 40px -24px rgb(0 0 0 / 0.35);
+}
+
 body {
   background: var(--color-page);
   color: var(--color-ink);
@@ -131,6 +149,32 @@ body {
 }
 [data-style="skog"] h3 {
   font-weight: 600;
+}
+
+/* Studio: medium-weight grotesk, tightly tracked at every size. */
+[data-style="studio"] :is(h1, h2, h3, .font-display) {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+[data-style="studio"] body {
+  letter-spacing: -0.01em;
+}
+
+/* A line of large text that scrolls sideways; still when the reader prefers less motion. */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
 }
 
 /* Utomhus: condensed upper-case display type. */
@@ -183,6 +227,12 @@ body {
   font-weight: 500;
   letter-spacing: 0.08em;
 }
+[data-style="studio"] .style-label {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
 [data-style="skog"] .style-label {
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -230,6 +280,17 @@ body {
   padding-top: 0.9em;
   color: var(--ink);
   font-weight: 500;
+}
+[data-style="studio"] .prose h2:not(:where(.not-prose, .not-prose *)) {
+  border-top: 1px solid var(--ink);
+  padding-top: 0.8em;
+  color: var(--ink);
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+[data-style="studio"] .prose a:not(:where(.not-prose, .not-prose *)) {
+  color: var(--ink);
 }
 [data-style="skog"] .prose h2:not(:where(.not-prose, .not-prose *)) {
   color: var(--brand-dark);
