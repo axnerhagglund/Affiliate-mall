@@ -12,6 +12,7 @@ export function Header() {
   if (style === "magasin") return <MagasinHeader />;
   if (style === "utomhus") return <UtomhusHeader />;
   if (style === "skog") return <SkogHeader />;
+  if (style === "studio") return <StudioHeader />;
   const modern = style === "modern";
   return (
     <header
@@ -22,6 +23,7 @@ export function Header() {
         nordisk: "sticky top-0 z-30 bg-page/90 backdrop-blur",
         utomhus: "",
         skog: "",
+        studio: "",
       })}
     >
       {modern && <div aria-hidden="true" className="h-1 bg-brand" />}
@@ -36,10 +38,36 @@ export function Header() {
               nordisk: "flex items-center gap-8 text-[0.95rem]",
               utomhus: "",
               skog: "",
+              studio: "",
             })}
           >
             <MainLinks />
             <li className={style === "nordisk" ? "pl-2" : "border-l border-line pl-4"}>
+              <CtaLink />
+            </li>
+          </ul>
+        </nav>
+        <MobileMenu />
+      </div>
+    </header>
+  );
+}
+
+/** Studio: a plain white bar, the name left and large quiet links spread across it. */
+function StudioHeader() {
+  return (
+    <header className="sticky top-0 z-30 bg-page/95 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-4">
+        <Logo />
+        <nav aria-label="Huvudmeny" className="hidden lg:block">
+          <ul className="flex items-center gap-9 text-lg">
+            <MainLinks
+              classes={{
+                base: "relative py-1 text-ink transition hover:text-muted",
+                active: "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-ink",
+              }}
+            />
+            <li className="pl-4">
               <CtaLink />
             </li>
           </ul>
@@ -170,6 +198,7 @@ function Logo() {
         nordisk: "font-display text-xl font-medium tracking-tight text-ink",
         utomhus: "",
         skog: "",
+        studio: "text-xl font-medium tracking-tight text-ink",
       })}
     >
       {site.siteName}
@@ -197,6 +226,7 @@ function CtaLink() {
         magasin: "font-semibold text-brand-dark underline decoration-2 underline-offset-[6px] hover:text-ink",
         nordisk: "rounded-full bg-ink px-5 py-2.5 font-medium text-white hover:bg-brand-dark",
         utomhus: "bg-[var(--accent)] px-4 py-2 font-bold text-ink hover:bg-page",
+        studio: "rounded-full bg-brand-dark px-5 py-2 text-white transition hover:opacity-85",
         skog: "rounded-full bg-[var(--accent)] px-5 py-2.5 font-semibold text-brand-dark transition hover:brightness-95",
       })}
     >
@@ -240,7 +270,7 @@ function MobileMenu() {
             <Link
               href={cta.href}
               className={`block rounded-lg px-3 py-2 text-center font-semibold ${
-                style === "naturlig" ? "bg-brand text-white" : style === "utomhus" ? "bg-[var(--accent)] text-ink" : style === "skog" ? "bg-brand-dark text-page" : "bg-ink text-white"
+                style === "naturlig" ? "bg-brand text-white" : style === "utomhus" ? "bg-[var(--accent)] text-ink" : style === "skog" || style === "studio" ? "bg-brand-dark text-page" : "bg-ink text-white"
               }`}
             >
               {cta.label}

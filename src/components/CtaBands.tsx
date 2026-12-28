@@ -34,6 +34,24 @@ export function MainCtaBand() {
       </section>
     );
   }
+  if (style === "studio") {
+    return (
+      <section className="bg-page">
+        <div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
+          <div className="grid gap-8 border-t border-ink pt-6 md:grid-cols-3">
+            <p className="text-[0.95rem] text-ink">{cta.kicker}</p>
+            <div className="md:col-span-2">
+              <h2 className="font-display text-4xl leading-[1.04] text-ink md:text-7xl">{cta.title}</h2>
+              <p className="mt-6 max-w-xl text-lg text-muted">{cta.text}</p>
+              <Link href={cta.href} className="mt-8 inline-block rounded-full bg-brand-dark px-6 py-3 text-white transition hover:opacity-85">
+                {cta.label}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
   if (style === "skog") {
     return (
       <section className="bg-brand-dark text-page">

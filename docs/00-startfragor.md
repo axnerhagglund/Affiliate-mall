@@ -28,6 +28,7 @@ Claude ställer de här frågorna i början av en ny sajt, i **en** omgång, och
     - **Nordisk** – ljus och stram, mycket luft, nästan inga ramar
     - **Utomhus** – robust, mörka jordtoner, kraftiga versala rubriker
     - **Skog** – ren och kraftfull, vit botten med mörka fält, feta rubriker, ikonrutor för kategorierna
+    - **Studio** – stram och svartvit, enorma rubriker, svarta linjer och rundade knappar
 
     Och önskemål om färger? Vill användaren se stilarna med sitt eget innehåll först kan Claude bygga de stilar användaren funderar på och skicka skärmbilder, men valet görs ändå av användaren.
 12. Bilderna skapar Claude med Runway. Finns det något de ska eller inte ska visa: miljö, årstid, människor, djur?

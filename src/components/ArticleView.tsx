@@ -147,6 +147,18 @@ function ArticleHeader({ doc, label }: { doc: Doc; label: string }) {
     );
   }
 
+  if (style === "studio") {
+    return (
+      <>
+        <p className="mt-8 text-sm text-muted">{label}</p>
+        <h1 className="mt-3 hyphens-auto break-words font-display text-[2.6rem] leading-[1.02] text-ink md:text-7xl md:hyphens-manual">{frontmatter.title}</h1>
+        <p className="mt-6 text-2xl font-medium leading-snug tracking-[-0.02em] text-ink/80">{frontmatter.lead}</p>
+        <ArticleMeta doc={doc} className="mt-6 text-sm text-muted" />
+        <div className="mt-10">{image}</div>
+      </>
+    );
+  }
+
   if (style === "skog") {
     return (
       <>

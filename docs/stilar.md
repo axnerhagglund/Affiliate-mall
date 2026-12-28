@@ -1,8 +1,8 @@
 # Välj designstil
 
-Varje ny sajt får en av sex stilar. **Du väljer själv** i startfrågorna, och Claude bygger sajten i den stilen. Färgerna väljs separat (`themeColors`), så samma stil kan se olika ut på olika sajter.
+Varje ny sajt får en av sju stilar. **Du väljer själv** i startfrågorna, och Claude bygger sajten i den stilen. Färgerna väljs separat (`themeColors`), så samma stil kan se olika ut på olika sajter.
 
-Bilderna visar exempelsajten med samma innehåll i alla sex stilarna. Den har inga foton, så bildytorna visar mallens platshållare; med riktiga bilder blir skillnaden ännu tydligare.
+Bilderna visar exempelsajten med samma innehåll i alla sju stilarna. Den har inga foton, så bildytorna visar mallens platshållare; med riktiga bilder blir skillnaden ännu tydligare.
 
 ## Naturlig – mjuk och varm
 
@@ -65,6 +65,18 @@ Bilderna visar stilen i svart och vitt. Färgerna väljer den som bygger sajten 
 | Produktkort | Mobil |
 |---|---|
 | ![Skog: produktkort](stilar/skog-produktkort.webp) | ![Skog: mobil](stilar/skog-mobil.webp) |
+
+## Studio – stram och svartvit
+
+Helt vitt och svart, enorma rubriker i en grotesk i medelvikt med tätt teckenavstånd, ingressen som ett stort påstående förskjutet åt höger, en rullande rad med kategorinamnen i stor text, avsnitt som börjar med en svart linje, rubrik, kort text och en knapp med rundad kontur, bilder utan ramar och sidfot med kategorierna som stora rader. Geist till både rubriker och brödtext. Passar design, mode, teknik och sajter som vill kännas exklusiva.
+
+Bilderna visar stilen i svart och vitt. Färgen väljer den som bygger sajten: `primaryDark` blir de fyllda knapparna.
+
+![Studio: startsidan](stilar/studio-startsida.webp)
+
+| Produktkort | Mobil |
+|---|---|
+| ![Studio: produktkort](stilar/studio-produktkort.webp) | ![Studio: mobil](stilar/studio-mobil.webp) |
 
 ## Så sätts stilen
 

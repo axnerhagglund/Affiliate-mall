@@ -43,9 +43,10 @@ export type StatisticsModule = {
  * - "nordisk": Nordic minimal, light and airy, large light headings, almost no frames, images first.
  * - "utomhus": rugged outdoor look, dark earth tones, condensed upper-case headings, gear-tag labels.
  * - "skog": white page, dark bands from primaryDark, accent buttons on dark areas, bold rounded sans, icon tiles.
+ * - "studio": stark black and white, huge medium-weight grotesk headings, ruled section rows, pill buttons, a scrolling category line.
  * Colours still come from themeColors. See docs/02-konfiguration.md.
  */
-export type SiteStyle = "naturlig" | "modern" | "magasin" | "nordisk" | "utomhus" | "skog";
+export type SiteStyle = "naturlig" | "modern" | "magasin" | "nordisk" | "utomhus" | "skog" | "studio";
 
 export type SiteConfig = {
   /** Folder name under src/content and src/data, and the value of the SITE env variable. */

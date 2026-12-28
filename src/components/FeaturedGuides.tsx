@@ -14,6 +14,7 @@ export function FeaturedGuides({ docs }: { docs: Doc[] }) {
   if (style === "nordisk") return <NordiskFeatured main={main} others={others} />;
   if (style === "utomhus") return <UtomhusFeatured main={main} others={others} />;
   if (style === "skog") return <SkogFeatured docs={[main, ...others]} />;
+  if (style === "studio") return <StudioFeatured docs={[main, ...others]} />;
   return <NaturligFeatured main={main} others={others} />;
 }
 
@@ -243,6 +244,31 @@ function SkogFeatured({ docs }: { docs: Doc[] }) {
               </Link>
             </h3>
             <p className="mt-1 line-clamp-2 text-sm text-muted">{doc.frontmatter.lead}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+/** Studio: large images without frames, the title left and the label right underneath. */
+function StudioFeatured({ docs }: { docs: Doc[] }) {
+  return (
+    <div className="mt-10 grid gap-x-7 gap-y-12 md:grid-cols-2">
+      {docs.map((doc) => (
+        <article key={doc.href} className="group relative">
+          <div className="relative aspect-[4/3] overflow-hidden bg-surface">
+            <div className="absolute inset-0 transition duration-700 group-hover:scale-[1.02]">
+              <CoverImage doc={doc} sizes="(min-width: 768px) 50vw, 100vw" />
+            </div>
+          </div>
+          <div className="mt-2 flex items-baseline justify-between gap-4 text-[0.95rem]">
+            <h3 className="text-ink">
+              <Link href={doc.href} className="after:absolute after:inset-0">
+                {doc.frontmatter.title}
+              </Link>
+            </h3>
+            <span className="shrink-0 text-muted">Utvald guide</span>
           </div>
         </article>
       ))}

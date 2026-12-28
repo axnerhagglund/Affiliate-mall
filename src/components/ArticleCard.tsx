@@ -36,6 +36,31 @@ export function ArticleCard({ doc, headingLevel = "h3" }: { doc: Doc; headingLev
     );
   }
 
+  if (style === "studio") {
+    return (
+      <article className="group relative flex flex-col">
+        <div className="overflow-hidden bg-surface">
+          <Picture
+            src={doc.frontmatter.image}
+            alt=""
+            aspect="aspect-[4/3]"
+            className="rounded-none transition duration-700 group-hover:scale-[1.02]"
+            sizes={sizes}
+          />
+        </div>
+        <p className="mt-3 text-xs text-muted">
+          <time dateTime={modified}>{formatDate(modified)}</time>
+          {category && <> i {category.title}</>}
+        </p>
+        <Heading className="mt-3 font-display text-2xl leading-[1.08] text-ink/75 transition group-hover:text-ink">
+          <Link href={doc.href} className="after:absolute after:inset-0">
+            {doc.frontmatter.title}
+          </Link>
+        </Heading>
+      </article>
+    );
+  }
+
   if (style === "skog") {
     return (
       <article className="group relative flex flex-col overflow-hidden rounded-xl bg-surface shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
