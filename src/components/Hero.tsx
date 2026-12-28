@@ -36,6 +36,7 @@ export function Hero() {
   if (style === "magasin") return <MagasinHero />;
   if (style === "nordisk") return <NordiskHero />;
   if (style === "utomhus") return <UtomhusHero />;
+  if (style === "skog") return <SkogHero />;
   return <NaturligHero />;
 }
 
@@ -373,6 +374,51 @@ function UtomhusHero() {
           </ul>
         </nav>
       )}
+    </section>
+  );
+}
+
+/** Skog: a full-bleed photograph under a soft dark veil, a bold headline and an accent button. */
+function SkogHero() {
+  const { primary, secondary } = heroLinks();
+  return (
+    <section className="relative isolate overflow-hidden bg-brand-dark text-page">
+      {site.hero.image ? (
+        <Image
+          src={site.hero.image}
+          alt={site.hero.imageAlt}
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover"
+          style={{ objectPosition: `${site.hero.imageFocusX ?? 50}% 50%` }}
+        />
+      ) : (
+        <div aria-hidden="true" className="absolute inset-0 -z-20 bg-gradient-to-br from-brand-dark via-brand-dark to-ink" />
+      )}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/45 to-black/15" />
+      <div className="mx-auto max-w-6xl px-4 py-28 md:py-40">
+        <h1 className="max-w-3xl hyphens-auto break-words font-display text-[2.6rem] leading-[1.05] md:text-6xl md:hyphens-manual">
+          <HeroTitle highlightClass="" />
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg text-page/85">{site.hero.lead}</p>
+        <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <Link
+            href={primary.href}
+            className="rounded-md bg-[var(--accent)] px-7 py-3.5 font-semibold text-brand-dark transition hover:brightness-95"
+          >
+            {primary.label}
+          </Link>
+          {secondary && (
+            <Link href={secondary.href} className="group inline-flex items-center gap-2 font-medium text-page">
+              {secondary.label}
+              <span aria-hidden="true" className="transition group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
+          )}
+        </div>
+      </div>
     </section>
   );
 }

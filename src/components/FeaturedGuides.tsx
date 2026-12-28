@@ -13,6 +13,7 @@ export function FeaturedGuides({ docs }: { docs: Doc[] }) {
   if (style === "magasin") return <MagasinFeatured main={main} others={others} />;
   if (style === "nordisk") return <NordiskFeatured main={main} others={others} />;
   if (style === "utomhus") return <UtomhusFeatured main={main} others={others} />;
+  if (style === "skog") return <SkogFeatured docs={[main, ...others]} />;
   return <NaturligFeatured main={main} others={others} />;
 }
 
@@ -220,6 +221,31 @@ function UtomhusFeatured({ main, others }: Props) {
           </article>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** Skog: equal photo cards on the dark band, the title on a light strip below. */
+function SkogFeatured({ docs }: { docs: Doc[] }) {
+  return (
+    <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {docs.map((doc) => (
+        <article key={doc.href} className="group relative flex flex-col overflow-hidden rounded-xl bg-page text-ink">
+          <div className="relative aspect-[16/9] overflow-hidden bg-brand">
+            <div className="absolute inset-0 transition duration-500 group-hover:scale-[1.03]">
+              <CoverImage doc={doc} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+            </div>
+          </div>
+          <div className="flex flex-1 flex-col px-5 py-4">
+            <h3 className="font-semibold leading-snug">
+              <Link href={doc.href} className="after:absolute after:inset-0">
+                {doc.frontmatter.title}
+              </Link>
+            </h3>
+            <p className="mt-1 line-clamp-2 text-sm text-muted">{doc.frontmatter.lead}</p>
+          </div>
+        </article>
+      ))}
     </div>
   );
 }

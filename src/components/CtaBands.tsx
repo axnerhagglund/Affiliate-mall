@@ -34,6 +34,23 @@ export function MainCtaBand() {
       </section>
     );
   }
+  if (style === "skog") {
+    return (
+      <section className="bg-brand-dark text-page">
+        <div className="mx-auto max-w-3xl px-4 py-20 text-center md:py-24">
+          <p className="style-label text-[var(--accent)]">{cta.kicker}</p>
+          <h2 className="mt-4 font-display text-4xl leading-tight md:text-5xl">{cta.title}</h2>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-page/80">{cta.text}</p>
+          <Link
+            href={cta.href}
+            className="mt-9 inline-flex items-center gap-2 rounded-md bg-[var(--accent)] px-7 py-3.5 font-semibold text-brand-dark transition hover:brightness-95"
+          >
+            {cta.label} <Chevron />
+          </Link>
+        </div>
+      </section>
+    );
+  }
   if (style === "nordisk") {
     return (
       <section className="bg-brand-soft/70">

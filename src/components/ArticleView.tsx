@@ -147,6 +147,20 @@ function ArticleHeader({ doc, label }: { doc: Doc; label: string }) {
     );
   }
 
+  if (style === "skog") {
+    return (
+      <>
+        <p className="mt-6">
+          <span className="rounded-full bg-brand-soft px-3 py-1 text-sm font-medium text-brand-dark">{label}</span>
+        </p>
+        <h1 className="mt-5 hyphens-auto break-words font-display text-4xl leading-[1.08] text-brand-dark md:text-5xl md:hyphens-manual">{frontmatter.title}</h1>
+        <p className="mt-5 text-lg text-muted">{frontmatter.lead}</p>
+        <div className="mt-8 overflow-hidden rounded-xl">{image}</div>
+        <ArticleMeta doc={doc} className="mt-4 text-sm text-muted" />
+      </>
+    );
+  }
+
   if (style === "nordisk") {
     return (
       <>

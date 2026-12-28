@@ -11,6 +11,7 @@ import { type NavItem, NavLinks, NavLinksFallback, navLinkClasses } from "./NavL
 export function Header() {
   if (style === "magasin") return <MagasinHeader />;
   if (style === "utomhus") return <UtomhusHeader />;
+  if (style === "skog") return <SkogHeader />;
   const modern = style === "modern";
   return (
     <header
@@ -20,6 +21,7 @@ export function Header() {
         magasin: "",
         nordisk: "sticky top-0 z-30 bg-page/90 backdrop-blur",
         utomhus: "",
+        skog: "",
       })}
     >
       {modern && <div aria-hidden="true" className="h-1 bg-brand" />}
@@ -33,10 +35,36 @@ export function Header() {
               magasin: "",
               nordisk: "flex items-center gap-8 text-[0.95rem]",
               utomhus: "",
+              skog: "",
             })}
           >
             <MainLinks />
             <li className={style === "nordisk" ? "pl-2" : "border-l border-line pl-4"}>
+              <CtaLink />
+            </li>
+          </ul>
+        </nav>
+        <MobileMenu />
+      </div>
+    </header>
+  );
+}
+
+/** Skog: a dark bar (primaryDark) with a lower-case name, bold links and an accent button. */
+function SkogHeader() {
+  return (
+    <header className="sticky top-0 z-30 bg-brand-dark text-page">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
+        <Logo />
+        <nav aria-label="Huvudmeny" className="hidden lg:block">
+          <ul className="flex items-center gap-7 text-[0.95rem] font-semibold">
+            <MainLinks
+              classes={{
+                base: "relative py-2 text-page/85 transition hover:text-page",
+                active: "text-page after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-[var(--accent)]",
+              }}
+            />
+            <li className="pl-2">
               <CtaLink />
             </li>
           </ul>
@@ -101,6 +129,14 @@ function MagasinHeader() {
 }
 
 function Logo() {
+  if (style === "skog") {
+    return (
+      <Link href="/" className="text-xl font-semibold tracking-tight text-page">
+        {site.siteName.toLowerCase()}
+        <span className="text-[var(--accent)]">.</span>
+      </Link>
+    );
+  }
   if (style === "utomhus") {
     return (
       <Link href="/" className="flex items-center gap-3 font-display text-2xl font-extrabold uppercase leading-none tracking-wide text-page">
@@ -133,6 +169,7 @@ function Logo() {
         magasin: "font-display text-2xl text-ink",
         nordisk: "font-display text-xl font-medium tracking-tight text-ink",
         utomhus: "",
+        skog: "",
       })}
     >
       {site.siteName}
@@ -160,6 +197,7 @@ function CtaLink() {
         magasin: "font-semibold text-brand-dark underline decoration-2 underline-offset-[6px] hover:text-ink",
         nordisk: "rounded-full bg-ink px-5 py-2.5 font-medium text-white hover:bg-brand-dark",
         utomhus: "bg-[var(--accent)] px-4 py-2 font-bold text-ink hover:bg-page",
+        skog: "rounded-full bg-[var(--accent)] px-5 py-2.5 font-semibold text-brand-dark transition hover:brightness-95",
       })}
     >
       {cta.label}
@@ -202,7 +240,7 @@ function MobileMenu() {
             <Link
               href={cta.href}
               className={`block rounded-lg px-3 py-2 text-center font-semibold ${
-                style === "naturlig" ? "bg-brand text-white" : style === "utomhus" ? "bg-[var(--accent)] text-ink" : "bg-ink text-white"
+                style === "naturlig" ? "bg-brand text-white" : style === "utomhus" ? "bg-[var(--accent)] text-ink" : style === "skog" ? "bg-brand-dark text-page" : "bg-ink text-white"
               }`}
             >
               {cta.label}

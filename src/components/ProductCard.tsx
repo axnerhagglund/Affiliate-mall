@@ -18,6 +18,7 @@ export function ProductCard({ id, articleSlug }: { id: string; articleSlug: stri
   if (style === "magasin") return <MagasinCard {...props} />;
   if (style === "nordisk") return <NordiskCard {...props} />;
   if (style === "utomhus") return <UtomhusCard {...props} />;
+  if (style === "skog") return <SkogCard {...props} />;
   return <NaturligCard {...props} />;
 }
 
@@ -259,6 +260,49 @@ function UtomhusCard({ product, best, others, articleSlug, ad }: Props) {
           ▶
         </span>
       </a>
+    </aside>
+  );
+}
+
+/** Skog: a rounded card with a dark badge, a bold price and a button in the dark brand colour. */
+function SkogCard({ product, best, others, articleSlug, ad }: Props) {
+  return (
+    <aside id={`produkt-${product.id}`} className="not-prose relative my-8 scroll-mt-24 rounded-2xl border border-line bg-surface p-5 md:p-6">
+      {product.badge && (
+        <p className="absolute -top-3 left-5 rounded-full bg-brand-dark px-3 py-1 text-xs font-semibold text-page">{product.badge}</p>
+      )}
+      <div className="grid gap-5 sm:grid-cols-[10rem_1fr]">
+        <div className="overflow-hidden rounded-lg">
+          <ProductImage product={product} sizes="160px" />
+        </div>
+        <div className="flex flex-col">
+          <p className="text-lg font-semibold text-ink">{product.name}</p>
+          <p className="mt-1 text-sm text-muted">{product.shortDescription}</p>
+          {ad && <p className="mt-2 text-xs text-muted">{AD_NOTE}</p>}
+          <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-4">
+            <div>
+              <p className="text-2xl font-bold text-brand-dark">
+                {formatPrice(best.price)}
+                <OldPrice offer={best} />
+              </p>
+              <p className="text-xs text-muted">
+                Pris hos {retailerName(best)} {formatDate(best.priceCheckedAt)} – kan ha ändrats
+              </p>
+            </div>
+            <a
+              href={affiliateUrl(best, articleSlug)}
+              {...linkProps(best)}
+              className="group inline-flex items-center gap-2 rounded-md bg-brand-dark px-5 py-3 font-semibold text-page transition hover:bg-brand"
+            >
+              Köp på {retailerName(best)}
+              <span aria-hidden="true" className="transition group-hover:translate-x-0.5">
+                ›
+              </span>
+            </a>
+          </div>
+          <OtherOffers others={others} articleSlug={articleSlug} className="" />
+        </div>
+      </div>
     </aside>
   );
 }

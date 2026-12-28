@@ -9,6 +9,7 @@ export function CategoryTag({ title }: { title: string }) {
         magasin: "style-label inline-block text-brand-dark",
         nordisk: "inline-block text-sm text-muted",
         utomhus: "style-label inline-block bg-ink px-2 py-0.5 text-page",
+        skog: "inline-block rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-medium text-brand-dark",
       })}
     >
       {title}

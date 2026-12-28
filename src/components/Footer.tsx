@@ -43,6 +43,15 @@ const look = pick({
     count: "text-muted/60",
     rule: "border-t border-line",
   },
+  skog: {
+    footer: "mt-auto rounded-tr-[6rem] border-r border-t border-line bg-page",
+    name: "text-xl font-bold text-brand-dark",
+    text: "text-muted",
+    heading: "font-semibold text-brand-dark",
+    link: "text-ink/80 hover:text-brand-dark",
+    count: "text-muted/60",
+    rule: "border-t border-line",
+  },
   utomhus: {
     footer: "topo mt-auto border-t-4 border-[var(--accent)] bg-ink text-page",
     name: "font-display text-3xl font-extrabold uppercase text-page",
