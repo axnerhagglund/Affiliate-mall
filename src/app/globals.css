@@ -97,6 +97,18 @@
   --shadow-lg: 6px 6px 0 0 var(--ink);
 }
 
+/* Skog: neutral white and near-black; the dark bands and the accent buttons come from the site colours. */
+[data-style="skog"] {
+  --font-heading: var(--font-body);
+  --ink: #111111;
+  --muted: #555555;
+  --line: #e5e5e5;
+  --page: #ffffff;
+  --surface: #f5f5f4;
+  --shadow-sm: none;
+  --shadow-md: 0 14px 32px -20px rgb(17 17 17 / 0.35);
+}
+
 body {
   background: var(--color-page);
   color: var(--color-ink);
@@ -110,6 +122,15 @@ body {
 [data-style="nordisk"] h3 {
   font-weight: 500;
   letter-spacing: -0.01em;
+}
+
+/* Skog: bold, tightly tracked headings in the dark brand colour. */
+[data-style="skog"] :is(h1, h2, .font-display) {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+[data-style="skog"] h3 {
+  font-weight: 600;
 }
 
 /* Utomhus: condensed upper-case display type. */
@@ -162,6 +183,10 @@ body {
   font-weight: 500;
   letter-spacing: 0.08em;
 }
+[data-style="skog"] .style-label {
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
 [data-style="nordisk"] .style-label {
   font-size: 0.8125rem;
   font-weight: 500;
@@ -205,6 +230,11 @@ body {
   padding-top: 0.9em;
   color: var(--ink);
   font-weight: 500;
+}
+[data-style="skog"] .prose h2:not(:where(.not-prose, .not-prose *)) {
+  color: var(--brand-dark);
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 [data-style="nordisk"] .prose {
   font-size: 1.09rem;

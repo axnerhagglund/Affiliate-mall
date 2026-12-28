@@ -20,6 +20,7 @@ Starta en Claude Code-session med det nya repot och be Claude sätta upp en moln
 
 - **Installationsskript:** `npm ci` i repots mapp.
 - **Miljövariabel:** `NEXT_TELEMETRY_DISABLED=1`.
+- **Runway** ska vara kopplat till Claude, eftersom Claude skapar sajtens bilder med det (se [05-bilder.md](05-bilder.md)).
 - **Nätverk:** paketregister är tillåtna som standard. Lägg till alla värdar som artiklarna och guiderna kan behöva, se nedan. Lägg till sajtens egen domän efter lansering, så att Claude kan kontrollera den.
 
 ### Vilka värdar ska med?

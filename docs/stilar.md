@@ -1,8 +1,8 @@
 # Välj designstil
 
-Varje ny sajt får en av fem stilar. **Du väljer själv** i startfrågorna, och Claude bygger sajten i den stilen. Färgerna väljs separat (`themeColors`), så samma stil kan se olika ut på olika sajter.
+Varje ny sajt får en av sex stilar. **Du väljer själv** i startfrågorna, och Claude bygger sajten i den stilen. Färgerna väljs separat (`themeColors`), så samma stil kan se olika ut på olika sajter.
 
-Bilderna visar exempelsajten med samma innehåll i alla fem stilarna. Den har inga foton, så bildytorna visar mallens platshållare; med riktiga bilder blir skillnaden ännu tydligare.
+Bilderna visar exempelsajten med samma innehåll i alla sex stilarna. Den har inga foton, så bildytorna visar mallens platshållare; med riktiga bilder blir skillnaden ännu tydligare.
 
 ## Naturlig – mjuk och varm
 
@@ -53,6 +53,18 @@ Mörka jordtoner på sandfärgad botten, kondenserade versala rubriker, höjdkur
 | Produktkort | Mobil |
 |---|---|
 | ![Utomhus: produktkort](stilar/utomhus-produktkort.webp) | ![Utomhus: mobil](stilar/utomhus-mobil.webp) |
+
+## Skog – ren och kraftfull
+
+Vit botten, mörka fält, knappar i accentfärgen på de mörka ytorna, feta rubriker med tätt teckenavstånd, rundade bilder och kort. Kategorierna visas som rutor med ikoner, de utvalda guiderna ligger på ett mörkt fält och sidfoten har ett stort rundat hörn. Outfit till både rubriker och brödtext. Passar friluftsliv, natur, utrustning och sajter med många jämförelser.
+
+Bilderna visar stilen i svart och vitt. Färgerna väljer den som bygger sajten i `themeColors`: `primaryDark` blir de mörka fälten och knapparna på ljusa ytor, och `accent` knapparna på mörka ytor. Välj därför en mörk `primaryDark` och en ljus `accent`.
+
+![Skog: startsidan](stilar/skog-startsida.webp)
+
+| Produktkort | Mobil |
+|---|---|
+| ![Skog: produktkort](stilar/skog-produktkort.webp) | ![Skog: mobil](stilar/skog-mobil.webp) |
 
 ## Så sätts stilen
 

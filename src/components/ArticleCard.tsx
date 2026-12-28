@@ -36,6 +36,32 @@ export function ArticleCard({ doc, headingLevel = "h3" }: { doc: Doc; headingLev
     );
   }
 
+  if (style === "skog") {
+    return (
+      <article className="group relative flex flex-col overflow-hidden rounded-xl bg-surface shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <Picture
+          src={doc.frontmatter.image}
+          alt=""
+          className="rounded-none transition duration-500 group-hover:scale-[1.02]"
+          sizes={sizes}
+        />
+        <div className="flex flex-1 flex-col p-5">
+          {category && (
+            <p>
+              <CategoryTag title={category.title} />
+            </p>
+          )}
+          <Heading className="mt-3 font-display text-lg font-semibold leading-snug text-ink">
+            <Link href={doc.href} className="after:absolute after:inset-0 group-hover:text-brand-dark">
+              {doc.frontmatter.title}
+            </Link>
+          </Heading>
+          <p className="mt-2 line-clamp-2 text-sm text-muted">{doc.frontmatter.lead}</p>
+        </div>
+      </article>
+    );
+  }
+
   if (style === "nordisk") {
     return (
       <article className="group relative flex flex-col">

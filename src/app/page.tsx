@@ -26,6 +26,7 @@ export default function Home() {
     magasin: "mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3",
     nordisk: "mt-10 border-t border-line",
     utomhus: "mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3",
+    skog: "mt-10 grid grid-cols-2 justify-center gap-4 sm:grid-cols-[repeat(auto-fit,minmax(9rem,11.5rem))]",
   });
   const categoryLink = pick({
     naturlig:
@@ -36,6 +37,7 @@ export default function Home() {
       "group grid items-baseline gap-x-10 gap-y-2 border-b border-line py-7 transition hover:pl-2 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto]",
     utomhus:
       "group flex h-full flex-col border-2 border-ink bg-surface p-6 shadow-[4px_4px_0_0_var(--ink)] transition hover:-translate-y-0.5 hover:bg-brand-soft",
+    skog: "group flex h-full flex-col items-center gap-3 rounded-lg border border-line px-3 py-6 text-center transition hover:border-brand-dark hover:bg-surface",
   });
   const categorySection = pick({
     naturlig: "border-y border-line bg-brand-soft/60",
@@ -43,33 +45,17 @@ export default function Home() {
     magasin: "border-b border-line",
     nordisk: "",
     utomhus: "border-y-2 border-ink",
+    skog: "",
   });
 
-  return (
-    <>
-      <Hero />
-
-      {featured.length > 0 && (
-        <section aria-labelledby="featured" className="mx-auto max-w-6xl px-4 py-16 md:py-20">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <Kicker>Börja här</Kicker>
-              <h2 id="featured" className="mt-2 font-display text-3xl font-semibold text-ink md:text-4xl">
-                Våra bästa guider
-              </h2>
-            </div>
-            <Link href="#latest" className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand hover:text-brand-dark">
-              Se alla guider <Chevron />
-            </Link>
-          </div>
-          <FeaturedGuides docs={featured} />
-        </section>
-      )}
-
+  const categories = (
       <section aria-labelledby="categories" className={categorySection}>
         <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
-          <Kicker>Utforska</Kicker>
-          <h2 id="categories" className="mt-2 font-display text-3xl font-semibold text-ink md:text-4xl">
+          {style !== "skog" && <Kicker>Utforska</Kicker>}
+          <h2
+            id="categories"
+            className={style === "skog" ? "text-center font-display text-3xl text-brand-dark" : "mt-2 font-display text-3xl font-semibold text-ink md:text-4xl"}
+          >
             Allt om {site.topic}
           </h2>
           <ul className={categoryList}>
@@ -78,6 +64,13 @@ export default function Home() {
               return (
                 <li key={category.slug}>
                   <Link href={`/${category.slug}`} className={categoryLink}>
+                    {style === "skog" ? (
+                      <>
+                        <TileIcon index={index} />
+                        <span className="text-sm font-medium text-ink">{category.navLabel}</span>
+                      </>
+                    ) : (
+                      <>
                     {style === "modern" && (
                       <span className="font-mono text-xs text-muted">{String(index + 1).padStart(2, "0")}</span>
                     )}
@@ -106,6 +99,8 @@ export default function Home() {
                         <Chevron className="size-4 text-brand transition group-hover:translate-x-0.5" />
                       )}
                     </span>
+                      </>
+                    )}
                   </Link>
                 </li>
               );
@@ -113,6 +108,36 @@ export default function Home() {
           </ul>
         </div>
       </section>
+  );
+
+  return (
+    <>
+      <Hero />
+      {style === "skog" && categories}
+
+      {featured.length > 0 && (
+        <section aria-labelledby="featured" className={style === "skog" ? "bg-brand-dark text-page" : ""}>
+          <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                {style !== "skog" && <Kicker>Börja här</Kicker>}
+                <h2 id="featured" className={`font-display text-3xl font-semibold md:text-4xl ${style === "skog" ? "text-page" : "mt-2 text-ink"}`}>
+                  Våra bästa guider
+                </h2>
+              </div>
+              <Link
+                href="#latest"
+                className={`inline-flex shrink-0 items-center gap-1 text-sm font-semibold ${style === "skog" ? "text-[var(--accent)] hover:text-page" : "text-brand hover:text-brand-dark"}`}
+              >
+                Se alla guider <Chevron />
+              </Link>
+            </div>
+            <FeaturedGuides docs={featured} />
+          </div>
+        </section>
+      )}
+
+      {style !== "skog" && categories}
 
       {latest.length > 0 && (
         <section aria-labelledby="latest" className="mx-auto max-w-6xl px-4 py-16 md:py-20">
@@ -162,5 +187,23 @@ export default function Home() {
         ]}
       />
     </>
+  );
+}
+
+/** Generic line icons for the category tiles in the skog style, in category order. */
+const TILE_ICONS = [
+  "M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 0 1.5-1.5z",
+  "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.5 8.5l-2 5-5 2 2-5z",
+  "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5",
+  "M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z",
+  "M9 4L3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5zM9 4v13M15 6.5v13",
+  "M6 3.5h12V21l-6-4-6 4z",
+];
+
+function TileIcon({ index }: { index: number }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-8 text-brand-dark" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d={TILE_ICONS[index % TILE_ICONS.length]} />
+    </svg>
   );
 }

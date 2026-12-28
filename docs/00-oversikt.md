@@ -9,7 +9,7 @@ Så här byggdes goldenretrievers.se, i ordning. Följ stegen för varje ny sajt
 | 2 | Fyll i site-konfigurationen: namn, domän, färger, typsnitt | [02-konfiguration.md](02-konfiguration.md) |
 | 3 | Planera kategorier och artiklar | [03-innehallsplan.md](03-innehallsplan.md) |
 | 4 | Skriv innehållet med källor | [04-skriva-innehall.md](04-skriva-innehall.md) |
-| 5 | Ta fram bilder | [05-bilder.md](05-bilder.md) |
+| 5 | Claude skapar bilderna med Runway | [05-bilder.md](05-bilder.md) |
 | 6 | Affiliateprogram och produkter | [06-affiliate.md](06-affiliate.md) |
 | 7 | Tillvalsmoduler (bara hundrassajter) | [07-moduler.md](07-moduler.md) |
 | 8 | Lansering | [08-lansering.md](08-lansering.md) |
@@ -23,6 +23,6 @@ Färdiga meddelanden att ge Claude för varje steg: [prompter.md](prompter.md).
 2. Pillarsidan och 5–10 informationsartiklar med källor. De drar trafik och behöver inga produkter.
 3. Köpguider med vanliga länkar till butiker som finns i affiliatenätverken, med kontrollerade priser.
 4. Om oss, Affiliate och Integritetspolicy.
-5. Bilder.
+5. Bilder, som Claude skapar med Runway.
 6. Lansering. Säsongsartiklar och löpande uppdateringar.
 7. När sajten har trafik: ansök till affiliateprogrammen och koppla om länkarna när de godkänns.
