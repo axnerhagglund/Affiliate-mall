@@ -44,9 +44,14 @@ export type StatisticsModule = {
  * - "utomhus": rugged outdoor look, dark earth tones, condensed upper-case headings, gear-tag labels.
  * - "skog": white page, dark bands from primaryDark, accent buttons on dark areas, bold rounded sans, icon tiles.
  * - "studio": stark black and white, huge medium-weight grotesk headings, ruled section rows, pill buttons, a scrolling category line.
+ * - "lekfull": playful colour blocks, heavy condensed headings, wavy edges, tilted stickers, round tiles.
+ * - "exklusiv": dark luxury, thin serif headings, hairline frames, wide-spaced small capitals.
+ * - "bento": a grid of rounded tiles of different sizes on cool grey, floating pill menu.
+ * - "retro": seventies warmth, chunky serif, arch-shaped images, sunburst and stripes.
+ * - "glas": soft colour mesh behind frosted, translucent cards and a floating glass menu.
  * Colours still come from themeColors. See docs/02-konfiguration.md.
  */
-export type SiteStyle = "naturlig" | "modern" | "magasin" | "nordisk" | "utomhus" | "skog" | "studio";
+export type SiteStyle = "naturlig" | "modern" | "magasin" | "nordisk" | "utomhus" | "skog" | "studio" | "lekfull" | "exklusiv" | "bento" | "retro" | "glas";
 
 export type SiteConfig = {
   /** Folder name under src/content and src/data, and the value of the SITE env variable. */

@@ -28,6 +28,11 @@ export default function Home() {
     nordisk: "mt-10 border-t border-line",
     utomhus: "mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3",
     studio: "",
+    lekfull: "lek-tiles mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3",
+    exklusiv: "mt-12 grid border-t border-line sm:grid-cols-2 lg:grid-cols-3",
+    bento: "mt-8 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3",
+    retro: "mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3",
+    glas: "mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3",
     skog: "mt-10 grid grid-cols-2 justify-center gap-4 sm:grid-cols-[repeat(auto-fit,minmax(9rem,11.5rem))]",
   });
   const categoryLink = pick({
@@ -40,6 +45,11 @@ export default function Home() {
     utomhus:
       "group flex h-full flex-col border-2 border-ink bg-surface p-6 shadow-[4px_4px_0_0_var(--ink)] transition hover:-translate-y-0.5 hover:bg-brand-soft",
     studio: "",
+    lekfull: "group flex h-full flex-col rounded-[2rem] bg-brand-soft p-7 transition duration-300 hover:-translate-y-1 hover:-rotate-1",
+    exklusiv: "group flex h-full flex-col items-center border-b border-line px-6 py-12 text-center transition hover:bg-surface sm:border-r",
+    bento: "group flex h-full flex-col rounded-[1.75rem] bg-surface p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md",
+    retro: "group flex h-full flex-col items-center rounded-t-[999px] border-2 border-ink bg-surface px-6 pb-8 pt-16 text-center transition hover:bg-[color-mix(in_srgb,var(--accent)_25%,var(--surface))]",
+    glas: "glass group flex h-full flex-col rounded-[1.5rem] p-6 transition hover:-translate-y-0.5",
     skog: "group flex h-full flex-col items-center gap-3 rounded-lg border border-line px-3 py-6 text-center transition hover:border-brand-dark hover:bg-surface",
   });
   const categorySection = pick({
@@ -50,6 +60,11 @@ export default function Home() {
     utomhus: "border-y-2 border-ink",
     skog: "",
     studio: "",
+    lekfull: "",
+    exklusiv: "border-y border-line",
+    bento: "",
+    retro: "border-y-2 border-ink",
+    glas: "",
   });
 
   const categories = (

@@ -14,7 +14,7 @@ const exempelSite: SiteConfig = {
   siteName: "Exempelsajten",
   description:
     "Exempelsajten visar hur en guidesajt i mallen ser ut: köpguider, guider med källor, produktkort och jämförelser. Allt innehåll här är påhittat.",
-  // Design style: "naturlig", "modern", "magasin", "nordisk", "utomhus", "skog" or "studio", chosen by the site owner. See docs/stilar.md.
+  // Design style: "naturlig", "modern", "magasin", "nordisk", "utomhus", "skog", "studio", "lekfull", "exklusiv", "bento", "retro" or "glas", chosen by the site owner. See docs/stilar.md.
   style: "naturlig",
   themeColors: {
     primary: "#2f5d46",

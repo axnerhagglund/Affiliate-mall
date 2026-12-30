@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { site } from "@/config/sites";
 import { getVisibleCategories } from "@/lib/content";
 import { headerCta, mainNavItems, statistics, STATISTICS_PATH } from "@/lib/nav";
+import type { SiteStyle } from "@/config/sites";
 import { pick, style } from "@/lib/style";
 import { MenuDisclosure } from "./MenuDisclosure";
 import { type NavItem, NavLinks, NavLinksFallback, navLinkClasses } from "./NavLinks";
@@ -13,6 +14,8 @@ export function Header() {
   if (style === "utomhus") return <UtomhusHeader />;
   if (style === "skog") return <SkogHeader />;
   if (style === "studio") return <StudioHeader />;
+  const themed = THEMED_HEADERS[style];
+  if (themed) return <ThemedHeader look={themed} />;
   const modern = style === "modern";
   return (
     <header
@@ -24,6 +27,11 @@ export function Header() {
         utomhus: "",
         skog: "",
         studio: "",
+        lekfull: "",
+        exklusiv: "",
+        bento: "",
+        retro: "",
+        glas: "",
       })}
     >
       {modern && <div aria-hidden="true" className="h-1 bg-brand" />}
@@ -39,6 +47,11 @@ export function Header() {
               utomhus: "",
               skog: "",
               studio: "",
+              lekfull: "",
+              exklusiv: "",
+              bento: "",
+              retro: "",
+              glas: "",
             })}
           >
             <MainLinks />
@@ -49,6 +62,94 @@ export function Header() {
         </nav>
         <MobileMenu />
       </div>
+    </header>
+  );
+}
+
+/** How a header built from ThemedHeader looks in each style that uses it. */
+type HeaderLook = {
+  header: string;
+  inner: string;
+  ul: string;
+  links: { base: string; active: string };
+  /** Menu left, name centred, call to action right. */
+  centered?: boolean;
+  /** Three stripes in the site colours under the bar. */
+  stripes?: boolean;
+};
+
+const THEMED_HEADERS: Partial<Record<SiteStyle, HeaderLook>> = {
+  lekfull: {
+    header: "sticky top-0 z-30 bg-page/90 backdrop-blur",
+    inner: "mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4",
+    ul: "flex items-center gap-1 font-bold",
+    links: { base: "rounded-full px-4 py-2 text-ink transition hover:bg-brand-soft", active: "bg-brand-soft" },
+  },
+  exklusiv: {
+    header: "sticky top-0 z-30 border-b border-line bg-page/90 backdrop-blur",
+    inner: "mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 py-5 max-lg:flex max-lg:justify-between",
+    ul: "flex items-center gap-8 text-[0.7rem] uppercase tracking-[0.3em]",
+    links: { base: "py-2 text-muted transition hover:text-ink", active: "text-ink" },
+    centered: true,
+  },
+  bento: {
+    header: "sticky top-3 z-30 mx-auto w-full max-w-6xl px-4 pt-3",
+    inner: "flex items-center justify-between gap-4 rounded-full bg-surface/90 py-2.5 pl-6 pr-2.5 shadow-md backdrop-blur",
+    ul: "flex items-center gap-1 text-sm font-semibold",
+    links: { base: "rounded-full px-3.5 py-2 text-muted transition hover:bg-page hover:text-ink", active: "bg-page text-ink" },
+  },
+  retro: {
+    header: "sticky top-0 z-30 bg-page",
+    inner: "mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4",
+    ul: "flex items-center gap-7 font-bold",
+    links: {
+      base: "relative py-2 text-ink transition hover:text-brand",
+      active: "text-brand after:absolute after:inset-x-0 after:-bottom-0.5 after:h-1 after:rounded-full after:bg-[var(--accent)]",
+    },
+    stripes: true,
+  },
+  glas: {
+    header: "sticky top-4 z-30 mx-auto w-full max-w-6xl px-4 pt-4",
+    inner: "glass flex items-center justify-between gap-4 rounded-2xl px-5 py-3",
+    ul: "flex items-center gap-6 text-sm font-semibold",
+    links: { base: "py-2 text-muted transition hover:text-ink", active: "text-ink" },
+  },
+};
+
+/** The header for the styles in THEMED_HEADERS: the same parts, arranged and dressed per style. */
+function ThemedHeader({ look }: { look: HeaderLook }) {
+  const nav = (
+    <nav aria-label="Huvudmeny" className="hidden lg:block">
+      <ul className={look.ul}>
+        <MainLinks classes={look.links} />
+        {!look.centered && (
+          <li className="pl-3">
+            <CtaLink />
+          </li>
+        )}
+      </ul>
+    </nav>
+  );
+  return (
+    <header className={look.header}>
+      <div className={look.inner}>
+        {look.centered ? (
+          <>
+            {nav}
+            <Logo />
+            <div className="hidden justify-self-end lg:block">
+              <CtaLink />
+            </div>
+          </>
+        ) : (
+          <>
+            <Logo />
+            {nav}
+          </>
+        )}
+        <MobileMenu />
+      </div>
+      {look.stripes && <div aria-hidden="true" className="stripes h-2" />}
     </header>
   );
 }
@@ -199,6 +300,11 @@ function Logo() {
         utomhus: "",
         skog: "",
         studio: "text-xl font-medium tracking-tight text-ink",
+        lekfull: "font-display text-2xl text-ink",
+        exklusiv: "font-display text-2xl uppercase tracking-[0.28em] text-ink",
+        bento: "text-lg font-extrabold tracking-tight text-ink",
+        retro: "font-display text-2xl text-brand",
+        glas: "text-lg font-bold tracking-tight text-ink",
       })}
     >
       {site.siteName}
@@ -228,6 +334,11 @@ function CtaLink() {
         utomhus: "bg-[var(--accent)] px-4 py-2 font-bold text-ink hover:bg-page",
         studio: "rounded-full bg-brand-dark px-5 py-2 text-white transition hover:opacity-85",
         skog: "rounded-full bg-[var(--accent)] px-5 py-2.5 font-semibold text-brand-dark transition hover:brightness-95",
+        lekfull: "rounded-full bg-ink px-5 py-2.5 font-extrabold text-white transition hover:-translate-y-0.5 hover:rotate-1",
+        exklusiv: "border border-[var(--accent)] px-5 py-2.5 text-[0.7rem] uppercase tracking-[0.3em] text-ink transition hover:bg-[var(--accent)] hover:text-page",
+        bento: "rounded-full bg-ink px-4 py-2 font-semibold text-white transition hover:bg-brand",
+        retro: "rounded-full border-2 border-ink bg-[var(--accent)] px-5 py-2 font-bold text-ink transition hover:-translate-y-0.5",
+        glas: "rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 font-semibold text-white shadow-md transition hover:brightness-110",
       })}
     >
       {cta.label}
@@ -269,9 +380,20 @@ function MobileMenu() {
           <li className="pt-1">
             <Link
               href={cta.href}
-              className={`block rounded-lg px-3 py-2 text-center font-semibold ${
-                style === "naturlig" ? "bg-brand text-white" : style === "utomhus" ? "bg-[var(--accent)] text-ink" : style === "skog" || style === "studio" ? "bg-brand-dark text-page" : "bg-ink text-white"
-              }`}
+              className={`block rounded-lg px-3 py-2 text-center font-semibold ${pick({
+                naturlig: "bg-brand text-white",
+                modern: "bg-ink text-white",
+                magasin: "bg-ink text-white",
+                nordisk: "bg-ink text-white",
+                utomhus: "bg-[var(--accent)] text-ink",
+                skog: "bg-brand-dark text-page",
+                studio: "bg-brand-dark text-page",
+                lekfull: "bg-ink text-white",
+                exklusiv: "border border-[var(--accent)] text-ink",
+                bento: "bg-ink text-white",
+                retro: "bg-brand text-white",
+                glas: "bg-brand text-white",
+              })}`}
             >
               {cta.label}
             </Link>

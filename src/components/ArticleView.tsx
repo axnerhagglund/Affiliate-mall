@@ -147,6 +147,82 @@ function ArticleHeader({ doc, label }: { doc: Doc; label: string }) {
     );
   }
 
+  if (style === "lekfull") {
+    return (
+      <>
+        <p className="mt-7">
+          <span className="inline-block -rotate-2 rounded-full bg-[var(--accent)] px-4 py-1.5 text-sm font-extrabold text-ink">{label}</span>
+        </p>
+        <h1 className="mt-5 hyphens-auto break-words md:hyphens-manual font-display text-5xl text-ink md:text-7xl">{frontmatter.title}</h1>
+        <p className="mt-5 text-lg font-semibold text-muted">{frontmatter.lead}</p>
+        <div className="mt-8 overflow-hidden rounded-[2rem] shadow-md">{image}</div>
+        <ArticleMeta doc={doc} className="mt-4 text-sm font-semibold text-muted" />
+      </>
+    );
+  }
+
+  if (style === "exklusiv") {
+    return (
+      <>
+        <header className="mt-10 text-center">
+          <p className="style-label">{label}</p>
+          <h1 className="mt-5 hyphens-auto break-words md:hyphens-manual font-display text-5xl font-light leading-[1.05] text-ink md:text-7xl">{frontmatter.title}</h1>
+          <p className="mx-auto mt-6 max-w-2xl font-display text-2xl italic leading-snug text-muted">{frontmatter.lead}</p>
+          <ArticleMeta doc={doc} className="mt-6 text-[0.7rem] uppercase tracking-[0.2em] text-muted" />
+        </header>
+        <div className="relative mt-10">
+          <div aria-hidden="true" className="absolute -inset-3 border border-[color-mix(in_srgb,var(--accent)_45%,transparent)]" />
+          <div className="relative">{image}</div>
+        </div>
+      </>
+    );
+  }
+
+  if (style === "bento") {
+    return (
+      <>
+        <div className="mt-6 rounded-[2rem] bg-surface p-7 shadow-sm md:p-9">
+          <span className="rounded-full bg-page px-3 py-1 text-xs font-bold text-ink">{label}</span>
+          <h1 className="mt-5 hyphens-auto break-words md:hyphens-manual font-display text-4xl leading-[1.05] text-ink md:text-5xl">{frontmatter.title}</h1>
+          <p className="mt-4 text-lg text-muted">{frontmatter.lead}</p>
+          <ArticleMeta doc={doc} className="mt-5 text-sm font-semibold text-muted" />
+        </div>
+        <div className="mt-3 overflow-hidden rounded-[1.75rem]">{image}</div>
+      </>
+    );
+  }
+
+  if (style === "retro") {
+    return (
+      <>
+        <p className="mt-7">
+          <span className="style-label inline-flex items-center gap-2 rounded-full border-2 border-ink bg-surface px-4 py-1.5 text-ink">
+            <span aria-hidden="true" className="size-2.5 rounded-full bg-brand" />
+            {label}
+          </span>
+        </p>
+        <h1 className="mt-5 hyphens-auto break-words md:hyphens-manual font-display text-5xl leading-[1.02] text-ink md:text-6xl">{frontmatter.title}</h1>
+        <p className="mt-5 text-lg text-muted">{frontmatter.lead}</p>
+        <div className="mt-8 overflow-hidden rounded-t-[3rem] border-2 border-ink">{image}</div>
+        <ArticleMeta doc={doc} className="mt-4 text-sm text-muted" />
+      </>
+    );
+  }
+
+  if (style === "glas") {
+    return (
+      <>
+        <div className="glass mt-6 rounded-[2rem] p-7 md:p-9">
+          <span className="rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-ink">{label}</span>
+          <h1 className="mt-5 hyphens-auto break-words md:hyphens-manual font-display text-4xl leading-[1.05] text-ink md:text-5xl">{frontmatter.title}</h1>
+          <p className="mt-4 text-lg text-muted">{frontmatter.lead}</p>
+          <ArticleMeta doc={doc} className="mt-5 text-sm text-muted" />
+        </div>
+        <div className="mt-4 overflow-hidden rounded-[1.75rem]">{image}</div>
+      </>
+    );
+  }
+
   if (style === "studio") {
     return (
       <>

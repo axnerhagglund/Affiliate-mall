@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/config/sites";
-import { getVisibleCategories } from "@/lib/content";
+import { getArticles, getVisibleCategories } from "@/lib/content";
 import { headerCta } from "@/lib/nav";
 import { style } from "@/lib/style";
 import { Chevron } from "./Chevron";
@@ -38,6 +38,11 @@ export function Hero() {
   if (style === "utomhus") return <UtomhusHero />;
   if (style === "skog") return <SkogHero />;
   if (style === "studio") return <StudioHero />;
+  if (style === "lekfull") return <LekfullHero />;
+  if (style === "exklusiv") return <ExklusivHero />;
+  if (style === "bento") return <BentoHero />;
+  if (style === "retro") return <RetroHero />;
+  if (style === "glas") return <GlasHero />;
   return <NaturligHero />;
 }
 
@@ -460,6 +465,259 @@ function StudioHero() {
               </Link>
             )}
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** The hero photograph, or a quiet placeholder in the site colours until one exists. */
+function HeroPhoto({ sizes, className = "object-cover", placeholder }: { sizes: string; className?: string; placeholder: string }) {
+  return site.hero.image ? (
+    <Image
+      src={site.hero.image}
+      alt={site.hero.imageAlt}
+      fill
+      priority
+      sizes={sizes}
+      className={className}
+      style={{ objectPosition: `${site.hero.imageFocusX ?? 50}% 50%` }}
+    />
+  ) : (
+    <div aria-hidden="true" className={`absolute inset-0 ${placeholder}`} />
+  );
+}
+
+const HEADLINE = "hyphens-auto break-words md:hyphens-manual";
+
+/** Lekfull: a colour block with a wavy edge, a blob-shaped photo on an accent blob and a tilted sticker. */
+function LekfullHero() {
+  const { primary, secondary } = heroLinks();
+  return (
+    <section className="relative overflow-hidden bg-brand text-white">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-28 pt-14 md:grid-cols-[1.1fr_0.9fr] md:pb-36 md:pt-20">
+        <div>
+          <p className="inline-block -rotate-2 rounded-full bg-[var(--accent)] px-4 py-1.5 text-sm font-extrabold text-ink">{site.siteName}</p>
+          <h1 className={`mt-6 font-display text-[3.2rem] leading-[0.92] md:text-8xl ${HEADLINE}`}>
+            <HeroTitle highlightClass="text-[var(--accent)]" />
+          </h1>
+          <p className="mt-6 max-w-xl text-lg font-semibold text-white/90">{site.hero.lead}</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link
+              href={primary.href}
+              className="rounded-full bg-white px-7 py-3.5 font-extrabold text-brand-dark shadow-md transition duration-300 hover:-translate-y-1 hover:rotate-1"
+            >
+              {primary.label}
+            </Link>
+            {secondary && (
+              <Link href={secondary.href} className="rounded-full border-2 border-white/80 px-7 py-3.5 font-extrabold text-white transition hover:bg-white/10">
+                {secondary.label}
+              </Link>
+            )}
+          </div>
+        </div>
+        <div className="relative mx-auto w-full max-w-md">
+          <div aria-hidden="true" className="absolute -inset-4 rotate-6 rounded-[42%_58%_55%_45%/48%_42%_58%_52%] bg-[var(--accent)]" />
+          <div className="relative aspect-square overflow-hidden rounded-[58%_42%_45%_55%/52%_58%_42%_48%] bg-brand-soft">
+            <HeroPhoto sizes="(min-width: 768px) 40vw, 90vw" placeholder="bg-gradient-to-br from-brand-soft to-white" />
+          </div>
+          <p className="absolute -left-3 bottom-8 -rotate-6 rounded-full bg-white px-5 py-2.5 font-extrabold text-ink shadow-md">{site.pillar.navLabel}</p>
+        </div>
+      </div>
+      <svg aria-hidden="true" className="absolute inset-x-0 bottom-0 h-12 w-full text-page" viewBox="0 0 1440 60" preserveAspectRatio="none">
+        <path fill="currentColor" d="M0,30 C120,0 240,60 360,30 S600,0 720,30 S960,60 1080,30 S1320,0 1440,30 L1440,60 L0,60 Z" />
+      </svg>
+    </section>
+  );
+}
+
+/** Exklusiv: thin serif on near-black, an italic highlight, and the photo inside a hairline frame. */
+function ExklusivHero() {
+  const { primary, secondary } = heroLinks();
+  return (
+    <section className="bg-page">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 py-20 md:grid-cols-[1fr_0.85fr] md:py-28">
+        <div>
+          <p className="style-label flex items-center gap-4">
+            <span aria-hidden="true" className="h-px w-10 bg-[var(--accent)]" />
+            {site.siteName}
+          </p>
+          <h1 className={`mt-8 font-display text-5xl font-light leading-[1.02] text-ink md:text-[5.5rem] ${HEADLINE}`}>
+            <HeroTitle highlightClass="italic text-[var(--accent)]" />
+          </h1>
+          <p className="mt-8 max-w-md text-lg font-light leading-relaxed text-muted">{site.hero.lead}</p>
+          <div className="mt-11 flex flex-wrap items-center gap-8">
+            <Link
+              href={primary.href}
+              className="border border-[var(--accent)] px-9 py-4 text-xs uppercase tracking-[0.32em] text-ink transition hover:bg-[var(--accent)] hover:text-page"
+            >
+              {primary.label}
+            </Link>
+            {secondary && (
+              <Link href={secondary.href} className="text-xs uppercase tracking-[0.32em] text-muted underline-offset-8 transition hover:text-ink hover:underline">
+                {secondary.label}
+              </Link>
+            )}
+          </div>
+        </div>
+        <div className="relative">
+          <div aria-hidden="true" className="absolute -inset-3 border border-[color-mix(in_srgb,var(--accent)_45%,transparent)]" />
+          <div className="relative aspect-[4/5] overflow-hidden bg-surface">
+            <HeroPhoto sizes="(min-width: 768px) 40vw, 100vw" className="object-cover brightness-90" placeholder="bg-gradient-to-b from-surface to-line" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Bento: the hero as a grid of tiles: the title, the photo, the guide, and how much the site holds. */
+function BentoHero() {
+  const { primary, secondary } = heroLinks();
+  const categories = getVisibleCategories();
+  const guides = getArticles().filter((doc) => doc.frontmatter.type !== "pillar").length;
+  const tile = "rounded-[1.75rem] bg-surface p-6 shadow-sm";
+  return (
+    <section className="mx-auto max-w-6xl px-4 pb-4 pt-8">
+      <div className="grid auto-rows-[minmax(9rem,auto)] gap-4 md:grid-cols-4">
+        <div className={`${tile} flex flex-col justify-between p-8 md:col-span-2 md:row-span-2`}>
+          <p className="style-label text-brand">{site.siteName}</p>
+          <div>
+            <h1 className={`mt-8 font-display text-[2.6rem] leading-[1.02] text-ink md:text-6xl ${HEADLINE}`}>
+              <HeroTitle highlightClass="text-brand" />
+            </h1>
+            <p className="mt-5 max-w-lg text-lg text-muted">{site.hero.lead}</p>
+          </div>
+        </div>
+        <div className="relative min-h-64 overflow-hidden rounded-[1.75rem] bg-brand-soft md:col-span-2 md:row-span-2">
+          <HeroPhoto sizes="(min-width: 768px) 50vw, 100vw" placeholder="bg-gradient-to-br from-brand-soft to-surface" />
+        </div>
+        <Link href={primary.href} className="group flex flex-col justify-between rounded-[1.75rem] bg-brand p-6 text-white shadow-sm transition hover:-translate-y-0.5">
+          <span className="text-sm font-semibold text-white/80">Börja här</span>
+          <span className="flex items-end justify-between gap-3 text-2xl font-extrabold tracking-tight">
+            {primary.label}
+            <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-white/20 transition group-hover:translate-x-1">
+              →
+            </span>
+          </span>
+        </Link>
+        <div className={`${tile} flex flex-col justify-between`}>
+          <span className="text-sm font-semibold text-muted">Guider</span>
+          <span className="text-5xl font-extrabold tracking-tight text-ink">{guides}</span>
+        </div>
+        <div className={`${tile} flex flex-col justify-between`}>
+          <span className="text-sm font-semibold text-muted">Kategorier</span>
+          <span className="text-5xl font-extrabold tracking-tight text-ink">{categories.length}</span>
+        </div>
+        {secondary ? (
+          <Link href={secondary.href} className="group flex flex-col justify-between rounded-[1.75rem] bg-ink p-6 text-white shadow-sm transition hover:-translate-y-0.5">
+            <span className="text-sm font-semibold text-white/70">Läs vidare</span>
+            <span className="flex items-end justify-between gap-3 text-xl font-extrabold tracking-tight">
+              {secondary.label}
+              <span aria-hidden="true" className="transition group-hover:translate-x-1">
+                →
+              </span>
+            </span>
+          </Link>
+        ) : (
+          <div aria-hidden="true" className="rounded-[1.75rem] bg-[var(--accent)]" />
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** Retro: chunky serif, an arch-shaped photo in front of a sunburst, a round badge and three stripes below. */
+function RetroHero() {
+  const { primary, secondary } = heroLinks();
+  return (
+    <section className="relative overflow-hidden bg-page">
+      <div className="mx-auto grid max-w-6xl items-end gap-10 px-4 pt-14 md:grid-cols-[1.05fr_0.95fr] md:pt-20">
+        <div className="pb-14 md:pb-24">
+          <p className="style-label inline-flex items-center gap-2 rounded-full border-2 border-ink bg-surface px-4 py-1.5 text-ink">
+            <span aria-hidden="true" className="size-2.5 rounded-full bg-brand" />
+            {site.siteName}
+          </p>
+          <h1 className={`mt-7 font-display text-[3rem] leading-[0.98] text-ink md:text-7xl ${HEADLINE}`}>
+            <HeroTitle highlightClass="text-brand" />
+          </h1>
+          <p className="mt-6 max-w-lg text-lg text-muted">{site.hero.lead}</p>
+          <div className="mt-9 flex flex-wrap gap-4">
+            <Link
+              href={primary.href}
+              className="rounded-full border-2 border-ink bg-brand px-7 py-3.5 font-bold text-white shadow-[0_4px_0_0_var(--ink)] transition hover:translate-y-0.5 hover:shadow-[0_2px_0_0_var(--ink)]"
+            >
+              {primary.label}
+            </Link>
+            {secondary && (
+              <Link href={secondary.href} className="rounded-full border-2 border-ink bg-surface px-7 py-3.5 font-bold text-ink transition hover:bg-[var(--accent)]">
+                {secondary.label}
+              </Link>
+            )}
+          </div>
+        </div>
+        <div className="relative self-end">
+          <div aria-hidden="true" className="sunburst absolute inset-x-[-15%] bottom-0 h-[115%] rounded-t-full" />
+          <div className="relative mx-auto aspect-[4/5] w-[82%] overflow-hidden rounded-t-full border-2 border-b-0 border-ink bg-brand-soft">
+            <HeroPhoto sizes="(min-width: 768px) 40vw, 85vw" placeholder="bg-gradient-to-b from-brand-soft to-surface" />
+          </div>
+          <p
+            aria-hidden="true"
+            className="absolute right-0 top-6 grid size-24 rotate-12 place-items-center rounded-full border-2 border-ink bg-[var(--accent)] p-2 text-center font-display text-sm leading-tight text-ink"
+          >
+            {site.pillar.navLabel}
+          </p>
+        </div>
+      </div>
+      <div aria-hidden="true" className="stripes h-6 border-y-2 border-ink" />
+    </section>
+  );
+}
+
+/** Glas: a centred headline with a colour-gradient highlight and the photo in a frosted frame with floating chips. */
+function GlasHero() {
+  const { primary, secondary } = heroLinks();
+  const [first, second] = getVisibleCategories();
+  return (
+    <section className="px-4 pb-10 pt-12 md:pt-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="glass inline-flex rounded-full px-4 py-1.5 text-sm font-semibold text-ink">{site.siteName}</p>
+          <h1 className={`mt-6 font-display text-[2.8rem] leading-[1.02] text-ink md:text-7xl ${HEADLINE}`}>
+            <HeroTitle highlightClass="bg-gradient-to-r from-brand to-[var(--accent)] bg-clip-text text-transparent" />
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted">{site.hero.lead}</p>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <Link
+              href={primary.href}
+              className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-7 py-3.5 font-semibold text-white shadow-md transition hover:brightness-110"
+            >
+              {primary.label}
+            </Link>
+            {secondary && (
+              <Link href={secondary.href} className="glass rounded-full px-7 py-3.5 font-semibold text-ink transition hover:bg-white/80">
+                {secondary.label}
+              </Link>
+            )}
+          </div>
+        </div>
+        <div className="glass relative mx-auto mt-14 max-w-5xl rounded-[2rem] p-3">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-[1.5rem] bg-brand-soft">
+            <HeroPhoto
+              sizes="(min-width: 1024px) 1000px, 100vw"
+              placeholder="bg-gradient-to-br from-brand-soft via-white to-[color-mix(in_srgb,var(--accent)_35%,white)]"
+            />
+          </div>
+          {first && (
+            <Link href={`/${first.slug}`} className="glass absolute -left-5 top-10 hidden rounded-2xl px-5 py-3 text-sm font-semibold text-ink md:block">
+              {first.title}
+            </Link>
+          )}
+          {second && (
+            <Link href={`/${second.slug}`} className="glass absolute -right-5 bottom-10 hidden rounded-2xl px-5 py-3 text-sm font-semibold text-ink md:block">
+              {second.title}
+            </Link>
+          )}
         </div>
       </div>
     </section>

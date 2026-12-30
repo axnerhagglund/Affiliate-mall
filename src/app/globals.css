@@ -127,6 +127,82 @@
   --shadow-lg: 0 20px 40px -24px rgb(0 0 0 / 0.35);
 }
 
+/* Lekfull: warm off-white, very round corners, soft lifted shadows. */
+[data-style="lekfull"] {
+  --ink: #1f1b2d;
+  --muted: #5b5669;
+  --line: #ece4d8;
+  --page: #fffaf3;
+  --surface: #ffffff;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --shadow-sm: 0 8px 24px -14px rgb(31 27 45 / 0.25);
+  --shadow-md: 0 18px 40px -18px rgb(31 27 45 / 0.35);
+}
+
+/* Exklusiv: near-black page, ivory text, square edges, no shadows. Choose a light primaryDark (used for headings and links) and a dark soft. */
+[data-style="exklusiv"] {
+  color-scheme: dark;
+  --ink: #ede5d6;
+  --muted: #a69e8f;
+  --line: #2f2b25;
+  --page: #0e0d0b;
+  --surface: #17150f;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+}
+
+/* Bento: cool grey canvas, white tiles, generous rounding and soft shadows. */
+[data-style="bento"] {
+  --font-heading: var(--font-body);
+  --ink: #0f1729;
+  --muted: #5b6475;
+  --line: #e2e6ec;
+  --page: #eef0f3;
+  --surface: #ffffff;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+  --shadow-sm: 0 1px 2px rgb(15 23 41 / 0.06), 0 1px 1px rgb(15 23 41 / 0.04);
+  --shadow-md: 0 14px 34px -18px rgb(15 23 41 / 0.28);
+}
+
+/* Retro: warm cream and chocolate, rounded but not soft, no shadows. */
+[data-style="retro"] {
+  --ink: #2b1d14;
+  --muted: #6b5646;
+  --line: #dfd0b6;
+  --page: #f4ecdc;
+  --surface: #fbf6ec;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --shadow-sm: none;
+  --shadow-md: none;
+}
+
+/* Glas: translucent white surfaces over a colour mesh, round corners, deep soft shadows. */
+[data-style="glas"] {
+  --font-heading: var(--font-body);
+  --ink: #15142b;
+  --muted: #55546e;
+  --line: rgb(255 255 255 / 0.7);
+  --page: #f6f5fb;
+  --surface: rgb(255 255 255 / 0.62);
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --shadow-sm: 0 10px 30px -18px rgb(40 30 90 / 0.3);
+  --shadow-md: 0 24px 56px -26px rgb(40 30 90 / 0.42);
+}
+
 body {
   background: var(--color-page);
   color: var(--color-ink);
@@ -175,6 +251,85 @@ body {
   .marquee {
     animation: none;
   }
+}
+
+/* Lekfull: heavy, condensed, tightly set display type. */
+[data-style="lekfull"] :is(h1, h2, h3, .font-display) {
+  font-weight: 800;
+  font-stretch: 80%;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+/* Lekfull: every third category tile in another colour. */
+[data-style="lekfull"] .lek-tiles > li:nth-child(3n + 2) > a {
+  background: color-mix(in srgb, var(--accent) 45%, white);
+}
+[data-style="lekfull"] .lek-tiles > li:nth-child(3n) > a {
+  background: color-mix(in srgb, var(--brand) 18%, white);
+}
+
+/* Exklusiv: light, airy serif display; boxes from shared components turned dark. */
+[data-style="exklusiv"] :is(h1, h2, h3, .font-display) {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+[data-style="exklusiv"] :is(.bg-sky-50, .bg-emerald-50, .bg-amber-50, .bg-rose-50) {
+  background: var(--surface);
+}
+[data-style="exklusiv"] :is(.text-emerald-900, .text-rose-900) {
+  color: var(--ink);
+}
+[data-style="exklusiv"] :is(.text-emerald-700, .text-rose-700) {
+  color: var(--accent);
+}
+[data-style="exklusiv"] :is(.border-sky-300, .border-emerald-300, .border-amber-400) {
+  border-color: var(--accent);
+}
+[data-style="exklusiv"] :is(.border-emerald-200, .border-rose-200) {
+  border-color: var(--line);
+}
+
+/* Bento and Glas: bold, tightly tracked sans headings. */
+[data-style="bento"] :is(h1, h2, .font-display) {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+[data-style="glas"] :is(h1, h2, .font-display) {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* Glas: a soft colour mesh fixed behind the page, from the site colours. */
+[data-style="glas"] body {
+  background:
+    radial-gradient(40rem 30rem at 8% 10%, color-mix(in srgb, var(--brand) 34%, transparent), transparent 70%),
+    radial-gradient(36rem 28rem at 92% 18%, color-mix(in srgb, var(--accent) 42%, transparent), transparent 70%),
+    radial-gradient(34rem 26rem at 30% 70%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(44rem 34rem at 80% 95%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%),
+    var(--page);
+  background-attachment: fixed;
+}
+.glass {
+  background: rgb(255 255 255 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  box-shadow: var(--shadow-md);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+}
+
+/* Retro: a sunburst of the accent colour, and three stripes in the site colours. */
+.sunburst {
+  background: repeating-conic-gradient(from 0deg at 50% 100%, color-mix(in srgb, var(--accent) 38%, transparent) 0deg 7deg, transparent 7deg 14deg);
+}
+.stripes {
+  background: linear-gradient(to bottom, var(--brand) 0 33.3%, var(--accent) 33.3% 66.6%, var(--brand-dark) 66.6% 100%);
+}
+
+[data-style="retro"] body > footer::before {
+  content: "";
+  display: block;
+  height: 18px;
+  background: linear-gradient(to bottom, var(--brand) 0 33.3%, var(--accent) 33.3% 66.6%, var(--page) 66.6% 100%);
 }
 
 /* Utomhus: condensed upper-case display type. */
@@ -226,6 +381,25 @@ body {
   font-family: var(--font-mono);
   font-weight: 500;
   letter-spacing: 0.08em;
+}
+[data-style="lekfull"] .style-label {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+[data-style="exklusiv"] .style-label {
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  color: var(--accent);
+}
+[data-style="bento"] .style-label,
+[data-style="glas"] .style-label {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+[data-style="retro"] .style-label {
+  font-weight: 700;
+  letter-spacing: 0.2em;
 }
 [data-style="studio"] .style-label {
   font-size: 0.8125rem;
@@ -280,6 +454,29 @@ body {
   padding-top: 0.9em;
   color: var(--ink);
   font-weight: 500;
+}
+[data-style="exklusiv"] .prose {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+[data-style="exklusiv"] .prose h2:not(:where(.not-prose, .not-prose *)) {
+  color: var(--ink);
+  font-size: 2.2rem;
+  font-weight: 400;
+}
+[data-style="lekfull"] .prose h2:not(:where(.not-prose, .not-prose *)) {
+  color: var(--brand-dark);
+  font-size: 2.1rem;
+}
+[data-style="retro"] .prose h2:not(:where(.not-prose, .not-prose *)) {
+  color: var(--brand);
+  font-weight: 400;
+}
+[data-style="bento"] .prose h2:not(:where(.not-prose, .not-prose *)),
+[data-style="glas"] .prose h2:not(:where(.not-prose, .not-prose *)) {
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 [data-style="studio"] .prose h2:not(:where(.not-prose, .not-prose *)) {
   border-top: 1px solid var(--ink);

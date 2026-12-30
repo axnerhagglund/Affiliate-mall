@@ -52,6 +52,51 @@ const look = pick({
     count: "text-muted",
     rule: "border-t border-line",
   },
+  lekfull: {
+    footer: "mt-auto rounded-t-[3rem] bg-ink text-white",
+    name: "font-display text-4xl text-white",
+    text: "text-white/70",
+    heading: "style-label text-[var(--accent)]",
+    link: "text-white/80 hover:text-white",
+    count: "text-white/40",
+    rule: "border-t border-white/15",
+  },
+  exklusiv: {
+    footer: "mt-auto border-t border-line bg-page",
+    name: "font-display text-3xl uppercase tracking-[0.25em] text-ink",
+    text: "text-muted",
+    heading: "style-label",
+    link: "text-muted hover:text-ink",
+    count: "text-muted/60",
+    rule: "border-t border-line",
+  },
+  bento: {
+    footer: "mx-auto mt-auto w-full max-w-6xl px-4 pb-4",
+    name: "text-2xl font-extrabold tracking-tight text-ink",
+    text: "text-muted",
+    heading: "text-sm font-bold text-ink",
+    link: "text-muted hover:text-ink",
+    count: "text-muted/60",
+    rule: "border-t border-line",
+  },
+  retro: {
+    footer: "mt-auto bg-ink text-page",
+    name: "font-display text-3xl text-page",
+    text: "text-page/70",
+    heading: "style-label text-[var(--accent)]",
+    link: "text-page/80 hover:text-[var(--accent)]",
+    count: "text-page/40",
+    rule: "border-t border-page/15",
+  },
+  glas: {
+    footer: "mx-auto mt-auto w-full max-w-6xl px-4 pb-4",
+    name: "text-2xl font-bold tracking-tight text-ink",
+    text: "text-muted",
+    heading: "text-sm font-bold text-ink",
+    link: "text-muted hover:text-ink",
+    count: "text-muted/60",
+    rule: "border-t border-white/70",
+  },
   skog: {
     footer: "mt-auto rounded-tr-[6rem] border-r border-t border-line bg-page",
     name: "text-xl font-bold text-brand-dark",
@@ -74,8 +119,11 @@ const look = pick({
 
 export function Footer() {
   if (style === "studio") return <StudioFooter />;
+  // Bento and Glas keep the footer in a rounded panel; the other styles use it full width.
+  const panel = style === "bento" ? "rounded-[1.75rem] bg-surface shadow-sm" : style === "glas" ? "glass rounded-[2rem]" : "";
   return (
     <footer className={look.footer}>
+      <div className={panel}>
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[2fr_1fr_1fr]">
         <div>
           <Link href="/" className={look.name}>
@@ -151,6 +199,7 @@ export function Footer() {
           {site.siteName}
         </p>
       )}
+      </div>
     </footer>
   );
 }

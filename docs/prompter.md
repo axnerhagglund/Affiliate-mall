@@ -14,7 +14,7 @@ Färdiga meddelanden för varje steg. Byt ut det inom `<…>`.
 
 > Det här är en ny sajt om <nisch> på domänen <domän>, med namnet <sajtnamn>. Följ docs/01-ny-sajt.md och docs/02-konfiguration.md: skapa site-konfigurationen och sätt den som standard. Föreslå kategorier utifrån hur folk söker.
 
-> Bygg sajten i alla sju designstilarna (naturlig, modern, magasin, nordisk, utomhus, skog, studio, se docs/stilar.md) med färger som passar <nisch>, och skicka skärmbilder av startsidan, en artikel, en köpguide och mobilen.
+> Bygg sajten i de designstilar jag funderar på (se docs/stilar.md) med färger som passar <nisch>, och skicka skärmbilder av startsidan, en artikel, en köpguide och mobilen.
 
 ## 3. Innehållsplan
 
