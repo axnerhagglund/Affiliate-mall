@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getPage } from "@/lib/content";
 import { docMetadata } from "@/lib/metadata";
 import { renderMdx } from "@/lib/mdx";
-import { personJsonLd } from "@/lib/seo";
+import { authorIsPerson, personJsonLd } from "@/lib/seo";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { JsonLd } from "./JsonLd";
 
@@ -18,7 +18,7 @@ export async function StaticPage({ slug }: { slug: string }) {
       <p className="mt-4 text-lg text-muted">{doc.frontmatter.lead}</p>
       <div className="prose mt-8">{content}</div>
       {/* The author is described in full on the about page; articles refer to this @id. */}
-      {slug === "om-oss" && <JsonLd data={personJsonLd()} />}
+      {slug === "om-oss" && authorIsPerson() && <JsonLd data={personJsonLd()} />}
     </div>
   );
 }

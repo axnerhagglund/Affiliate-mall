@@ -20,7 +20,7 @@ Claude ställer de här frågorna i början av en ny sajt, i **en** omgång, och
 9. Sajter du gillar eller konkurrerar med, som inspiration för ton och upplägg?
 
 **Ansvar och utseende**
-10. Vem står bakom sajten (namn eller företag) och vilken e-post? Behövs för Om oss, Integritetspolicy och affiliateansökningarna.
+10. **Ställs inte.** Ägaren är samma på alla sajter, se [Ägare och kontakt](#ägare-och-kontakt) nedan. Fråga bara om användaren själv säger att den här sajten ska ha en annan ägare.
 11. **Vilken designstil vill du ha?** Visa bilderna i [stilar.md](stilar.md) och låt användaren välja en:
     - **Naturlig** – mjuk och varm, rundade hörn, toppbild i helbild
     - **Modern** – tekniskt produktblad, skarpa hörn, numrerade listor
@@ -38,6 +38,23 @@ Claude ställer de här frågorna i början av en ny sajt, i **en** omgång, och
     Och önskemål om färger? Vill användaren se stilarna med sitt eget innehåll först kan Claude bygga de stilar användaren funderar på och skicka skärmbilder, men valet görs ändå av användaren.
 12. Bilderna skapar Claude med Runway. Finns det något de ska eller inte ska visa: miljö, årstid, människor, djur?
 
+## Ägare och kontakt
+
+Alla sajter i nätverket har samma upplägg, så Claude fyller i det här utan att fråga:
+
+| Var | Värde |
+|---|---|
+| `organization.name` | Sajtens namn |
+| `organization.author` | `Redaktionen på <sajtens namn>` |
+| `organization.authorType` | `"Organization"` (då publiceras ingen Person i strukturerade data) |
+| `organization.email` | `hej@<sajtens domän>` |
+| Om oss | "<Sajten> drivs av en privatperson. Texterna tas fram av redaktionen och bygger på källorna som anges i varje artikel." |
+| Integritetspolicy | "Personuppgiftsansvarig är <Sajten> (<domän>), som drivs av en privatperson. Du når oss på hej@<domän>." |
+
+Inget personnamn, organisationsnummer eller adress skrivs ut på sajten. Affiliatenätverken frågar efter ägarens egna uppgifter vid ansökan; dem fyller användaren i själv där.
+
+Adressen `hej@<domän>` måste finnas (vidarebefordran i domänens e-posttjänst). Påminn användaren om det när domänen kopplas.
+
 ## Mall för docs/sajtbrief.md
 
 ```markdown
@@ -52,7 +69,7 @@ Claude ställer de här frågorna i början av en ny sajt, i **en** omgång, och
 - **Viktiga sökfrågor och säsonger:**
 - **Källor:**
 - **Inspiration:**
-- **Ansvarig och e-post:**
+- **Ansvarig och e-post:** Standard (Redaktionen på <namn>, drivs av en privatperson, hej@<domän>)
 - **Designstil och färger:**
 - **Önskemål om bilder:**
 ```

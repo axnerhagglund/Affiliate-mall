@@ -115,7 +115,14 @@ export type SiteConfig = {
    */
   organization: {
     name: string;
+    /** The byline. Standard for the network: "Redaktionen på <name>" with authorType "Organization". */
     author: string;
+    /**
+     * "Organization" when the byline is an editorial team rather than a named
+     * person: articles then credit the organization and no Person is published.
+     */
+    authorType?: "Person" | "Organization";
+    /** Standard for the network: hej@<the site's domain>. */
     email?: string;
     /** Profiles that exist (Instagram, Facebook …), canonical URLs only. Used as sameAs. */
     sameAs?: string[];

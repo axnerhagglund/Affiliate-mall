@@ -68,7 +68,7 @@ const exempelSite: SiteConfig = {
     text: "Texten är allmän information och ersätter inte personlig rådgivning.",
   },
   sourcesStatement: "Fakta bygger på publicerade källor, som anges i varje artikel.",
-  organization: { name: "Exempelsajten", author: "Exempel Exempelsson" },
+  organization: { name: "Exempelsajten", author: "Redaktionen på Exempelsajten", authorType: "Organization", email: "hej@exempel.example" },
   // Optional modules, made for dog breed sites. See docs/07-moduler.md.
   // modules: {
   //   breederMap: { navLabel: "Hitta uppfödare", cta: { kicker: "Letar du valp?", title: "Hitta en uppfödare nära dig", text: "…", label: "Se uppfödarkartan" } },
