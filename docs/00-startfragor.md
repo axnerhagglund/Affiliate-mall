@@ -29,6 +29,11 @@ Claude ställer de här frågorna i början av en ny sajt, i **en** omgång, och
     - **Utomhus** – robust, mörka jordtoner, kraftiga versala rubriker
     - **Skog** – ren och kraftfull, vit botten med mörka fält, feta rubriker, ikonrutor för kategorierna
     - **Studio** – stram och svartvit, enorma rubriker, svarta linjer och rundade knappar
+    - **Lekfull** – glad och färgstark, vågkanter, bubbelbilder och lutande etiketter
+    - **Exklusiv** – mörk och lyxig, tunn serif, tunna guldlinjer och mycket luft
+    - **Bento** – rundade rutor i olika storlekar på grå botten
+    - **Retro** – sjuttiotal, valvformade bilder, solstrålar och ränder
+    - **Glas** – mjuka färgtoningar bakom frostade, genomskinliga kort
 
     Och önskemål om färger? Vill användaren se stilarna med sitt eget innehåll först kan Claude bygga de stilar användaren funderar på och skicka skärmbilder, men valet görs ändå av användaren.
 12. Bilderna skapar Claude med Runway. Finns det något de ska eller inte ska visa: miljö, årstid, människor, djur?

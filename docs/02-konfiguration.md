@@ -12,7 +12,7 @@ Allt som skiljer sajter åt ligger i `src/config/sites/<sajt>.ts`. Fälten är d
 | `siteName` | Sajtens namn, i titlar och logotyp | "Goldenretrievers" |
 | `foundedYear` | År i copyrightraden | 2026 |
 | `description` | Startsidans metabeskrivning | |
-| `style` | Designstil: `naturlig`, `modern`, `magasin`, `nordisk`, `utomhus`, `skog` eller `studio`. Obligatoriskt, väljs av användaren i startfrågorna | `naturlig` |
+| `style` | Designstil: `naturlig`, `modern`, `magasin`, `nordisk`, `utomhus`, `skog`, `studio`, `lekfull`, `exklusiv`, `bento`, `retro` eller `glas`. Obligatoriskt, väljs av användaren i startfrågorna | `naturlig` |
 | `themeColors` | Färger, se nedan | |
 | `hero` | Startsidans rubrik, markerat ord, ingress och bild | |
 | `pillar` | Den stora guidens adress, menynamn och namn i löptext | `golden-retriever`, "Om rasen", "rasguiden" |
@@ -28,7 +28,7 @@ Allt som skiljer sajter åt ligger i `src/config/sites/<sajt>.ts`. Fälten är d
 
 ## Designstil
 
-Så att sajterna inte ser likadana ut väljer varje sajt en av sju färdiga stilar med `style`. Användaren väljer själv i startfrågorna; bilder på stilarna finns i [stilar.md](stilar.md). Stilen styr typsnitt, former och hur startsidans toppbild, sidhuvud, kort, produktkort, CTA-band, sidfot och artikeltopp ser ut. Färgerna kommer fortfarande från `themeColors`, så samma stil ser olika ut med olika färger.
+Så att sajterna inte ser likadana ut väljer varje sajt en av tolv färdiga stilar med `style`. Användaren väljer själv i startfrågorna; bilder på stilarna finns i [stilar.md](stilar.md). Stilen styr typsnitt, former och hur startsidans toppbild, sidhuvud, kort, produktkort, CTA-band, sidfot och artikeltopp ser ut. Färgerna kommer fortfarande från `themeColors`, så samma stil ser olika ut med olika färger.
 
 | Stil | Känsla | Typsnitt | Kännetecken |
 |---|---|---|---|
@@ -39,8 +39,13 @@ Så att sajterna inte ser likadana ut väljer varje sajt en av sju färdiga stil
 | `utomhus` | Robust och kraftig | Big Shoulders + Barlow + Barlow Condensed | Sandfärgad botten med mörka ytor och höjdkurvor, versala kondenserade rubriker, etiketter som utrustningsmärkning, tjocka konturer |
 | `skog` | Ren och kraftfull | Outfit | Vit botten, mörka fält från `primaryDark`, knappar i `accent` på mörka ytor, feta rubriker, rundade kort, ikonrutor för kategorierna, rundat hörn i sidfoten |
 | `studio` | Stram och svartvit | Geist | Enorma rubriker i medelvikt, ingressen som stort påstående, rullande rad med kategorierna, avsnitt med svart linje och rundade konturknappar, bilder utan ramar |
+| `lekfull` | Glad och färgstark | Bricolage Grotesque + Nunito | Färgblock med vågkant, bubbelbilder, lutande etiketter, runda färgkort, studsande knappar |
+| `exklusiv` | Mörk och lyxig | Cormorant Garamond + Jost | Nästan svart botten, tunn serif med kursiv, tunna ramar i accentfärgen, små spärrade versaler. Ljus `primaryDark`, mörk `soft` |
+| `bento` | Rutor i olika storlekar | Manrope | Grå botten med vita rundade rutor, toppbild som rutnät med siffror, svävande menyruta |
+| `retro` | Sjuttiotal | Young Serif + Karla | Krämfärg, valvformade bilder, solstrålar, tre ränder, runda stämplar, intryckta knappar |
+| `glas` | Frostat och mjukt | Plus Jakarta Sans | Färgtoningar bakom frostade kort, svävande glasmeny, rubrik med färgtoning |
 
-Passar för: `naturlig` för natur, djur och familj. `modern` för teknik och prylar med specifikationer. `magasin` för livsstil, mat och trädgård med mycket läsning. `nordisk` för inredning, design och hem. `utomhus` för friluftsliv, verktyg och motor (välj en ljus `accent`, den används till knapparna). `skog` för natur, friluftsliv och jämförelser (mörk `primaryDark`, ljus `accent`). `studio` för design, mode och teknik.
+Passar för: `naturlig` för natur, djur och familj. `modern` för teknik och prylar med specifikationer. `magasin` för livsstil, mat och trädgård med mycket läsning. `nordisk` för inredning, design och hem. `utomhus` för friluftsliv, verktyg och motor (välj en ljus `accent`, den används till knapparna). `skog` för natur, friluftsliv och jämförelser (mörk `primaryDark`, ljus `accent`). `studio` för design, mode och teknik. `lekfull` för husdjur, barn och hobby. `exklusiv` för lyxprodukter, kaffe och vin (ljus `primaryDark`, mörk `soft`). `bento` för teknik och tjänster. `retro` för mat, inredning och vintage. `glas` för hälsa, skönhet och wellness.
 
 **Förhandsgranska** alla stilar utan att ändra konfigurationen:
 

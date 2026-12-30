@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { formatDate } from "@/lib/site";
 import { affiliateUrl, formatPrice, getProduct, isAffiliate, linkProps, retailerName, sortedOffers, type Offer, type Product } from "@/lib/products";
 import { style } from "@/lib/style";
@@ -20,6 +21,11 @@ export function ProductCard({ id, articleSlug }: { id: string; articleSlug: stri
   if (style === "utomhus") return <UtomhusCard {...props} />;
   if (style === "skog") return <SkogCard {...props} />;
   if (style === "studio") return <StudioCard {...props} />;
+  if (style === "lekfull") return <LekfullCard {...props} />;
+  if (style === "exklusiv") return <ExklusivCard {...props} />;
+  if (style === "bento") return <BentoCard {...props} />;
+  if (style === "retro") return <RetroCard {...props} />;
+  if (style === "glas") return <GlasCard {...props} />;
   return <NaturligCard {...props} />;
 }
 
@@ -341,6 +347,191 @@ function StudioCard({ product, best, others, articleSlug, ad }: Props) {
             >
               Köp på {retailerName(best)}
             </a>
+          </div>
+          <OtherOffers others={others} articleSlug={articleSlug} className="" />
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+/** Shared "Köp på …" link; each style passes its own look. */
+function BuyLink({ offer, articleSlug, className, children }: { offer: Offer; articleSlug: string; className: string; children?: ReactNode }) {
+  return (
+    <a href={affiliateUrl(offer, articleSlug)} {...linkProps(offer)} className={className}>
+      {children ?? <>Köp på {retailerName(offer)}</>}
+    </a>
+  );
+}
+
+/** Lekfull: a round white card with a tilted sticker, the image on a soft blob and a big bouncy button. */
+function LekfullCard({ product, best, others, articleSlug, ad }: Props) {
+  return (
+    <aside id={`produkt-${product.id}`} className="not-prose relative my-10 scroll-mt-24 rounded-[2rem] bg-surface p-6 shadow-md md:p-7">
+      {product.badge && (
+        <p className="absolute -top-4 left-6 -rotate-6 rounded-full bg-[var(--accent)] px-4 py-1.5 text-sm font-extrabold text-ink shadow-sm">{product.badge}</p>
+      )}
+      <div className="grid gap-6 sm:grid-cols-[11rem_1fr]">
+        <div className="rounded-[1.5rem] bg-brand-soft p-3">
+          <ProductImage product={product} sizes="176px" />
+        </div>
+        <div className="flex flex-col">
+          <p className="font-display text-3xl text-ink">{product.name}</p>
+          <p className="mt-2 text-muted">{product.shortDescription}</p>
+          {ad && <p className="mt-2 text-xs text-muted">{AD_NOTE}</p>}
+          <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-5">
+            <div>
+              <p className="font-display text-4xl text-brand-dark">
+                {formatPrice(best.price)}
+                <OldPrice offer={best} />
+              </p>
+              <p className="text-xs font-semibold text-muted">
+                Pris hos {retailerName(best)} {formatDate(best.priceCheckedAt)} – kan ha ändrats
+              </p>
+            </div>
+            <BuyLink
+              offer={best}
+              articleSlug={articleSlug}
+              className="rounded-full bg-brand px-6 py-3.5 font-extrabold text-white shadow-md transition duration-300 hover:-translate-y-1 hover:rotate-1"
+            />
+          </div>
+          <OtherOffers others={others} articleSlug={articleSlug} className="font-semibold" />
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+/** Exklusiv: a centred dark card in a hairline frame, the price in serif and an outlined button. */
+function ExklusivCard({ product, best, others, articleSlug, ad }: Props) {
+  return (
+    <aside id={`produkt-${product.id}`} className="not-prose my-12 scroll-mt-24 border border-line bg-surface p-8 text-center md:p-10">
+      {product.badge && <p className="style-label">{product.badge}</p>}
+      <div className="mx-auto mt-5 w-40">
+        <ProductImage product={product} sizes="160px" />
+      </div>
+      <p className="mt-6 font-display text-3xl text-ink">{product.name}</p>
+      <p className="mx-auto mt-3 max-w-md font-light text-muted">{product.shortDescription}</p>
+      <p className="mt-6 font-display text-4xl text-ink">
+        {formatPrice(best.price)}
+        <OldPrice offer={best} />
+      </p>
+      <p className="mt-1 text-[0.7rem] uppercase tracking-[0.2em] text-muted">
+        {retailerName(best)} · {formatDate(best.priceCheckedAt)} · kan ha ändrats
+      </p>
+      <BuyLink
+        offer={best}
+        articleSlug={articleSlug}
+        className="mt-7 inline-block border border-[var(--accent)] px-9 py-4 text-xs uppercase tracking-[0.32em] text-ink transition hover:bg-[var(--accent)] hover:text-page"
+      />
+      {ad && <p className="mt-5 text-xs text-muted">{AD_NOTE}</p>}
+      <OtherOffers others={others} articleSlug={articleSlug} className="justify-center" />
+    </aside>
+  );
+}
+
+/** Bento: a white tile with an image tile, the details, and the price and button in their own tile. */
+function BentoCard({ product, best, others, articleSlug, ad }: Props) {
+  return (
+    <aside id={`produkt-${product.id}`} className="not-prose my-10 scroll-mt-28 rounded-[1.75rem] bg-surface p-2 shadow-sm">
+      <div className="grid gap-2 sm:grid-cols-[12rem_1fr]">
+        <div className="rounded-[1.35rem] bg-page p-4">
+          <ProductImage product={product} sizes="192px" />
+        </div>
+        <div className="flex flex-col p-4">
+          <div className="flex flex-wrap items-center gap-2">
+            {product.badge && <span className="rounded-full bg-ink px-2.5 py-1 text-xs font-semibold text-white">{product.badge}</span>}
+            {product.bestFor && <span className="rounded-full bg-page px-2.5 py-1 text-xs font-semibold text-muted">{product.bestFor}</span>}
+          </div>
+          <p className="mt-3 text-xl font-extrabold tracking-tight text-ink">{product.name}</p>
+          <p className="mt-1 text-sm text-muted">{product.shortDescription}</p>
+          {ad && <p className="mt-2 text-xs text-muted">{AD_NOTE}</p>}
+          <OtherOffers others={others} articleSlug={articleSlug} className="font-semibold" />
+        </div>
+      </div>
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-4 rounded-[1.35rem] bg-page p-4">
+        <div>
+          <p className="text-3xl font-extrabold tracking-tight text-ink">
+            {formatPrice(best.price)}
+            <OldPrice offer={best} />
+          </p>
+          <p className="text-xs font-semibold text-muted">
+            {retailerName(best)}, {formatDate(best.priceCheckedAt)} – kan ha ändrats
+          </p>
+        </div>
+        <BuyLink offer={best} articleSlug={articleSlug} className="rounded-xl bg-ink px-5 py-3 font-semibold text-white transition hover:bg-brand" />
+      </div>
+    </aside>
+  );
+}
+
+/** Retro: a ticket with a dashed tear line, the price in a round stamp and a pressed-in button. */
+function RetroCard({ product, best, others, articleSlug, ad }: Props) {
+  return (
+    <aside id={`produkt-${product.id}`} className="not-prose my-10 scroll-mt-24 rounded-2xl border-2 border-ink bg-surface">
+      <div className="grid sm:grid-cols-[11rem_1fr]">
+        <div className="border-b-2 border-dashed border-ink p-5 sm:border-b-0 sm:border-r-2">
+          <ProductImage product={product} sizes="176px" />
+        </div>
+        <div className="flex flex-col p-6">
+          {product.badge && <p className="style-label text-brand">{product.badge}</p>}
+          <p className="mt-1 font-display text-3xl leading-tight text-ink">{product.name}</p>
+          <p className="mt-2 text-muted">{product.shortDescription}</p>
+          {ad && <p className="mt-2 text-xs text-muted">{AD_NOTE}</p>}
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-5">
+            <div className="flex items-center gap-4">
+              <p className="grid size-24 shrink-0 -rotate-6 place-items-center rounded-full border-2 border-ink bg-[var(--accent)] text-center font-display text-xl leading-none text-ink">
+                {formatPrice(best.price)}
+              </p>
+              <p className="text-sm text-muted">
+                Hos {retailerName(best)}
+                <br />
+                {formatDate(best.priceCheckedAt)}, kan ha ändrats
+              </p>
+            </div>
+            <BuyLink
+              offer={best}
+              articleSlug={articleSlug}
+              className="rounded-full border-2 border-ink bg-brand px-6 py-3 font-bold text-white shadow-[0_4px_0_0_var(--ink)] transition hover:translate-y-0.5 hover:shadow-[0_2px_0_0_var(--ink)]"
+            />
+          </div>
+          <OtherOffers others={others} articleSlug={articleSlug} className="font-semibold" />
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+/** Glas: a frosted card with the image on a lighter pane and a colour-gradient button. */
+function GlasCard({ product, best, others, articleSlug, ad }: Props) {
+  return (
+    <aside id={`produkt-${product.id}`} className="glass not-prose relative my-10 scroll-mt-28 rounded-[2rem] p-5 md:p-6">
+      {product.badge && (
+        <p className="absolute -top-3 left-6 rounded-full bg-gradient-to-r from-brand to-brand-dark px-3 py-1 text-xs font-semibold text-white">{product.badge}</p>
+      )}
+      <div className="grid gap-6 sm:grid-cols-[11rem_1fr]">
+        <div className="rounded-[1.5rem] bg-white/70 p-3">
+          <ProductImage product={product} sizes="176px" />
+        </div>
+        <div className="flex flex-col">
+          <p className="text-xl font-bold tracking-tight text-ink">{product.name}</p>
+          <p className="mt-1 text-sm text-muted">{product.shortDescription}</p>
+          {ad && <p className="mt-2 text-xs text-muted">{AD_NOTE}</p>}
+          <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-5">
+            <div>
+              <p className="text-3xl font-bold tracking-tight text-ink">
+                {formatPrice(best.price)}
+                <OldPrice offer={best} />
+              </p>
+              <p className="text-xs text-muted">
+                Pris hos {retailerName(best)} {formatDate(best.priceCheckedAt)} – kan ha ändrats
+              </p>
+            </div>
+            <BuyLink
+              offer={best}
+              articleSlug={articleSlug}
+              className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 font-semibold text-white shadow-md transition hover:brightness-110"
+            />
           </div>
           <OtherOffers others={others} articleSlug={articleSlug} className="" />
         </div>
