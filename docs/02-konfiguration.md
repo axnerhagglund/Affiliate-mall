@@ -9,7 +9,8 @@ Allt som skiljer sajter åt ligger i `src/config/sites/<sajt>.ts`. Fälten är d
 | `slug` | Mappnamn för innehåll och data | `golden-retriever` |
 | `topic`, `topicShort` | Ämnet i löptext | "golden retriever", "golden" |
 | `domain` | Kanonisk adress utan snedstreck | `https://goldenretrievers.se` |
-| `siteName` | Sajtens namn, i titlar och logotyp | "Goldenretrievers" |
+| `siteName` | Sajtens namn, i titlar och bredvid loggan | "Goldenretrievers" |
+| `logo` | Obligatoriskt. `mark` (loggan med bakgrund, i menyn och sidfoten) och `icon` (bara symbolen, till favicon, iOS-ikon och delningsbild), SVG i `public/images/<sajt>/`. Se [Logga](05-bilder.md#logga) | `{ mark: "/images/golden/logo.svg", icon: "/images/golden/logo-ikon.svg" }` |
 | `foundedYear` | År i copyrightraden | 2026 |
 | `description` | Startsidans metabeskrivning | |
 | `style` | Designstil: `naturlig`, `modern`, `magasin`, `nordisk`, `utomhus`, `skog`, `studio`, `lekfull`, `exklusiv`, `bento`, `retro` eller `glas`. Obligatoriskt, väljs av användaren i startfrågorna | `naturlig` |

@@ -13,6 +13,7 @@ const testSite: SiteConfig = {
   style: "naturlig",
   siteName: "Testsajten",
   description: "Testsajt utan innehåll.",
+  logo: { mark: "/images/test-site/logo.svg", icon: "/images/test-site/logo-ikon.svg" },
   themeColors: { primary: "#2b6cb0", accent: "#63b3ed", primaryDark: "#1a4971", soft: "#ebf4ff" },
   hero: { title: "Testsajten", lead: "Ingress.", image: null, imageAlt: "" },
   pillar: { slug: "om-testamnet", navLabel: "Om ämnet", guideName: "guiden" },

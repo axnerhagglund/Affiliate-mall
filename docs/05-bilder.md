@@ -1,6 +1,8 @@
 # 5. Bilder
 
-Alla bilder på sajten skapas med **Runway**, och det är **Claude som skapar dem** direkt i sessionen via Runway-kopplingen. Användaren behöver inte generera eller ladda ner något själv.
+Alla bilder på sajten skapas med **Runway**. Det enda undantaget är [loggan](#logga), som Claude ritar som SVG.
+
+Alla foton skapas alltså med **Runway**, och det är **Claude som skapar dem** direkt i sessionen via Runway-kopplingen. Användaren behöver inte generera eller ladda ner något själv.
 
 Krav på bilderna:
 
@@ -50,3 +52,35 @@ Resultatet hamnar i `public/images/<sajt>/` som WebP, högst 1920 px bred, kvali
 - **Startsidan:** `hero.image` och `hero.imageAlt` i konfigurationen. `hero.imageFocusX` (procent) håller motivet i bild på mobil.
 - **Artiklar:** `image` och `imageAlt` i frontmatter. Bilden visas överst och på korten.
 - **Delningsbilder** för sociala medier genereras automatiskt från titeln.
+
+## Logga
+
+Varje sajt har en logga. Utan den bygger sajten inte (`logo` är obligatoriskt i konfigurationen, och testet kontrollerar filerna). Loggan visas på sex ställen:
+
+- i menyn bredvid sajtnamnet
+- i sidfoten
+- som favicon (512 × 512 PNG, den som Google visar i sökresultaten)
+- som ikon på iPhones hemskärm
+- på delningsbilden
+- som `logo` i sajtens strukturerade data
+
+Claude **ritar loggan själv som SVG**, inte med Runway. En logga måste vara skarp i 16 pixlar och i 512, och det klarar bara en vektorfil. Den kostar inga krediter.
+
+**Så går det till**
+
+1. När designstil och färger är valda ritar Claude **tre förslag** som utgår från nischen och sajtens namn, i sajtens färger.
+2. Claude visar dem som bilder, i 64 och 16 pixlar och på ljus och mörk botten, och användaren väljer ett, eller ber om ändringar.
+3. Claude sparar den valda loggan som två filer i `public/images/<sajt>/`:
+   - `logo.svg` (`mark`): symbolen på sin egen bakgrund, oftast en rundad ruta i `primary` (`rx="14"`). Den visas i menyn och sidfoten.
+   - `logo-ikon.svg` (`icon`): bara symbolen, i ljusa färger och utan bakgrund. Mallen lägger den på `primary` i favicon, iOS-ikonen och delningsbilden.
+4. `logo: { mark: "/images/<sajt>/logo.svg", icon: "/images/<sajt>/logo-ikon.svg" }` i `src/config/sites/<sajt>.ts`.
+
+**Krav**
+
+- `viewBox="0 0 64 64"`, platta former och 2–4 färger från `themeColors`.
+- Ingen text eller bokstav i SVG:n: namnet står redan bredvid. Ingen `<image>`.
+- En enkel, tydlig symbol för nischen, till exempel en siluett, ett verktyg eller en form. Den ska gå att känna igen i 16 pixlar, så detaljer som försvinner tas bort.
+- Inte lik någon annans logga eller varumärke. Inga tillverkares eller butikers symboler.
+- Symbolen ska hålla sig inom ungefär 6–58 i rutan, så att den inte skärs av när iOS rundar hörnen.
+
+Exempel- och testsajten har enkla platshållare i `public/images/exempel/` och `public/images/test-site/`. De ersätts aldrig av en riktig sajts logga, eftersom varje sajt har sina egna filer.

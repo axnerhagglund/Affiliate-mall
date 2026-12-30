@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { site } from "@/config/sites";
+import { LogoMark } from "./LogoMark";
 import { getVisibleCategories } from "@/lib/content";
 import { headerCta, mainNavItems, statistics, STATISTICS_PATH } from "@/lib/nav";
 import type { SiteStyle } from "@/config/sites";
@@ -240,7 +241,8 @@ function MagasinHeader() {
         </div>
         <div className="hidden py-7 text-center lg:block">
           <p className="style-label text-muted">Guider om {site.topic}</p>
-          <Link href="/" className="mt-1 inline-block font-display text-5xl tracking-tight text-ink hover:text-brand-dark">
+          <Link href="/" className="mt-1 inline-flex items-center gap-4 font-display text-5xl tracking-tight text-ink hover:text-brand-dark">
+            <LogoMark className="size-12" />
             {site.siteName}
           </Link>
         </div>
@@ -260,21 +262,19 @@ function MagasinHeader() {
 function Logo() {
   if (style === "skog") {
     return (
-      <Link href="/" className="text-xl font-semibold tracking-tight text-page">
-        {site.siteName.toLowerCase()}
-        <span className="text-[var(--accent)]">.</span>
+      <Link href="/" className="flex items-center gap-2.5 text-xl font-semibold tracking-tight text-page">
+        <LogoMark />
+        <span>
+          {site.siteName.toLowerCase()}
+          <span className="text-[var(--accent)]">.</span>
+        </span>
       </Link>
     );
   }
   if (style === "utomhus") {
     return (
       <Link href="/" className="flex items-center gap-3 font-display text-2xl font-extrabold uppercase leading-none tracking-wide text-page">
-        <span
-          aria-hidden="true"
-          className="grid size-9 place-items-center bg-[var(--accent)] text-lg text-ink [clip-path:polygon(25%_0,75%_0,100%_50%,75%_100%,25%_100%,0_50%)]"
-        >
-          {site.siteName.charAt(0)}
-        </span>
+        <LogoMark />
         {site.siteName}
       </Link>
     );
@@ -282,9 +282,7 @@ function Logo() {
   if (style === "modern") {
     return (
       <Link href="/" className="flex items-center gap-2.5 font-display text-lg font-extrabold uppercase tracking-wide text-ink">
-        <span aria-hidden="true" className="grid size-6 place-items-center bg-brand font-mono text-[0.7rem] text-white">
-          {site.siteName.charAt(0)}
-        </span>
+        <LogoMark className="size-7" />
         {site.siteName}
       </Link>
     );
@@ -292,7 +290,7 @@ function Logo() {
   return (
     <Link
       href="/"
-      className={pick({
+      className={`flex items-center gap-2.5 ${pick({
         naturlig: "font-display text-xl font-semibold text-brand-dark",
         modern: "",
         magasin: "font-display text-2xl text-ink",
@@ -305,8 +303,9 @@ function Logo() {
         bento: "text-lg font-extrabold tracking-tight text-ink",
         retro: "font-display text-2xl text-brand",
         glas: "text-lg font-bold tracking-tight text-ink",
-      })}
+      })}`}
     >
+      <LogoMark />
       {site.siteName}
     </Link>
   );

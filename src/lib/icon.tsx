@@ -1,7 +1,15 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/config/sites";
 
-/** A monogram (first letter of the site name) in the site's colours. */
+/** The logo's icon file (the symbol alone) as a data URL, for images rendered at build time. */
+export function logoIconDataUrl() {
+  const svg = readFileSync(path.join(process.cwd(), "public", site.logo.icon));
+  return `data:image/svg+xml;base64,${svg.toString("base64")}`;
+}
+
+/** The logo's symbol on the site's primary colour. */
 export function iconImage(size: number, rounded: boolean) {
   return new ImageResponse(
     (
@@ -13,13 +21,11 @@ export function iconImage(size: number, rounded: boolean) {
           alignItems: "center",
           justifyContent: "center",
           background: site.themeColors.primary,
-          color: "#ffffff",
-          fontSize: size * 0.62,
-          fontWeight: 700,
           borderRadius: rounded ? size * 0.22 : 0,
         }}
       >
-        {site.siteName.charAt(0).toUpperCase()}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={logoIconDataUrl()} width={size} height={size} alt="" />
       </div>
     ),
     { width: size, height: size },

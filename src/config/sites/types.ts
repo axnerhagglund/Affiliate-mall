@@ -69,6 +69,13 @@ export type SiteConfig = {
   description: string;
   /** Design style, chosen by the site owner in the start questions (docs/stilar.md). See SiteStyle. */
   style: SiteStyle;
+  /**
+   * The logo, two SVG files in public/ (usually public/images/<slug>/). Required: every site has one.
+   * `mark` is the full logo (symbol on its own background), shown next to the site name in the header
+   * and footer. `icon` is the symbol alone in light colours, drawn on `primary` for the favicon, the iOS
+   * icon, the share image and the logo in structured data. See docs/05-bilder.md#logga.
+   */
+  logo: { mark: string; icon: string };
   themeColors: {
     /** Buttons, links and small labels. Needs 4.5:1 contrast against white. */
     primary: string;
