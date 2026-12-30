@@ -2,6 +2,7 @@ import { site } from "@/config/sites";
 import { BREEDER_MAP_PATH, breederMap, STATISTICS_PATH, statistics } from "./nav";
 import { type Doc, getArticles, getPillar, linksToHiddenDraft } from "./content";
 import { siteHasAffiliateLinks } from "./products";
+import { authorIsPerson } from "./seo";
 import { absoluteUrl } from "./site";
 
 /** Published articles only (never drafts), newest first. */
@@ -23,7 +24,9 @@ export function llmsSummary() {
     "## Om sajten",
     "",
     `- Språk: svenska`,
-    `- Ägs och skrivs av: ${site.organization.author} (${site.organization.name})`,
+    authorIsPerson()
+      ? `- Ägs och skrivs av: ${site.organization.author} (${site.organization.name})`
+      : `- Skrivs av: ${site.organization.author}`,
     `- ${site.sourcesStatement}`,
     ...(siteHasAffiliateLinks() ? [`- Sajten finansieras med affiliatelänkar: ${absoluteUrl("/affiliate")}`] : []),
     "",

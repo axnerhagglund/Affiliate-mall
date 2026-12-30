@@ -84,7 +84,7 @@ export function organizationJsonLd() {
     areaServed: { "@type": "Country", name: "Sverige" },
     ...(site.organization.email ? { email: site.organization.email } : {}),
     ...(site.organization.sameAs?.length ? { sameAs: site.organization.sameAs } : {}),
-    founder: { "@id": AUTHOR_ID },
+    ...(authorIsPerson() ? { founder: { "@id": AUTHOR_ID } } : {}),
   };
 }
 
@@ -115,6 +115,11 @@ export function siteNavigationJsonLd(items: { name: string; href: string }[]) {
 }
 
 /** The author, printed in full on the about page; articles refer to its @id. */
+/** False when the byline is an editorial team: then no Person node exists. */
+export function authorIsPerson() {
+  return (site.organization.authorType ?? "Person") === "Person";
+}
+
 export function personJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -141,7 +146,9 @@ export function articleJsonLd(input: {
     description: input.description,
     datePublished: input.published,
     dateModified: input.modified,
-    author: { "@type": "Person", "@id": AUTHOR_ID, name: site.organization.author, url: absoluteUrl("/om-oss") },
+    author: authorIsPerson()
+      ? { "@type": "Person", "@id": AUTHOR_ID, name: site.organization.author, url: absoluteUrl("/om-oss") }
+      : { "@type": "Organization", "@id": ORGANIZATION_ID, name: site.organization.name, url: absoluteUrl("/om-oss") },
     publisher: {
       "@type": "Organization",
       "@id": ORGANIZATION_ID,

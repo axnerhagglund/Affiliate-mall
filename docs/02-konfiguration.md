@@ -23,7 +23,7 @@ Allt som skiljer sajter åt ligger i `src/config/sites/<sajt>.ts`. Fälten är d
 | `affiliateDisclosure` | Notisen om annonslänkar | |
 | `disclaimer` | Expertrutans rubrik och text | "Fråga veterinären" |
 | `sourcesStatement` | En rad om källor i llms.txt | |
-| `organization` | Namn, författare, e-post, sociala profiler | |
+| `organization` | Namn, författare (`author`), `authorType`, e-post, sociala profiler. Standard: `author: "Redaktionen på <namn>"`, `authorType: "Organization"`, `email: "hej@<domän>"`, se [startfrågorna](00-startfragor.md#ägare-och-kontakt) | |
 | `modules` | Tillval, se [07-moduler.md](07-moduler.md) | |
 
 ## Designstil
