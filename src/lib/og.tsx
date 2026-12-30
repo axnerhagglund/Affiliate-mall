@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/config/sites";
+import { logoIconDataUrl } from "./icon";
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -30,7 +31,13 @@ export function ogImage({ title, label }: { title: string; label?: string }) {
         <div style={{ display: "flex", fontSize: title.length > 60 ? 56 : 68, fontWeight: 700, lineHeight: 1.15, maxWidth: 1000 }}>
           {title}
         </div>
-        <div style={{ display: "flex", fontSize: 30, color: soft }}>{site.siteName}</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 30, color: soft }}>
+          <div style={{ display: "flex", width: 64, height: 64, borderRadius: 14, background: site.themeColors.primary }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={logoIconDataUrl()} width={64} height={64} alt="" />
+          </div>
+          {site.siteName}
+        </div>
       </div>
     ),
     ogSize,

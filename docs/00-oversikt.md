@@ -19,7 +19,7 @@ Färdiga meddelanden att ge Claude för varje steg: [prompter.md](prompter.md).
 
 ## Ordningen som fungerade
 
-1. Grund: konfiguration, design och tomma kategorier. Sajten bygger och testerna går igenom.
+1. Grund: konfiguration, design, **logga** (Claude ritar tre förslag och du väljer, se [bilder](05-bilder.md#logga)) och tomma kategorier. Sajten bygger och testerna går igenom.
 2. Pillarsidan och 5–10 informationsartiklar med källor. De drar trafik och behöver inga produkter.
 3. Köpguider med vanliga länkar till butiker som finns i affiliatenätverken, med kontrollerade priser.
 4. Om oss, Affiliate och Integritetspolicy.

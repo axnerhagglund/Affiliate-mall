@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoMark } from "./LogoMark";
 import { STATISTICS_PATH, statistics } from "@/lib/nav";
 import { site } from "@/config/sites";
 import { getArticlesInCategory, getVisibleCategories } from "@/lib/content";
@@ -126,7 +127,8 @@ export function Footer() {
       <div className={panel}>
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <Link href="/" className={look.name}>
+          <Link href="/" className={`inline-flex items-center gap-2.5 ${look.name}`}>
+            <LogoMark />
             {site.siteName}
           </Link>
           <p className={`mt-2 max-w-sm text-sm ${look.text}`}>{site.description}</p>
@@ -210,7 +212,8 @@ function StudioFooter() {
     <footer className={look.footer}>
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1fr_1.2fr_0.8fr]">
         <div>
-          <Link href="/" className={look.name}>
+          <Link href="/" className={`inline-flex items-center gap-2.5 ${look.name}`}>
+            <LogoMark />
             {site.siteName}
           </Link>
           <p className="mt-3 max-w-xs text-sm text-muted">{site.description}</p>

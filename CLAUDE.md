@@ -38,7 +38,8 @@ Godkänns inte miljön, eller blockeras en källa senare: säg vilken värd som 
 
 ## Bilder
 
-- Alla bilder skapas med **Runway**, och **det är du som skapar dem** i sessionen via Runway-kopplingen, enligt `docs/05-bilder.md`. Använd inga andra bildkällor och be inte användaren generera bilder själv.
+- Varje sajt har en **logga**. Du ritar den själv som SVG: tre förslag, användaren väljer. Se "Logga" i `docs/05-bilder.md`. Det är det enda som inte görs med Runway.
+- Alla foton skapas med **Runway**, och **det är du som skapar dem** i sessionen via Runway-kopplingen, enligt `docs/05-bilder.md`. Använd inga andra bildkällor och be inte användaren generera bilder själv.
 - Bilderna kostar Runway-krediter: visa listan med motiv och ungefärlig kostnad och vänta på ja innan du genererar. En bild eller omtagning som inte står på den godkända listan frågar du om först.
 - Bilder ska vara realistiska och stämma med texten (rätt färger, miljö, proportioner). Granska varje bild själv innan den läggs in. Visar den något som är fel: lägg inte in den, säg vad som är fel och föreslå en omtagning.
 - Konvertera med `npm run bilder -- <mapp> <sajt>` (WebP, max 1920 px, kvalitet 80). Sikta på under 250 KB per bild.

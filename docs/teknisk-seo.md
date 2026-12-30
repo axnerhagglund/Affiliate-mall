@@ -12,7 +12,7 @@ Kraven kommer från "Teknisk SEO: så gör vi på vakstudio.se + mall för nya p
 | Canonical | Självrefererande `canonical` mot `domain` | |
 | `<html lang>` | `lang="sv"` | |
 | Delningsbilder | 1200×630 genererade per sida i sajtens färger, `og:locale` `sv_SE` | Delningsfelsökare efter lansering |
-| Ikoner | 512×512 och apple-touch-icon genererade från sajtnamnets första bokstav | |
+| Ikoner | 512×512 och apple-touch-icon, sajtens logga (`logo.icon`) på `primary` | |
 | Organization | Schema med `@id`, logotyp, e-post och `sameAs` från `organization` | Rich Results Test |
 | WebSite, BreadcrumbList | Från samma data som den synliga sidan | |
 | Article + Person | `author` → `/#author`, fullständig Person på Om oss, byline med `rel="author"` | |
