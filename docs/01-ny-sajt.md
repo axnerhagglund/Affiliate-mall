@@ -44,6 +44,7 @@ Blockeras en källa senare säger Claude vilken värd som saknas, och då lägge
 1. Kopiera `src/config/sites/exempel.ts` till `src/config/sites/<sajt>.ts` (till exempel `kaffe.ts`), ändra `slug` till samma namn och sätt `style` till stilen användaren valde i startfrågorna (se [stilar.md](stilar.md)).
 2. Registrera filen i `src/config/sites/index.ts` och sätt `DEFAULT_SITE` till den.
 3. Skapa `src/content/<sajt>/` och `src/data/<sajt>/`.
-4. Rita loggan: tre förslag som användaren väljer mellan, sparade som `public/images/<sajt>/logo.svg` och `logo-ikon.svg` och angivna i `logo`. Se [Logga](05-bilder.md#logga). Sajten bygger inte utan den.
+4. Sätt `domain` till sajtens riktiga adress, till exempel `https://www.exempelsajten.se`. Sitemapen och robots.txt byggs från den, och testet stoppar en sajt som fortfarande har mallens `.example`-domän.
+5. Rita loggan: tre förslag som användaren väljer mellan, sparade som `public/images/<sajt>/logo.svg` och `logo-ikon.svg` och angivna i `logo`. Se [Logga](05-bilder.md#logga). Sajten bygger inte utan den.
 
 Låt `exempel` och `test-site` ligga kvar. Testerna använder dem för att visa att den delade koden fungerar för alla sajter, och exemplet är bra att titta på när du skriver.

@@ -18,8 +18,8 @@ Kraven kommer från "Teknisk SEO: så gör vi på vakstudio.se + mall för nya p
 | Article + Person | `author` → `/#author`, fullständig Person på Om oss, byline med `rel="author"` | |
 | FAQPage | Från frågorna i frontmatter och konfigurationen | |
 | Produkter | `ItemList`, inte `Product`/`Review`, eftersom vi inte har egna tester | |
-| Sitemap | `/sitemap.xml` utan utkast, tomma kategorier och avstängda moduler | Skicka in i Search Console |
-| robots.txt | `Allow: /`, sitemap-länk, AI-sökrobotar uttryckligen tillåtna | |
+| Sitemap | `/sitemap.xml` utan utkast, tomma kategorier och avstängda moduler. `tests/sitemap-robots.test.ts` kontrollerar att startsidan och alla publicerade artiklar finns med, att inga utkast gör det och att adresserna ligger på sajtens egen domän | Skicka in i Search Console |
+| robots.txt | `Allow: /`, sitemap-länk, AI-sökrobotar uttryckligen tillåtna. Testet stoppar `Disallow` och en sitemap-länk på fel domän | |
 | llms.txt | `/llms.txt` och `/llms-full.txt` från konfiguration och publicerade artiklar | |
 | Rubriker | En H1 per sida, MDX börjar på `##`, ankare på rubrikerna | |
 | Interna länkar | Alla sidor inom två klick. Testet kontrollerar att länkmål finns | `npm test` |
